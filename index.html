@@ -179,14 +179,22 @@
     .nav-center { justify-self: center; }
     .nav-right { justify-self: end; }
 
-    /* Переключатель темы — иконка солнца/луны в правом верхнем углу */
+    /* Якорь переключателя темы — выровнен по сетке контента на уровне «← на главную» */
+    .theme-anchor {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      height: 0;
+      z-index: 40;
+    }
+
     .theme-btn {
-      position: fixed;
-      top: 90px;
-      right: 26px;
-      z-index: 60;
-      width: 48px;
-      height: 48px;
+      position: absolute;
+      top: 36px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
       padding: 0;
       display: inline-flex;
       align-items: center;
@@ -205,8 +213,8 @@
     }
 
     .theme-btn svg {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
     }
 
     /* Экраны (вкладки) */
@@ -257,8 +265,9 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      min-height: 42px;
       margin-bottom: 24px;
-      padding-right: 52px;
+      padding-right: 54px;
     }
 
     .section-title {
@@ -674,10 +683,10 @@
 
     @media (max-width: 640px) {
       .site-nav-inner { padding: 14px 16px; }
-      .theme-btn { top: 74px; right: 12px; width: 42px; height: 42px; }
-      .theme-btn svg { width: 26px; height: 26px; }
+      .theme-btn { top: 24px; right: 14px; width: 38px; height: 38px; }
+      .theme-btn svg { width: 25px; height: 25px; }
       .view { padding: 24px 14px 64px; }
-      .section-head { padding-right: 44px; }
+      .section-head { min-height: 38px; padding-right: 48px; }
       .card { padding: 18px 16px; }
       .actions-grid { grid-template-columns: 1fr; }
       .unknown-counter-btn { margin-left: 0; }
@@ -695,7 +704,9 @@
   </nav>
 
   <!-- Иконка переключения темы (солнце / полумесяц) -->
-  <button type="button" id="themeToggle" class="theme-btn" aria-label="Переключить тему" title="Переключить тему"></button>
+  <div class="theme-anchor">
+    <button type="button" id="themeToggle" class="theme-btn" aria-label="Переключить тему" title="Переключить тему"></button>
+  </div>
 
   <!-- Главный экран -->
   <main id="view-home" class="view">
