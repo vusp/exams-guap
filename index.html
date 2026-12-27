@@ -1050,7 +1050,7 @@
       function toggleUnknown() {
         var id = getCurrentCardId();
         if (!id) return;
-        var arr = state.mode === 'review' ? state.reviewRemarkedIds : state.unknownIds;
+        var arr = state.unknownIds;
         var pos = arr.indexOf(id);
         if (pos === -1) {
           arr.push(id);
@@ -1115,32 +1115,21 @@
               renderTrainer();
             });
           } else {
-            var remarkedCount = state.reviewRemarkedIds.length;
+            var totalUnk = state.unknownIds.length;
             cardEl.innerHTML = '<h3>Круг повторения завершён</h3>'
               + '<div class="summary-stats">'
-              + '  <div class="summary-stat"><div class="summary-stat-label">Всего в «Не знаю»</div><div class="summary-stat-value">' + state.unknownIds.length + '</div></div>'
-              + '  <div class="summary-stat"><div class="summary-stat-label">Отмечено снова</div><div class="summary-stat-value">' + remarkedCount + '</div></div>'
+              + '  <div class="summary-stat"><div class="summary-stat-label">Пройдено</div><div class="summary-stat-value">' + total + '</div></div>'
+              + '  <div class="summary-stat"><div class="summary-stat-label">Осталось в «Не знаю»</div><div class="summary-stat-value">' + totalUnk + '</div></div>'
               + '</div>'
               + '<div class="summary-actions">'
               + '  <button type="button" id="revPrevBtn" class="btn btn-neutral">Предыдущий вопрос</button>'
-              + (remarkedCount > 0 ? '  <button type="button" id="revKeepBtn" class="btn btn-orange">Оставить только отмеченные снова (' + remarkedCount + ')</button>' : '')
-              + '  <button type="button" id="revAgainBtn" class="btn btn-primary">Пройти «Не знаю» заново</button>'
-              + '  <button type="button" id="revClearBtn" class="btn btn-neutral">Очистить «Не знаю»</button>'
+              + (totalUnk > 0 ? '  <button type="button" id="revAgainBtn" class="btn btn-primary">Пройти «Не знаю» заново (' + totalUnk + ')</button>' : '')
+              + (totalUnk > 0 ? '  <button type="button" id="revClearBtn" class="btn btn-neutral">Очистить «Не знаю»</button>' : '')
               + '  <button type="button" id="revMainBtn" class="btn btn-neutral">К основным вопросам</button>'
               + '</div>';
             document.getElementById('revPrevBtn').addEventListener('click', goPrev);
-            if (remarkedCount > 0) {
-              document.getElementById('revKeepBtn').addEventListener('click', function () {
-                state.unknownIds = state.reviewRemarkedIds.slice();
-                state.reviewOrder = shuffle(state.unknownIds);
-                state.reviewIndex = 0;
-                state.reviewRemarkedIds = [];
-                answerOpen = false;
-                saveState();
-                renderTrainer();
-              });
-            }
-            document.getElementById('revAgainBtn').addEventListener('click', function () {
+            if (totalUnk > 0) {
+              document.getElementById('revAgainBtn').addEventListener('click', function () {
               state.reviewOrder = shuffle(state.unknownIds);
               state.reviewIndex = 0;
               state.reviewRemarkedIds = [];
@@ -1148,28 +1137,29 @@
               saveState();
               renderTrainer();
             });
-            document.getElementById('revClearBtn').addEventListener('click', function () {
-              state.unknownIds = [];
-              state.reviewOrder = [];
-              state.reviewIndex = 0;
-              state.reviewRemarkedIds = [];
-              state.mode = 'main';
-              answerOpen = false;
-              saveState();
-              renderTrainer();
-            });
+              document.getElementById('revClearBtn').addEventListener('click', function () {
+                state.unknownIds = [];
+                state.reviewOrder = [];
+                state.reviewIndex = 0;
+                state.reviewRemarkedIds = [];
+                state.mode = 'main';
+                answerOpen = false;
+                saveState();
+                renderTrainer();
+              });
+            }
             document.getElementById('revMainBtn').addEventListener('click', backToMainMode);
           }
           return;
         }
 
         var card = cardMap[order[idx]];
-        var marked = (state.mode === 'review' ? state.reviewRemarkedIds : state.unknownIds).indexOf(card.id) !== -1;
+        var marked = state.unknownIds.indexOf(card.id) !== -1;
 
         cardEl.innerHTML = ''
           + '<div class="card-header">'
           + '  <span class="category-label"></span>'
-          + '  <span id="stBadge" class="status-badge"' + (marked ? '' : ' hidden') + '>' + (state.mode === 'review' ? 'Отмечено снова' : 'Сохранено в «Не знаю»') + '</span>'
+          + '  <span id="stBadge" class="status-badge"' + (marked ? '' : ' hidden') + '>Сохранено в «Не знаю»</span>'
           + '</div>'
           + '<h3 class="question-text"></h3>'
           + '<div id="ansWrap" class="answer-collapse' + (answerOpen ? ' is-open' : '') + '">'
@@ -1182,7 +1172,7 @@
           + '</div>'
           + '<div class="actions-grid">'
           + '  <button type="button" id="ansBtn" class="btn ' + (answerOpen ? 'btn-primary-soft' : 'btn-primary') + '">' + (answerOpen ? 'Скрыть ответ' : 'Посмотреть ответ') + '</button>'
-          + '  <button type="button" id="markBtn" class="btn btn-orange" aria-pressed="' + marked + '">' + (marked ? (state.mode === 'review' ? 'Снять отметку' : 'Убрать из «Не знаю»') : 'Не знаю') + '</button>'
+          + '  <button type="button" id="markBtn" class="btn btn-orange" aria-pressed="' + marked + '">' + (marked ? 'Убрать из «Не знаю»' : 'Не знаю') + '</button>'
           + '</div>'
           + '<div class="nav-grid">'
           + '  <button type="button" id="prevBtn" class="btn btn-neutral"' + (idx === 0 ? ' disabled' : '') + '>Предыдущий вопрос</button>'
