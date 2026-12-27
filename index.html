@@ -538,6 +538,17 @@
       color: var(--text);
     }
 
+    .question-text code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--code-text);
+      padding: 1px 5px;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
     .answer-collapse {
       display: grid;
       grid-template-rows: 0fr;
@@ -710,6 +721,14 @@
         </div>
       </article>
       <article class="portal-card">
+        <span class="portal-card-subject">Операционные системы</span>
+        <h3>Полный конспект к экзамену (111 стр.)</h3>
+        <p>Подробные ответы на все 42 экзаменационные темы по учебному пособию Н. В. Кучина и А. Ю. Молчанова (ГУАП, 2017) со всеми схемами.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="Полный конспект.pdf" target="_blank" rel="noopener">Открыть PDF</a>
+        </div>
+      </article>
+      <article class="portal-card">
         <span class="portal-card-subject">Новый предмет</span>
         <h3>Место для следующего конспекта</h3>
         <p>Скоро тут может появиться новая теория.</p>
@@ -760,6 +779,7 @@
   <!-- Подключение вынесенных данных: расписание и колоды тестов -->
   <script src="data/schedule.js"></script>
   <script src="tests/os.js"></script>
+  <script src="tests/kursach_admin.js"></script>
   <!-- Чтобы добавить новый тест, просто подключи новый файл ниже:
        <script src="tests/new_subject.js"></script> -->
 
@@ -1180,7 +1200,7 @@
           + '</div>';
 
         cardEl.querySelector('.category-label').textContent = card.c;
-        cardEl.querySelector('.question-text').textContent = card.q;
+        cardEl.querySelector('.question-text').innerHTML = card.q;
         document.getElementById('ansBody').innerHTML = card.a;
 
         document.getElementById('ansBtn').addEventListener('click', toggleAnswer);
