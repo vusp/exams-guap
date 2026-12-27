@@ -3,50 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Основы ОС · Вопросы</title>
-  <!-- Синхронное применение темы до отрисовки страницы (без мигания) -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>ЭКЗАМЕНЫ ГУАП · 4441</title>
+  <!-- Синхронное применение темы до отрисовки (по умолчанию — светлая) -->
   <script>
     (function () {
-      var THEME_KEY = 'os_kychin_trainer_theme';
+      var THEME_KEY = 'exams_guap_4441_theme';
       var saved = null;
-      try {
-        saved = localStorage.getItem(THEME_KEY);
-      } catch (e) {}
-      var theme = (saved === 'dark' || saved === 'light')
-        ? saved
-        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      var theme = (saved === 'dark') ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --bg-header: rgba(244, 246, 249, 0.86);
+      --bg: #ffffff;
+      --bg-alt: #f3f4f6;
       --card: #ffffff;
-      --text: #111827;
-      --text-muted: #4b5563;
-      --text-soft: #6b7280;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --text: #111111;
+      --text-muted: #4a4a4a;
+      --text-soft: #6b6b6b;
+      --border: #d4d4d4;
+      --border-strong: #b8b8b8;
+      --nav-border: #1a1a1a;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --accent-soft-border: #bfdbfe;
-      --accent-soft-text: #1d4ed8;
+      /* Тёмно-зелёный акцент */
+      --accent: #1b5e20;
+      --accent-hover: #144a18;
+      --accent-soft: #e8f5e9;
+      --accent-soft-border: #a5d6a7;
+      --accent-soft-text: #1b5e20;
 
-      --amber: #d97706;
-      --amber-hover: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-soft-border: #fde68a;
-      --amber-soft-text: #b45309;
+      /* Серая аура при наведении в светлой теме (увеличена) */
+      --nav-glow: rgba(0, 0, 0, 0.34);
 
-      --code-bg: #f3f4f6;
-      --code-border: #e5e7eb;
-      --code-text: #1f2937;
+      /* Оранжевый акцент для «Не знаю» */
+      --orange: #ef6c00;
+      --orange-hover: #d86000;
+      --orange-soft: #fff3e0;
+      --orange-soft-border: #ffcc80;
+      --orange-soft-text: #d85a00;
 
-      --danger-text: #6b7280;
+      --code-bg: #f1f1f1;
+      --code-border: #dcdcdc;
+      --code-text: #1a1a1a;
+
       --danger-active-bg: #fef2f2;
       --danger-active-border: #fecaca;
       --danger-active-text: #b91c1c;
@@ -57,196 +59,427 @@
       --svg-box-green: #dcfce7;
       --svg-box-gray: #f1f5f9;
       --svg-stroke: #64748b;
+
+      --font-display: Impact, "Arial Black", "Roboto Condensed", sans-serif;
     }
 
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --bg-header: rgba(15, 23, 42, 0.86);
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --border: #334155;
-      --border-strong: #475569;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+      /* Нейтральный тёмно-серый */
+      --bg: #2c2c2c;
+      --bg-alt: #242424;
+      --card: #363636;
+      --text: #f3f3f3;
+      --text-muted: #d0d0d0;
+      --text-soft: #a3a3a3;
+      --border: #4a4a4a;
+      --border-strong: #5e5e5e;
+      --nav-border: #e5e5e5;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-soft-border: rgba(59, 130, 246, 0.42);
-      --accent-soft-text: #93c5fd;
+      /* Тёмно-зелёный акцент */
+      --accent: #226b27;
+      --accent-hover: #1b561f;
+      --accent-soft: rgba(46, 125, 50, 0.25);
+      --accent-soft-border: rgba(102, 187, 106, 0.5);
+      --accent-soft-text: #a5d6a7;
 
-      --amber: #f59e0b;
-      --amber-hover: #d97706;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-soft-border: rgba(245, 158, 11, 0.42);
-      --amber-soft-text: #fcd34d;
+      /* Светло-серая аура в тёмной теме */
+      --nav-glow: rgba(255, 255, 255, 0.38);
 
-      --code-bg: #0f172a;
-      --code-border: #334155;
-      --code-text: #e2e8f0;
+      /* Оранжевый акцент для «Не знаю» */
+      --orange: #f57c00;
+      --orange-hover: #ef6c00;
+      --orange-soft: rgba(245, 124, 0, 0.22);
+      --orange-soft-border: rgba(255, 183, 77, 0.55);
+      --orange-soft-text: #ffb74d;
 
-      --danger-text: #94a3b8;
-      --danger-active-bg: rgba(239, 68, 68, 0.16);
-      --danger-active-border: rgba(239, 68, 68, 0.45);
+      --code-bg: #232323;
+      --code-border: #4a4a4a;
+      --code-text: #f0f0f0;
+
+      --danger-active-bg: rgba(239, 68, 68, 0.18);
+      --danger-active-border: rgba(239, 68, 68, 0.5);
       --danger-active-text: #fca5a5;
 
-      --svg-bg: #0f172a;
+      --svg-bg: #262626;
       --svg-box-blue: rgba(59, 130, 246, 0.22);
       --svg-box-yellow: rgba(245, 158, 11, 0.22);
       --svg-box-green: rgba(34, 197, 94, 0.20);
-      --svg-box-gray: #1e293b;
-      --svg-stroke: #64748b;
+      --svg-box-gray: #333333;
+      --svg-stroke: #888888;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
+      min-height: 100vh;
+      background: var(--bg);
       color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-      line-height: 1.55;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     body {
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Закреплённая верхняя панель */
-    .topbar {
+    [hidden] { display: none !important; }
+
+    /* Верхняя навигация */
+    .site-nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--bg-header);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      border-bottom: 3px solid var(--nav-border);
     }
 
-    .topbar-inner {
-      max-width: 820px;
+    .site-nav-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 20px 10px;
+      padding: 18px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      padding: 4px 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: lowercase;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: text-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    /* Увеличенная серая аура при наведении */
+    .nav-link:hover {
+      text-shadow: 0 0 18px var(--nav-glow), 0 0 36px var(--nav-glow), 0 4px 12px var(--nav-glow);
+    }
+
+    /* Выбранный пункт просто подчёркивается */
+    .nav-link.is-active {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 3px;
+    }
+
+    .nav-left { justify-self: start; }
+    .nav-center { justify-self: center; }
+    .nav-right { justify-self: end; }
+
+    /* Переключатель темы — иконка солнца/луны в правом верхнем углу */
+    .theme-btn {
+      position: fixed;
+      top: 90px;
+      right: 26px;
+      z-index: 60;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 14px var(--nav-glow));
+    }
+
+    .theme-btn svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Экраны (вкладки) */
+    .view {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Главная */
+    .hero {
+      min-height: calc(100vh - 160px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 12px 60px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 11vw, 7.6rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 18px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.6vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* Шапка внутренних разделов */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-right: 52px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* Кнопка «← на главную» */
+    .back-home {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: lowercase;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: text-shadow 0.2s ease, opacity 0.15s ease;
+    }
+
+    .back-home:hover {
+      text-shadow: 0 0 16px var(--nav-glow), 0 0 28px var(--nav-glow);
+      opacity: 0.9;
+    }
+
+    /* Сетка карточек */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .portal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .topbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .portal-card-subject {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--accent-soft-text);
+      line-height: 1.15;
     }
 
-    .site-title {
+    .portal-card-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .portal-card h3 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
       color: var(--text);
     }
 
-    .theme-btn {
+    .portal-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .exam-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .exam-details strong { color: var(--text); }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Кнопки — единый стиль */
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--card);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 500;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 6px;
       font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
     }
 
-    .theme-btn:hover {
-      border-color: var(--accent);
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary-soft {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-soft-text);
+    }
+    .btn-neutral {
+      background: var(--card);
+      border-color: var(--border-strong);
       color: var(--text);
     }
-
-    .theme-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
+    .btn-neutral:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent-soft-text);
     }
 
-    .stats-row {
+    .btn-orange {
+      background: var(--orange-soft);
+      border-color: var(--orange-soft-border);
+      color: var(--orange-soft-text);
+    }
+    .btn-orange:hover:not(:disabled) { border-color: var(--orange); }
+    .btn-orange[aria-pressed="true"] {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    /* Встроенный универсальный тренажёр карточек */
+    .trainer-shell {
+      max-width: 820px;
+      margin: 8px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .trainer-topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       font-variant-numeric: tabular-nums;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     .stat-pill {
       color: var(--text-muted);
       font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--card);
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--bg-alt);
       border: 1px solid var(--border);
     }
 
-    .stat-pill strong {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .stat-pill strong { color: var(--text); }
 
     .unknown-counter-btn {
       margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--amber-soft-border);
-      background: var(--amber-soft);
-      color: var(--amber-soft-text);
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--orange-soft-border);
+      background: var(--orange-soft);
+      color: var(--orange-soft-text);
+      font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
     }
 
-    .unknown-counter-btn:hover:not(:disabled) {
-      border-color: var(--amber);
-    }
-
-    .unknown-counter-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
+    .unknown-counter-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .unknown-counter-btn.is-active {
-      background: var(--amber);
-      border-color: var(--amber);
+      background: var(--orange);
+      border-color: var(--orange);
       color: #ffffff;
     }
 
-    [data-theme="dark"] .unknown-counter-btn.is-active {
-      color: #0f172a;
+    .review-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-soft-border);
+      color: var(--orange-soft-text);
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    /* Тонкая полоса прогресса */
     .progress-track {
       width: 100%;
-      height: 3px;
+      height: 4px;
+      border-radius: 2px;
       background: var(--border);
       overflow: hidden;
     }
@@ -258,63 +491,12 @@
       transition: width 0.25s ease, background-color 0.2s ease;
     }
 
-    .progress-fill.is-review {
-      background: var(--amber);
-    }
+    .progress-fill.is-review { background: var(--orange); }
 
-    /* Основной контейнер */
-    .main {
-      flex: 1;
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 24px 20px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Плашка режима повторения */
-    .review-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-soft-border);
-      color: var(--amber-soft-text);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .review-banner[hidden] {
-      display: none;
-    }
-
-    .review-banner-btn {
-      padding: 5px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--amber-soft-border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 500;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .review-banner-btn:hover {
-      border-color: var(--amber);
-    }
-
-    /* Карточка вопроса */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 10px;
       box-shadow: var(--shadow);
       padding: 26px 28px;
       display: flex;
@@ -326,111 +508,84 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .category-label {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-soft);
     }
 
     .status-badge {
-      display: inline-flex;
-      align-items: center;
       padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-soft-border);
-      color: var(--amber-soft-text);
-      font-size: 0.76rem;
+      border-radius: 6px;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-soft-border);
+      color: var(--orange-soft-text);
+      font-size: 0.75rem;
       font-weight: 600;
-    }
-
-    .status-badge[hidden] {
-      display: none;
     }
 
     .question-text {
       margin: 0;
-      font-size: 1.28rem;
+      font-size: 1.22rem;
       font-weight: 600;
       line-height: 1.45;
       color: var(--text);
-      letter-spacing: -0.01em;
     }
 
-    /* Плавное раскрытие ответа через grid-template-rows */
     .answer-collapse {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.28s ease, opacity 0.24s ease;
+      transition: grid-template-rows 0.26s ease, opacity 0.22s ease;
     }
 
-    .answer-collapse.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .answer-inner {
-      overflow: hidden;
-    }
+    .answer-collapse.is-open { grid-template-rows: 1fr; opacity: 1; }
+    .answer-inner { overflow: hidden; }
 
     .answer-content {
-      margin-top: 2px;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.62;
     }
 
     .answer-heading {
       margin: 0 0 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent-soft-text);
     }
 
-    .answer-content p {
-      margin: 0 0 10px;
-    }
-
-    .answer-content p:last-child {
-      margin-bottom: 0;
-    }
-
-    .answer-content ul,
-    .answer-content ol {
-      margin: 6px 0 12px;
-      padding-left: 22px;
-    }
-
-    .answer-content li {
-      margin-bottom: 4px;
-    }
+    .answer-content p { margin: 0 0 10px; }
+    .answer-content p:last-child { margin-bottom: 0; }
+    .answer-content ul, .answer-content ol { margin: 6px 0 12px; padding-left: 22px; }
+    .answer-content li { margin-bottom: 4px; }
 
     .answer-content code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.88em;
       background: var(--code-bg);
       border: 1px solid var(--code-border);
       color: var(--code-text);
       padding: 1px 5px;
-      border-radius: 5px;
+      border-radius: 4px;
       word-break: break-word;
     }
 
+    /* Встроенные SVG-схемы и таблицы внутри ответов */
     .diagram-wrap {
       margin: 12px 0;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--svg-bg);
       overflow-x: auto;
@@ -451,219 +606,54 @@
       text-align: center;
     }
 
-    .answer-table-wrap {
-      margin: 12px 0;
-      overflow-x: auto;
-    }
-
-    .answer-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    .answer-table th,
-    .answer-table td {
+    .answer-table-wrap { margin: 12px 0; overflow-x: auto; }
+    .answer-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .answer-table th, .answer-table td {
       padding: 8px 10px;
       text-align: left;
       border: 1px solid var(--border);
       vertical-align: top;
     }
+    .answer-table th { background: var(--code-bg); color: var(--text); font-weight: 600; }
 
-    .answer-table th {
-      background: var(--code-bg);
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Кнопки управления */
-    .actions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .nav-grid {
+    .actions-grid, .nav-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
-      text-align: center;
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary-soft {
-      background: var(--accent-soft);
-      border-color: var(--accent-soft-border);
-      color: var(--accent-soft-text);
-    }
-
-    .btn-primary-soft:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
-
-    .btn-amber {
-      background: var(--amber-soft);
-      border-color: var(--amber-soft-border);
-      color: var(--amber-soft-text);
-    }
-
-    .btn-amber:hover:not(:disabled) {
-      border-color: var(--amber);
-    }
-
-    .btn-amber[aria-pressed="true"] {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #ffffff;
-    }
-
-    [data-theme="dark"] .btn-amber[aria-pressed="true"] {
-      color: #0f172a;
-    }
-
-    .btn-neutral {
-      background: var(--card);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-neutral:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent-soft-text);
-    }
-
-    /* Экраны завершения */
-    .summary-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .summary-subtitle {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .summary-stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .summary-stats { display: flex; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
     .summary-stat {
       flex: 1;
       min-width: 140px;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--svg-bg);
     }
+    .summary-stat-label { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 4px; }
+    .summary-stat-value { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .summary-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .summary-stat-label {
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      margin-bottom: 4px;
-    }
-
-    .summary-stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .summary-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Подсказки горячих клавиш */
     .hints {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 18px;
+      text-align: center;
       font-size: 0.8rem;
       color: var(--text-soft);
-    }
-
-    .hint-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    kbd {
-      display: inline-block;
-      padding: 2px 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      line-height: 1.2;
-    }
-
-    /* Подвал и кнопка сброса */
-    .footer {
-      max-width: 820px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 20px 28px;
-      display: flex;
-      justify-content: center;
     }
 
     .reset-btn {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid transparent;
+      align-self: center;
       background: transparent;
-      color: var(--danger-text);
+      border: 1px solid transparent;
+      color: var(--text-soft);
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .reset-btn:hover {
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .reset-btn:hover { color: var(--text); border-color: var(--border); }
 
     .reset-btn.is-confirm {
       background: var(--danger-active-bg);
@@ -671,740 +661,243 @@
       color: var(--danger-active-text);
     }
 
-    @media (max-width: 600px) {
-      .topbar-inner {
-        padding: 10px 14px 8px;
-      }
-
-      .main {
-        padding: 16px 14px 24px;
-      }
-
-      .card {
-        padding: 20px 18px;
-        border-radius: 14px;
-      }
-
-      .question-text {
-        font-size: 1.12rem;
-      }
-
-      .actions-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .unknown-counter-btn {
-        margin-left: 0;
-      }
+    @media (max-width: 640px) {
+      .site-nav-inner { padding: 14px 16px; }
+      .theme-btn { top: 74px; right: 12px; width: 42px; height: 42px; }
+      .theme-btn svg { width: 26px; height: 26px; }
+      .view { padding: 24px 14px 64px; }
+      .section-head { padding-right: 44px; }
+      .card { padding: 18px 16px; }
+      .actions-grid { grid-template-columns: 1fr; }
+      .unknown-counter-btn { margin-left: 0; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-row">
-        <h1 class="site-title">Основы ОС · Вопросы</h1>
-        <button type="button" id="themeToggle" class="theme-btn" aria-label="Переключить тему">
-          <span id="themeIcon" aria-hidden="true"></span>
-          <span id="themeLabel">Тёмная тема</span>
-        </button>
-      </div>
-      <div class="stats-row">
-        <span class="stat-pill">Пройдено: <strong id="doneCount">0</strong></span>
-        <span class="stat-pill">Осталось: <strong id="leftCount">0</strong></span>
-        <button type="button" id="unknownNavBtn" class="unknown-counter-btn" disabled>
-          Не знаю: <span id="unknownCount">0</span>
-        </button>
-      </div>
+  <!-- Верхняя панель навигации -->
+  <nav class="site-nav" aria-label="Основная навигация">
+    <div class="site-nav-inner">
+      <button type="button" class="nav-link nav-left" data-tab="theory">теория</button>
+      <button type="button" class="nav-link nav-center" data-tab="schedule">расписание</button>
+      <button type="button" class="nav-link nav-right" data-tab="tests">тесты</button>
     </div>
-    <div class="progress-track" aria-hidden="true">
-      <div id="progressFill" class="progress-fill"></div>
+  </nav>
+
+  <!-- Иконка переключения темы (солнце / полумесяц) -->
+  <button type="button" id="themeToggle" class="theme-btn" aria-label="Переключить тему" title="Переключить тему"></button>
+
+  <!-- Главный экран -->
+  <main id="view-home" class="view">
+    <section class="hero">
+      <h1 class="hero-title">ЭКЗАМЕНЫ ГУАП</h1>
+      <p class="hero-sub">ДЛЯ ГРУППЫ 4441</p>
+    </section>
+  </main>
+
+  <!-- Вкладка «теория» -->
+  <main id="view-theory" class="view" hidden>
+    <div class="section-head">
+      <h2 class="section-title">Теория и конспекты</h2>
+      <button type="button" class="back-home" data-tab="home">← на главную</button>
     </div>
-  </header>
-
-  <main class="main">
-    <div id="reviewBanner" class="review-banner" hidden>
-      <span>Повторение: Не знаю</span>
-      <button type="button" id="backToMainBtn" class="review-banner-btn">К основным вопросам</button>
-    </div>
-
-    <section id="cardContainer" class="card" aria-live="polite"></section>
-
-    <div class="hints" aria-label="Горячие клавиши">
-      <span class="hint-item"><kbd>Space</kbd> показать / скрыть ответ</span>
-      <span class="hint-item"><kbd>X</kbd> / <kbd>D</kbd> «Не знаю» / убрать</span>
-      <span class="hint-item"><kbd>←</kbd> предыдущий</span>
-      <span class="hint-item"><kbd>→</kbd> / <kbd>Enter</kbd> некст вопрос</span>
+    <div class="grid-cards">
+      <article class="portal-card">
+        <span class="portal-card-subject">Операционные системы</span>
+        <h3>Краткий конспект к экзамену (13 стр.)</h3>
+        <p>Выжимка по всем 42 темам на основе пособия Кучина и Молчанова (ГУАП, 2017) со всеми 33 схемами и формулами.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="ОС_краткий_конспект.pdf" target="_blank" rel="noopener">Открыть PDF</a>
+        </div>
+      </article>
+      <article class="portal-card">
+        <span class="portal-card-subject">Новый предмет</span>
+        <h3>Место для следующего конспекта</h3>
+        <p>Скоро тут может появиться новая теория.</p>
+        <div class="card-actions">
+          <button type="button" class="btn btn-neutral" disabled>Скоро</button>
+        </div>
+      </article>
     </div>
   </main>
 
-  <footer class="footer">
-    <button type="button" id="resetBtn" class="reset-btn">Сбросить прогресс</button>
-  </footer>
+  <!-- Вкладка «расписание» (загружается из data/schedule.js) -->
+  <main id="view-schedule" class="view" hidden>
+    <div class="section-head">
+      <h2 class="section-title">Расписание экзаменов · 4441</h2>
+      <button type="button" class="back-home" data-tab="home">← на главную</button>
+    </div>
+    <div id="schedule-grid" class="grid-cards"></div>
+  </main>
+
+  <!-- Вкладка «тесты» (колоды загружаются из папки tests/) -->
+  <main id="view-tests" class="view" hidden>
+    <div class="section-head">
+      <h2 class="section-title">Карточные тесты</h2>
+      <button type="button" class="back-home" data-tab="home">← на главную</button>
+    </div>
+
+    <div id="tests-list" class="grid-cards"></div>
+
+    <!-- Встроенный универсальный тренажёр карточек (скрыт до выбора теста) -->
+    <div id="trainer-shell" class="trainer-shell" hidden>
+      <div class="trainer-topbar">
+        <button type="button" id="closeTrainerBtn" class="btn btn-neutral" style="padding:5px 12px;font-size:0.84rem;">← К списку тестов</button>
+        <span class="stat-pill">Пройдено: <strong id="doneCount">0</strong></span>
+        <span class="stat-pill">Осталось: <strong id="leftCount">0</strong></span>
+        <button type="button" id="unknownNavBtn" class="unknown-counter-btn" disabled>Не знаю: <span id="unknownCount">0</span></button>
+      </div>
+      <div id="reviewBanner" class="review-banner" hidden>
+        <span>Повторение: Не знаю</span>
+        <button type="button" id="backToMainBtn" class="btn btn-neutral" style="padding:4px 10px;font-size:0.8rem;">К основным вопросам</button>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <section id="cardContainer" class="card" aria-live="polite"></section>
+      <div class="hints">Space — ответ · X / D — «Не знаю» · ← предыдущий · → / Enter — некст вопрос</div>
+      <button type="button" id="resetBtn" class="reset-btn">Сбросить прогресс</button>
+    </div>
+  </main>
+
+  <!-- Подключение вынесенных данных: расписание и колоды тестов -->
+  <script src="data/schedule.js"></script>
+  <script src="tests/os.js"></script>
+  <!-- Чтобы добавить новый тест, просто подключи новый файл ниже:
+       <script src="tests/new_subject.js"></script> -->
 
   <script>
     (function () {
       'use strict';
 
-      // Уникальные ключи localStorage под данную тему
-      var STATE_KEY = 'os_kychin_trainer_state_v1';
-      var THEME_KEY = 'os_kychin_trainer_theme';
+      var THEME_KEY = 'exams_guap_4441_theme';
 
-      // Вспомогательные SVG-схемы (офлайн, адаптивные под светлую и тёмную темы)
-      var SVG_SEG_DESC = ''
-        + '<div class="diagram-wrap">'
-        + '<svg viewBox="0 0 640 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Структура 8-байтового дескриптора сегмента">'
-        + '<text x="80" y="18" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 7</text>'
-        + '<text x="240" y="18" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 6</text>'
-        + '<text x="400" y="18" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 5</text>'
-        + '<text x="560" y="18" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 4</text>'
-        + '<rect x="10" y="26" width="140" height="52" rx="4" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/>'
-        + '<text x="80" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">База</text>'
-        + '<text x="80" y="66" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 24–31</text>'
-        + '<rect x="150" y="26" width="180" height="52" rx="4" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/>'
-        + '<text x="240" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">G  D  0  X</text>'
-        + '<text x="240" y="66" text-anchor="middle" font-size="11" fill="var(--text-muted)">Размер (биты 16–19)</text>'
-        + '<rect x="330" y="26" width="140" height="52" rx="4" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/>'
-        + '<text x="400" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Права доступа</text>'
-        + '<text x="400" y="66" text-anchor="middle" font-size="11" fill="var(--text-muted)">P | DPL | S | Тип</text>'
-        + '<rect x="470" y="26" width="160" height="52" rx="4" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/>'
-        + '<text x="550" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">База</text>'
-        + '<text x="550" y="66" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 16–23</text>'
-        + '<text x="170" y="98" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 3 — Байт 2</text>'
-        + '<text x="480" y="98" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 1 — Байт 0</text>'
-        + '<rect x="10" y="106" width="320" height="48" rx="4" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/>'
-        + '<text x="170" y="127" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">База (Base)</text>'
-        + '<text x="170" y="143" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 0–15</text>'
-        + '<rect x="330" y="106" width="300" height="48" rx="4" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/>'
-        + '<text x="480" y="127" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Размер сегмента (Limit)</text>'
-        + '<text x="480" y="143" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 0–15</text>'
-        + '</svg>'
-        + '<div class="diagram-caption">Структура 8-байтового дескриптора сегмента (по рис. 17 пособия)</div>'
-        + '</div>';
-
-      var SVG_ACCESS_BYTE = ''
-        + '<div class="diagram-wrap">'
-        + '<svg viewBox="0 0 640 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Байт прав доступа дескриптора сегмента">'
-        + '<text x="85" y="16" font-size="11" fill="var(--text-soft)">Системный (S=0)</text>'
-        + '<rect x="85" y="22" width="52" height="30" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/><text x="111" y="42" text-anchor="middle" font-size="12" fill="var(--text)">P (7)</text>'
-        + '<rect x="137" y="22" width="104" height="30" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/><text x="189" y="42" text-anchor="middle" font-size="12" fill="var(--text)">DPL (6–5)</text>'
-        + '<rect x="241" y="22" width="60" height="30" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/><text x="271" y="42" text-anchor="middle" font-size="12" fill="var(--text)">S=0 (4)</text>'
-        + '<rect x="301" y="22" width="250" height="30" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/><text x="426" y="42" text-anchor="middle" font-size="12" fill="var(--text)">Тип (биты 3–0)</text>'
-        + '<text x="85" y="72" font-size="11" fill="var(--text-soft)">Кодовый (S=1, E=1)</text>'
-        + '<rect x="85" y="78" width="52" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="111" y="98" text-anchor="middle" font-size="12" fill="var(--text)">P</text>'
-        + '<rect x="137" y="78" width="104" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="189" y="98" text-anchor="middle" font-size="12" fill="var(--text)">DPL</text>'
-        + '<rect x="241" y="78" width="60" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="271" y="98" text-anchor="middle" font-size="12" fill="var(--text)">S=1</text>'
-        + '<rect x="301" y="78" width="62" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="332" y="98" text-anchor="middle" font-size="12" fill="var(--text)">E=1</text>'
-        + '<rect x="363" y="78" width="62" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="394" y="98" text-anchor="middle" font-size="12" fill="var(--text)">C</text>'
-        + '<rect x="425" y="78" width="63" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="456" y="98" text-anchor="middle" font-size="12" fill="var(--text)">R</text>'
-        + '<rect x="488" y="78" width="63" height="30" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="519" y="98" text-anchor="middle" font-size="12" fill="var(--text)">A</text>'
-        + '<text x="85" y="128" font-size="11" fill="var(--text-soft)">Данных / стека (S=1, E=0)</text>'
-        + '<rect x="85" y="134" width="52" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="111" y="150" text-anchor="middle" font-size="12" fill="var(--text)">P</text>'
-        + '<rect x="137" y="134" width="104" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="189" y="150" text-anchor="middle" font-size="12" fill="var(--text)">DPL</text>'
-        + '<rect x="241" y="134" width="60" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="271" y="150" text-anchor="middle" font-size="12" fill="var(--text)">S=1</text>'
-        + '<rect x="301" y="134" width="62" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="332" y="150" text-anchor="middle" font-size="12" fill="var(--text)">E=0</text>'
-        + '<rect x="363" y="134" width="62" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="394" y="150" text-anchor="middle" font-size="12" fill="var(--text)">ED</text>'
-        + '<rect x="425" y="134" width="63" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="456" y="150" text-anchor="middle" font-size="12" fill="var(--text)">W</text>'
-        + '<rect x="488" y="134" width="63" height="24" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="519" y="150" text-anchor="middle" font-size="12" fill="var(--text)">A</text>'
-        + '</svg>'
-        + '<div class="diagram-caption">Поля 5-го байта прав доступа (по рис. 18 пособия)</div>'
-        + '</div>';
-
-      var SVG_GDT_LDT = ''
-        + '<div class="diagram-wrap">'
-        + '<svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сравнение доступа к GDT и LDT">'
-        + '<rect x="14" y="12" width="290" height="222" rx="10" fill="none" stroke="var(--border-strong)"/>'
-        + '<text x="159" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">GDT (TI = 0) — 2 этапа</text>'
-        + '<rect x="59" y="50" width="200" height="32" rx="6" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="159" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">GDTR</text>'
-        + '<text x="159" y="99" text-anchor="middle" font-size="14" fill="var(--text-soft)">↓</text>'
-        + '<rect x="59" y="106" width="200" height="32" rx="6" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/><text x="159" y="127" text-anchor="middle" font-size="12" fill="var(--text)">Таблица GDT (выбор по Index)</text>'
-        + '<text x="159" y="155" text-anchor="middle" font-size="14" fill="var(--text-soft)">↓</text>'
-        + '<rect x="59" y="162" width="200" height="32" rx="6" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="159" y="183" text-anchor="middle" font-size="12" fill="var(--text)">Дескриптор → Сегмент памяти</text>'
-        + '<text x="159" y="218" text-anchor="middle" font-size="11" fill="var(--text-soft)">База сегмента + EIP</text>'
-        + '<rect x="336" y="12" width="290" height="222" rx="10" fill="none" stroke="var(--border-strong)"/>'
-        + '<text x="481" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">LDT (TI = 1) — 3 этапа</text>'
-        + '<rect x="371" y="44" width="220" height="28" rx="6" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/><text x="481" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">GDTR + LDTR</text>'
-        + '<text x="481" y="86" text-anchor="middle" font-size="13" fill="var(--text-soft)">↓</text>'
-        + '<rect x="371" y="92" width="220" height="28" rx="6" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/><text x="481" y="110" text-anchor="middle" font-size="12" fill="var(--text)">Дескриптор LDT в GDT</text>'
-        + '<text x="481" y="134" text-anchor="middle" font-size="13" fill="var(--text-soft)">↓</text>'
-        + '<rect x="371" y="140" width="220" height="28" rx="6" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/><text x="481" y="158" text-anchor="middle" font-size="12" fill="var(--text)">Таблица LDT (выбор по Index)</text>'
-        + '<text x="481" y="182" text-anchor="middle" font-size="13" fill="var(--text-soft)">↓</text>'
-        + '<rect x="371" y="188" width="220" height="28" rx="6" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/><text x="481" y="206" text-anchor="middle" font-size="12" fill="var(--text)">Дескриптор → Сегмент (+ EIP)</text>'
-        + '</svg>'
-        + '<div class="diagram-caption">Сравнение доступа к дескрипторам сегментов в GDT и LDT (по рис. 19–20)</div>'
-        + '</div>';
-
-      var SVG_GATE = ''
-        + '<div class="diagram-wrap">'
-        + '<svg viewBox="0 0 640 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Структура 8-байтового шлюза вызова">'
-        + '<text x="165" y="18" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байты 3–2</text>'
-        + '<text x="475" y="18" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байты 1–0</text>'
-        + '<rect x="10" y="26" width="310" height="48" rx="4" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/>'
-        + '<text x="165" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Селектор сегмента (16 бит)</text>'
-        + '<text x="165" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">указывает на вызываемый сегмент</text>'
-        + '<rect x="320" y="26" width="310" height="48" rx="4" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/>'
-        + '<text x="475" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Относительный адрес / смещение</text>'
-        + '<text x="475" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 0–15</text>'
-        + '<text x="165" y="96" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байты 7–6</text>'
-        + '<text x="400" y="96" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 5</text>'
-        + '<text x="555" y="96" text-anchor="middle" font-size="12" fill="var(--text-soft)">Байт 4</text>'
-        + '<rect x="10" y="104" width="310" height="48" rx="4" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/>'
-        + '<text x="165" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Относительный адрес / смещение</text>'
-        + '<text x="165" y="142" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 16–31</text>'
-        + '<rect x="320" y="104" width="160" height="48" rx="4" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/>'
-        + '<text x="400" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Права доступа</text>'
-        + '<text x="400" y="142" text-anchor="middle" font-size="11" fill="var(--text-muted)">P | DPL | 0 | T | 1 0 0</text>'
-        + '<rect x="480" y="104" width="150" height="48" rx="4" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/>'
-        + '<text x="555" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">000 | WC</text>'
-        + '<text x="555" y="142" text-anchor="middle" font-size="11" fill="var(--text-muted)">5 бит (0–31 парам.)</text>'
-        + '</svg>'
-        + '<div class="diagram-caption">Структура шлюза вызова (по рис. 23–24 пособия)</div>'
-        + '</div>';
-
-      var SVG_SEG_PAGE = ''
-        + '<div class="diagram-wrap">'
-        + '<svg viewBox="0 0 640 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Преобразование линейного адреса в физический">'
-        + '<rect x="20" y="14" width="195" height="42" rx="4" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/>'
-        + '<text x="117" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Table (10 бит)</text>'
-        + '<text x="117" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 31–22</text>'
-        + '<rect x="215" y="14" width="195" height="42" rx="4" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/>'
-        + '<text x="312" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Page (10 бит)</text>'
-        + '<text x="312" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 21–12</text>'
-        + '<rect x="410" y="14" width="210" height="42" rx="4" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/>'
-        + '<text x="515" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Byte (12 бит)</text>'
-        + '<text x="515" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">биты 11–0</text>'
-        + '<line x1="117" y1="56" x2="117" y2="86" stroke="var(--svg-stroke)" stroke-width="1.5"/>'
-        + '<line x1="312" y1="56" x2="312" y2="86" stroke="var(--svg-stroke)" stroke-width="1.5"/>'
-        + '<line x1="515" y1="56" x2="515" y2="86" stroke="var(--svg-stroke)" stroke-width="1.5"/>'
-        + '<rect x="35" y="86" width="165" height="60" rx="8" fill="var(--svg-box-blue)" stroke="var(--svg-stroke)"/>'
-        + '<text x="117" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Каталог разделов</text>'
-        + '<text x="117" y="130" text-anchor="middle" font-size="11" fill="var(--text-muted)">дескриптор таблицы</text>'
-        + '<text x="215" y="120" text-anchor="middle" font-size="16" fill="var(--text-soft)">→</text>'
-        + '<rect x="230" y="86" width="165" height="60" rx="8" fill="var(--svg-box-yellow)" stroke="var(--svg-stroke)"/>'
-        + '<text x="312" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Таблица страниц</text>'
-        + '<text x="312" y="130" text-anchor="middle" font-size="11" fill="var(--text-muted)">дескриптор страницы</text>'
-        + '<text x="410" y="120" text-anchor="middle" font-size="16" fill="var(--text-soft)">→</text>'
-        + '<rect x="425" y="86" width="180" height="60" rx="8" fill="var(--svg-box-green)" stroke="var(--svg-stroke)"/>'
-        + '<text x="515" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">Физическая страница</text>'
-        + '<text x="515" y="130" text-anchor="middle" font-size="11" fill="var(--text-muted)">размер 4 Кбайт</text>'
-        + '<rect x="55" y="162" width="125" height="32" rx="6" fill="var(--svg-box-gray)" stroke="var(--svg-stroke)"/>'
-        + '<text x="117" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">CR3 (31–12)</text>'
-        + '<line x1="117" y1="162" x2="117" y2="146" stroke="var(--svg-stroke)" stroke-width="1.5"/>'
-        + '<text x="515" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Итого: Физический адрес</text>'
-        + '</svg>'
-        + '<div class="diagram-caption">Сегментно-страничное преобразование линейного адреса в физический (по рис. 26)</div>'
-        + '</div>';
-
-      // Массив карточек строго по материалам пособия и прикреплённого файла с ответами
-      var RAW_CARDS = [
-        // Глава 1 (11 контрольных вопросов)
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'В каких вычислительных системах впервые появились системные программы?',
-          a: '<p>В системах <strong>пакетной обработки</strong> данных (монитор пакетной обработки — управляющая программа по назначению и системная по способу реализации).</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Какова основная цель мультипрограммных вычислительных систем?',
-          a: '<p>Основная цель мультипрограммных вычислительных систем заключается в минимизации простоев процессора и повышении пропускной способности системы.</p>'
-           + '<p>Для этого необходимо:</p>'
-           + '<ul>'
-           + '<li>распределять процессорное время между несколькими программами;</li>'
-           + '<li>одновременно хранить в оперативной памяти коды нескольких программ;</li>'
-           + '<li>обеспечивать одновременную (параллельную) работу центрального процессора и устройств ввода-вывода.</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Что означает фраза «процесс находится в активном состоянии»?',
-          a: '<p>Процесс находится в активном состоянии, если он потребляет ресурсы вычислительной системы и конкурирует за них с другими процессами.</p>'
-           + '<p>К активным относятся три состояния:</p>'
-           + '<ul>'
-           + '<li><strong>Готовность</strong> (<code>Г</code>) — процесс ожидает выделения процессора;</li>'
-           + '<li><strong>Выполнение</strong> (<code>В</code>) — процессор выполняет команды программы;</li>'
-           + '<li><strong>Ожидание</strong> (<code>О</code>) — процесс ожидает освобождения ресурса или наступления события.</li>'
-           + '</ul>'
-           + '<p>Состояние <strong>бездействия</strong> (<code>Б</code>) является пассивным.</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'В каком состоянии процесс ждёт доступа к процессору?',
-          a: '<p>В состоянии <strong>готовности</strong> (<code>Г</code>). Ему выделены или могут быть выделены все необходимые ресурсы, кроме процессора.</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Какой из указанных типов ресурсов можно считать потребляемым: файл, память, переменная, сигнал, процессор?',
-          a: '<p><strong>Сигнал</strong>. Потребляемый ресурс после своего использования некоторым процессом исчезает из системы (к ним относятся сигналы и сообщения).</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'В чём принципиальная разница между внешними и внутренними прерываниями?',
-          a: '<p><strong>Внешние прерывания</strong> связаны с работой таймера и других устройств ввода-вывода. Они носят <strong>асинхронный</strong> характер по отношению к работе центрального процессора.</p>'
-           + '<p><strong>Внутренние прерывания</strong> определяются событиями, связанными с работой самого процессора (попытка деления на ноль, переполнение разрядной сетки, формирование неправильного адреса в ОП и т. п.).</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Что значит сохранить состояние прерываемой программы?',
-          a: '<p>Сохранить её <strong>контекст задачи</strong>, т. е. запомнить на момент прерывания в определённом месте памяти содержимое регистров процессора (прежде всего счётчика команд), чтобы после обработки прерывания корректно вернуться к выполнению программы.</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Какая дисциплина обслуживания прерываний не требует выполнения прерываний самих обработчиков прерываний?',
-          a: '<p>Дисциплина <strong>с относительными приоритетами</strong>: обслуживание не прерывается даже при поступлении запросов с более высоким приоритетом; после завершения текущего обработчика обслуживается запрос с наивысшим приоритетом.</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Какие программные модули из состава ОС не войдут в состав ядра?',
-          a: '<p>В состав ядра ОС не входят <strong>вспомогательные (дискрезидентные)</strong> модули, выполняющие функции, не требующие частого использования (например, сжатие, архивирование, копирование). Они постоянно хранятся во внешней памяти и загружаются в ОП только на время выполнения.</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'Каким образом осуществляется переход из пользовательского режима в привилегированный?',
-          a: '<p><strong>Аппаратно-программным</strong> путём: переход инициируется соответствующим <strong>системным вызовом</strong> из состава <code>API</code> (или прерыванием), а физически осуществляется аппаратными средствами процессора.</p>'
-        },
-        {
-          c: 'Глава 1 · Основные понятия и архитектура ОС',
-          q: 'При микроядерной архитектуре ОС какая характеристика вычислительных систем ухудшается?',
-          a: '<p>Ухудшается <strong>производительность</strong> вычислительной системы. Это связано с тем, что при выполнении запроса клиента необходимо по крайней мере дважды переходить из пользовательского режима в привилегированный и обратно (клиент → микроядро → сервер ресурса → микроядро → клиент).</p>'
-        },
-
-        // Глава 2 (4 контрольных вопроса)
-        {
-          c: 'Глава 2 · Планирование и диспетчеризация',
-          q: 'Какая дисциплина диспетчеризации будет оптимальной, если необходимо обеспечить равный доступ к выполнению задач со всех рабочих мест во многотерминальной ВС: FCFS, RR, SRT, SJN?',
-          a: '<p><code>RR</code> (Round Robin — циклическая / карусельная дисциплина). Диспетчер выделяет каждой готовой задаче квант процессорного времени; не успевшие завершиться задачи возвращаются в конец очереди готовности.</p>'
-        },
-        {
-          c: 'Глава 2 · Планирование и диспетчеризация',
-          q: 'В чём состоит основное отличие между невытесняющими и вытесняющими дисциплинами диспетчеризации?',
-          a: '<p>Основное отличие — в возможности <strong>принудительного прерывания</strong> текущей задачи.</p>'
-           + '<ul>'
-           + '<li><strong>Невытесняющие</strong> (<code>FCFS</code>, <code>SJN</code>, <code>SRT</code> в трактовке пособия): текущая задача не прерывается ради передачи процессора другой готовой задаче.</li>'
-           + '<li><strong>Вытесняющие</strong> (<code>RR</code>, абсолютные и динамические приоритеты, многоочередные): допускают возможное прерывание выполнения текущей задачи для предоставления процессора другой готовой задаче.</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 2 · Планирование и диспетчеризация',
-          q: 'Как понимать «дискриминацию» по отношению к «длинным процессам»?',
-          a: '<p>Дискриминация длинных процессов означает, что задачи с большим временем выполнения получают меньше возможностей доступа к процессору (вынуждены дольше ждать или не имеют гарантий обслуживания) по сравнению с короткими задачами. Характерна для <code>SJN</code>, <code>SRT</code>, <code>RR</code> и абсолютных приоритетов.</p>'
-        },
-        {
-          c: 'Глава 2 · Планирование и диспетчеризация',
-          q: 'Что такое «гарантии обслуживания» и как они достигаются при диспетчеризации?',
-          a: '<p>Гарантии обслуживания означают, что каждый готовый процесс рано или поздно получит процессорное время и не будет ожидать бесконечно.</p>'
-           + '<p>В пособии это достигается использованием <strong>динамических приоритетов</strong>: приоритет задачи является функцией времени — чем дольше она находится в очереди готовности, тем выше становится её приоритет.</p>'
-        },
-
-        // Глава 3 (6 контрольных вопросов)
-        {
-          c: 'Глава 3 · Управление оперативной памятью',
-          q: 'Что такое коэффициент мультипрограммирования?',
-          a: '<p><strong>Число задач, одновременно загруженных в оперативную память</strong> вычислительной системы. Экспериментально показано, что для загрузки процессора на 90% в ОП необходимо иметь 4–5 задач.</p>'
-        },
-        {
-          c: 'Глава 3 · Управление оперативной памятью',
-          q: 'Какая стратегия распределения разделами является оптимальной с точки зрения минимизации уровня фрагментации?',
-          a: '<p><strong>Распределение подвижными разделами</strong> (со смещением/сдвигом кодов загруженных задач для образования одной непрерывной свободной области). На практике не нашла применения из-за необходимости согласования смещения кода с окончанием операций ввода-вывода.</p>'
-        },
-        {
-          c: 'Глава 3 · Управление оперативной памятью',
-          q: 'Как используется виртуальный номер сегмента при отображении виртуальных адресов в физические?',
-          a: '<p>Виртуальный номер сегмента <code>S</code> складывается с начальным адресом таблицы дескрипторов сегментов (хранящимся в специальном регистре процессора) для определения <strong>адреса конкретного дескриптора сегмента</strong> в таблице.</p>'
-        },
-        {
-          c: 'Глава 3 · Управление оперативной памятью',
-          q: 'Какая величина хранится в специальном регистре процессора при отображении виртуальных страниц в физические?',
-          a: '<p><strong>Начальный адрес таблицы дескрипторов страниц</strong> текущей выполняемой задачи. При переключении на новую задачу ОС изменяет содержимое этого регистра.</p>'
-        },
-        {
-          c: 'Глава 3 · Управление оперативной памятью',
-          q: 'Что является загружаемым в память объектом при сегментно-страничной организации памяти?',
-          a: '<p><strong>Страница</strong> (входящая в состав одного из виртуальных сегментов задачи), так как физическая память рассматривается как совокупность физических страниц того же размера.</p>'
-        },
-        {
-          c: 'Глава 3 · Управление оперативной памятью',
-          q: 'Какие значения должны содержать поле аргумента и поле функции в ячейке кэш-памяти, как дополнительный механизм сегментно-страничной организации памяти?',
-          a: '<ul>'
-           + '<li>Поле аргумента <code>X = (S, P)</code> — виртуальный номер сегмента <code>S</code> и виртуальный номер страницы <code>P</code> внутри него.</li>'
-           + '<li>Поле функции <code>Y = F</code> — номер соответствующей физической страницы <code>F</code> в оперативной памяти.</li>'
-           + '</ul>'
-        },
-
-        // Глава 4 (7 контрольных вопросов)
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'В чём разница между конкурирующими и взаимодействующими параллельными процессами?',
-          a: '<p><strong>Взаимодействующие</strong> параллельные процессы выполняют некоторую общую работу, используя при этом общие (разделяемые) ресурсы (например, задача «Поставщик — Потребитель»).</p>'
-           + '<p><strong>Конкурирующие</strong> параллельные процессы используют общие ресурсы, не выполняя общей работы в системе.</p>'
-        },
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'Что означают понятия «критический ресурс» и «критическая секция (критический интервал)»?',
-          a: '<p><strong>Критический ресурс</strong> — разделяемый ресурс, требующий строго последовательного использования (в каждый момент времени им может пользоваться только один процесс).</p>'
-           + '<p><strong>Критическая секция (критический интервал)</strong> — место в программе, в котором происходит обращение к критическому ресурсу.</p>'
-        },
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'Какой недостаток имеет метод синхронизации параллельных процессов с помощью команды «Проверка и установка»?',
-          a: '<p>Эффект <strong>«активного ожидания»</strong>: процессы, выполняя цикл <code>while</code> в ожидании разрешения на вход в свою критическую секцию, впустую потребляют процессорное время.</p>'
-        },
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'Какие критические ресурсы фигурируют в задаче «Поставщик — Потребитель»?',
-          a: '<p><strong>Пул буферов</strong> (регулируется двоичным семафором <code>S</code>), а также <strong>счётчики числа занятых и свободных буферов</strong> в пуле (числовые семафоры <code>SS</code> и <code>SN</code>).</p>'
-        },
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'Какой основной недостаток первого решения задачи «Читатели — Писатели» и как этот недостаток устраняется во втором способе решения данной задачи?',
-          a: '<p><strong>Недостаток первого решения:</strong> при интенсивном потоке запросов на чтение обновление базы данных (работа Писателей) может значительно задерживаться во времени.</p>'
-           + '<p><strong>Устранение во втором решении:</strong> вводится дополнительный двоичный семафор <code>R</code>, с помощью которого при появлении Писателя временно блокируется поток новых запросов на чтение.</p>'
-        },
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'Зачем в операциях с почтовыми ящиками используется механизм тайм-аута?',
-          a: '<p>Из-за того, что некоторые процессы не забрали свои сообщения или не смогли послать сообщения/подтверждения, связь может быть приостановлена. Пометка времени появления сообщения позволяет системной управляющей процедуре:</p>'
-           + '<ul>'
-           + '<li>уничтожать старые сообщения и освобождать гнёзда;</li>'
-           + '<li>периодически посылать процессам пустые сообщения или подтверждения, чтобы они не ждали слишком долго.</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 4 · Синхронизация параллельных процессов',
-          q: 'Какие возможности предоставляет использование мониторов при решении задач синхронизации?',
-          a: '<p>Мониторы Хоара объединяют разделяемые переменные и повторно входимые процедуры доступа к ним в единую конструкцию:</p>'
-           + '<ul>'
-           + '<li>локализация разделяемых переменных внутри тела монитора (автоматическое взаимное исключение — в мониторе одновременно может находиться только один процесс);</li>'
-           + '<li>совместное использование процессов программных модулей, представляющих критические секции (одна копия процедуры в мониторе);</li>'
-           + '<li>управление ожиданием внутри монитора через команды <code>WAIT</code> и <code>SIGNAL</code>.</li>'
-           + '</ul>'
-        },
-
-        // Глава 5 (6 контрольных вопросов)
-        {
-          c: 'Глава 5 · Тупики',
-          q: 'Условие взаимного исключения при тупике можно подавить, если разрешить неограниченное разделение всех видов ресурсов со стороны параллельных процессов. Какой ресурс нельзя неограниченно разделять: процессор, винчестер, переменные, драйвера?',
-          a: '<p><strong>Переменные</strong> (совместно используемые переменные в критических интервалах).</p>'
-        },
-        {
-          c: 'Глава 5 · Тупики',
-          q: 'Почему введение и поддержка иерархии ресурсов при подавлении условия «кругового ожидания» оказались неэффективными, как метод предотвращения тупика?',
-          a: '<p>Порядок использования ресурсов, определённый в описании процессов, часто отличается от порядка уровней иерархии. В этом случае ресурсы захватываются заранее или удерживаются без необходимости и используются крайне неэффективно.</p>'
-        },
-        {
-          c: 'Глава 5 · Тупики',
-          q: 'Почему алгоритм «Банкира» не нашёл практического применения?',
-          a: '<p>Он требует значительного времени выполнения (выполняется при каждом запросе и работает наиболее медленно, когда система близка к тупику), а также неприменим при отсутствии заранее известной информации о требованиях процессов на ресурсы.</p>'
-        },
-        {
-          c: 'Глава 5 · Тупики',
-          q: 'В какой момент должен начинать работать алгоритм распознавания тупика?',
-          a: '<p>При <strong>каждом запросе процесса на уже занятый (ранее выделенный) ресурс</strong>. В этот момент анализируются таблицы <code>RATBL</code> и <code>PWTBL</code>.</p>'
-        },
-        {
-          c: 'Глава 5 · Тупики',
-          q: 'Какую информацию о процессах и ресурсах определяет алгоритм распознавания тупика?',
-          a: '<p>На основе анализа двух таблиц — текущего распределения ресурсов <code>RATBL</code> и заблокированных процессов <code>PWTBL</code> — алгоритм определяет, существует ли <strong>замкнутая цепь взаимоисключающих и ожидающих процессов</strong> (<code>K\' = Y</code>), т. е. выполняются ли все четыре условия тупика.</p>'
-        },
-        {
-          c: 'Глава 5 · Тупики',
-          q: 'Перечислите методы восстановления работоспособности системы после распознавания тупика.',
-          a: '<ol>'
-           + '<li>Принудительный перезапуск системы (с потерей информации обо всех процессах).</li>'
-           + '<li>Принудительное завершение только тех процессов, которые находились в тупике.</li>'
-           + '<li>Принудительное последовательное завершение процессов в тупике с вызовом алгоритма распознавания после каждого завершения вплоть до исчезновения тупика.</li>'
-           + '<li>Перезапуск процессов, находящихся в тупике, с некоторой контрольной точки (предшествовавшей запросу ресурса).</li>'
-           + '<li>Перераспределение ресурсов с последующим последовательным перезапуском процессов, находящихся в тупике.</li>'
-           + '</ol>'
-        },
-
-        // Глава 6 (5 контрольных вопросов)
-        {
-          c: 'Глава 6 · Управление файлами и устройствами',
-          q: 'От каких факторов зависит время автономной работы внешнего устройства и его микроконтроллера?',
-          a: '<p>От <strong>объёма передаваемой информации</strong>, <strong>степени интеллектуальности</strong> соответствующего контроллера, <strong>быстродействия</strong> устройства ввода-вывода и т. д.</p>'
-        },
-        {
-          c: 'Глава 6 · Управление файлами и устройствами',
-          q: 'Какие методы кэширования используются при согласовании скоростей обмена данными?',
-          a: '<ul>'
-           + '<li>Буферизация данных в оперативной памяти (ОП).</li>'
-           + '<li>Использование специального дискового файла — <strong>спул-файла</strong> — в качестве буфера (например, для принтера).</li>'
-           + '<li>Использование собственной памяти внешних устройств (например, контроллеров графических станций).</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 6 · Управление файлами и устройствами',
-          q: 'Как реализуется задача разграничения порций данных разных процессов?',
-          a: '<p>Для последовательных устройств (например, принтера) система организует <strong>очередь заданий на вывод</strong> с использованием <strong>спул-файла</strong> на разделяемом устройстве прямого доступа (диске). Каждый процесс помещает данные в свой раздел спул-файла, и каждое задание представляет собой неделимую порцию данных.</p>'
-        },
-        {
-          c: 'Глава 6 · Управление файлами и устройствами',
-          q: 'Какие привлекательные свойства файловой модели имеются для представления внешних устройств?',
-          a: '<p><strong>Простота</strong> (любое устройство рассматривается как набор байт) и <strong>унифицированность</strong> для устройств любого типа (используются единые системные вызовы <code>read</code>, <code>write</code> и т. п. с указанием имени устройства и смещения).</p>'
-        },
-        {
-          c: 'Глава 6 · Управление файлами и устройствами',
-          q: 'Почему операции ввода-вывода из состава API оформляются как синхронные функции или процедуры?',
-          a: '<p>Потому что пользовательские процессы должны <strong>дождаться результатов выполнения операций ввода-вывода</strong> для своего дальнейшего корректного развития (внутренние вызовы из модулей ядра ОС обычно асинхронны).</p>'
-        },
-
-        // Глава 7 (21 контрольный вопрос)
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Содержимое каких регистров процессора i80x86 в защищённом режиме указывает на дескрипторы сегментов? Как эти регистры называются?',
-          a: '<p>Шесть 16-разрядных сегментных регистров: <code>CS</code> (код), <code>SS</code> (стек), <code>DS</code>, <code>ES</code>, <code>FS</code>, <code>GS</code> (данные).</p>'
-           + '<p>В защищённом режиме эти регистры называются <strong>селекторами</strong>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Какое назначение имеют регистры процессора LDTR и TR?',
-          a: '<ul>'
-           + '<li><code>LDTR</code> — 16-разрядный указатель (селектор) на дескриптор в <code>GDT</code>, в котором хранится адрес локальной таблицы дескрипторов <code>LDT</code> текущей задачи.</li>'
-           + '<li><code>TR</code> — 16-разрядный указатель (селектор) на дескриптор специального сегмента состояния задачи <code>TSS</code> в <code>GDT</code> (где хранится контекст текущей задачи).</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Опишите структуру дескриптора сегмента. Что такое байт прав доступа в дескрипторе сегмента? Объясните содержимое отдельных полей байта прав доступа.',
-          a: SVG_SEG_DESC
-           + '<p><strong>Байт прав доступа</strong> — 5-й байт дескриптора (при нумерации с 0). Он задаёт присутствие сегмента в памяти, уровень привилегий, тип сегмента и разрешённые операции.</p>'
-           + SVG_ACCESS_BYTE
-           + '<ul>'
-           + '<li><code>P</code> (бит 7) — признак присутствия сегмента в ОП (<code>1</code> — присутствует).</li>'
-           + '<li><code>DPL</code> (биты 6–5) — действительный уровень привилегий сегмента (<code>0..3</code>).</li>'
-           + '<li><code>S</code> (бит 4): <code>0</code> — системный дескриптор (например, <code>TSS</code>); <code>1</code> — код, данные или стек задачи.</li>'
-           + '<li>При <code>S=1, E=1</code> (код): <code>C</code> (подчинённый/неподчинённый), <code>R</code> (разрешение чтения), <code>A</code> (бит обращения).</li>'
-           + '<li>При <code>S=1, E=0</code> (данные/стек): <code>ED</code> (<code>0</code> — возрастание, <code>1</code> — убывание адресов для стека), <code>W</code> (разрешение записи), <code>A</code> (бит обращения).</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Как определяется максимальное число дескрипторов в таблице и её максимальный размер в байтах?',
-          a: '<p>Поле <code>Index</code> в селекторе занимает 13 бит, поэтому максимальное число дескрипторов в <code>GDT</code> или <code>LDT</code> равно <code>2^13 = 8192</code>.</p>'
-           + '<p>Так как размер одного дескриптора равен <code>8</code> байт (<code>2^3</code>), максимальный размер таблицы: <code>2^13 × 2^3 = 65536 байт = 64 Кбайт</code>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Чем отличается механизм доступа к дескрипторам сегментов из GDT от механизма доступа к дескрипторам сегментов, входящих в LDT?',
-          a: SVG_GDT_LDT
-           + '<p>Для <code>GDT</code> (<code>TI = 0</code>) адрес определяется в <strong>два этапа</strong>: базовый адрес таблицы берётся напрямую из <code>GDTR</code> и складывается с <code>Index</code>.</p>'
-           + '<p>Для <code>LDT</code> (<code>TI = 1</code>) — в <strong>три этапа</strong>: сначала по <code>GDTR + LDTR</code> в <code>GDT</code> находится дескриптор с базовым адресом <code>LDT</code>, затем к нему прибавляется <code>Index</code>, и потом базовый адрес сегмента складывается с <code>EIP</code>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Для чего нужны невидимые (скрытые) 8-байтовые регистры при селекторах?',
-          a: '<p>Для <strong>кэширования дескрипторов сегментов</strong> и ускорения определения линейных адресов (а также переключения задач). При повторных обращениях к тому же сегменту процессор использует содержимое скрытого регистра, минуя обращения к таблицам <code>GDT</code> / <code>LDT</code>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Что означает понятие «линейный адрес»? В каком случае этот адрес является конечным физическим адресом, а в каком случае он рассматривается как виртуальный адрес и требуется его дальнейшее преобразование?',
-          a: '<p><strong>Линейный адрес</strong> — сумма базового адреса сегмента (из дескриптора) и смещения (например, <code>EIP</code>).</p>'
-           + '<ul>'
-           + '<li>При <code>PG = 0</code> (бит 31 регистра <code>CR0</code>) — сегментная организация: линейный адрес является <strong>конечным физическим адресом</strong>.</li>'
-           + '<li>При <code>PG = 1</code> — сегментно-страничная организация: линейный адрес рассматривается как <strong>виртуальный</strong> и далее преобразуется в физический через каталог разделов и таблицу страниц (или <code>TLB</code>).</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Объясните понятие «уровень привилегий», какие значения может принимать уровень привилегий в процессоре i80x86?',
-          a: '<p>Уровень привилегий регулирует доступ к сегменту в зависимости от степени его защищённости и важности запроса. В <code>i80x86</code> установлены 4 уровня:</p>'
-           + '<ul>'
-           + '<li><code>0</code> — ядро ОС (максимальная защищённость и привилегии);</li>'
-           + '<li><code>1</code> — утилиты операционной системы;</li>'
-           + '<li><code>2</code> — служебные программы;</li>'
-           + '<li><code>3</code> — пользовательские программы.</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Что такое текущий и эффективный уровень привилегий?',
-          a: '<ul>'
-           + '<li><code>CPL</code> (текущий уровень привилегий выполняемого кода) — хранится в селекторе кода <code>CS</code> (<code>CPL = RPL</code> селектора кода).</li>'
-           + '<li><code>EPL</code> (эффективный уровень привилегий) — вычисляется как <code>EPL = max(CPL, RPL)</code>, т. е. выбирается численно большее значение (меньшие полномочия).</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Объясните правила доступа к сегментам данных и стека на основе уровней привилегий.',
-          a: '<ul>'
-           + '<li><strong>Сегмент данных:</strong> доступ разрешается, если <code>EPL &lt;= DPL</code>.</li>'
-           + '<li><strong>Сегмент стека:</strong> доступ разрешается, если <code>DPL = RPL (в SS) = CPL</code> и при этом признак записи <code>W = 1</code>.</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Что такое подчинённый и неподчинённый кодовые сегменты? Что такое «шлюз» и какова его структура? Чем отличаются механизмы доступа к подчинённым и неподчинённым кодовым сегментам на основе уровней привилегий?',
-          a: '<p><strong>Подчинённый кодовый сегмент</strong> (<code>C = 1</code>) хранит код вызываемого программного модуля; правило доступа в пособии: <code>DPL &gt;= CPL</code> (к нему могут обращаться программы с таким же или более высоким уровнем привилегий).</p>'
-           + '<p><strong>Неподчинённый кодовый сегмент</strong> (<code>C = 0</code>) используется, в частности, для кода ядра ОС; доступ к более привилегированным сегментам осуществляется через специальные дескрипторы — <strong>шлюзы (вентили)</strong> по правилу <code>CPL &lt;= DPL шлюза</code> (также проверяется <code>max(CPL, RPL) &lt;= DPL шлюза</code>).</p>'
-           + SVG_GATE
-           + '<div class="answer-table-wrap"><table class="answer-table">'
-           + '<thead><tr><th>Характеристика</th><th>Подчинённый</th><th>Неподчинённый</th></tr></thead>'
-           + '<tbody>'
-           + '<tr><td>Бит <code>C</code></td><td><code>1</code></td><td><code>0</code></td></tr>'
-           + '<tr><td>Прямой переход</td><td><code>DPL &gt;= CPL</code> (по пособию)</td><td><code>DPL = CPL</code></td></tr>'
-           + '<tr><td>Через шлюз</td><td><code>CPL &lt;= DPL шлюза</code></td><td><code>CPL &lt;= DPL шлюза</code> (контролируемый вход в более привилегированный код)</td></tr>'
-           + '</tbody></table></div>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Какие новые таблицы поддерживает процессор i80x86 при сегментно-страничной организации оперативной памяти?',
-          a: '<ul>'
-           + '<li><strong>Каталог разделов</strong> (содержит 4-байтные дескрипторы таблиц страниц; его базовый адрес хранится в <code>CR3</code>).</li>'
-           + '<li><strong>Таблицы страниц</strong> (содержат 4-байтные дескрипторы физических страниц размером 4 Кбайт).</li>'
-           + '</ul>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Как определяется исполнительный адрес при сегментно-страничной организации памяти и какой недостаток у этого механизма?',
-          a: SVG_SEG_PAGE
-           + '<p>Линейный адрес делится на поля <code>table</code> (10 бит), <code>page</code> (10 бит) и <code>byte</code> (12 бит). Адрес определяется за <strong>три обращения к памяти</strong>: к каталогу разделов, к таблице страниц и непосредственно к самой странице.</p>'
-           + '<p><strong>Недостаток:</strong> дополнительные затраты времени на преобразование адреса снижают производительность. Для ускорения используется <code>TLB</code>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Какова цель использования буфера ассоциативной трансляции TLB?',
-          a: '<p>Существенное <strong>сокращение времени преобразования линейных адресов в физические</strong> за счёт ассоциативного кэширования дескрипторов страниц (до 98% кэш-попаданий).</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Какие объекты кэшируются с помощью TLB и чему равен максимальный кэшируемый объём памяти?',
-          a: '<p>Кэшируются <strong>дескрипторы страниц</strong> (до <code>32</code> дескрипторов в 8 наборах по 4 строки). Максимальный кэшируемый объём памяти: <code>32 × 4 Кбайт = 128 Кбайт</code>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Сколько уровней встроенной кэш-памяти имеет процессор i80x86?',
-          a: '<p>В пособии рассматривается встроенная кэш-память <strong>первого уровня</strong> (<code>L1</code>, до 16 Кбайт, с блоками по 16 байт и алгоритмом замещения <code>PseudoLRU</code>), а в современных процессорах семейства используются уровни <code>L1</code>, <code>L2</code> и <code>L3</code>.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Объясните назначение сегмента TSS. Что такое контекст задачи?',
-          a: '<p><code>TSS</code> (Task State Segment) — специальный сегмент, представляющий собой <strong>описатель контекста задачи</strong> и используемый при переключении задач (его дескриптор всегда находится в <code>GDT</code>).</p>'
-           + '<p><strong>Контекст задачи</strong> — набор значений регистров процессора (как универсальных, так и некоторых управляющих, например <code>CR3</code>), необходимых для начала или возобновления выполнения задачи.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'В чём состоит механизм переключения задач?',
-          a: '<p>Выполняется командой <code>CALL CS:EIP</code>:</p>'
-           + '<ol>'
-           + '<li>Сохраняются все рабочие регистры в текущем <code>TSS</code> (через регистр <code>TR</code>).</li>'
-           + '<li>Выполняется обращение к <code>TSS</code> новой задачи (через шлюз и дескриптор <code>TSS</code> в <code>GDT</code>).</li>'
-           + '<li>В <code>TR</code> загружается селектор нового <code>TSS</code>, в <code>LDTR</code> — селектор новой <code>LDT</code>.</li>'
-           + '<li>В регистры процессора загружаются значения из нового <code>TSS</code>.</li>'
-           + '<li>В поле селектора возврата нового <code>TSS</code> записывается <code>CS</code> старой задачи и начинается её выполнение.</li>'
-           + '</ol>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Как называются дескрипторы, входящие в таблицу IDT, и каков их тип?',
-          a: '<p>Они называются <strong>коммутаторами</strong> (8-байтовые шлюзы) и бывают трёх типов:</p>'
-           + '<div class="answer-table-wrap"><table class="answer-table">'
-           + '<thead><tr><th>Тип</th><th>Назначение</th></tr></thead>'
-           + '<tbody>'
-           + '<tr><td>Коммутатор прерываний (<code>interrupt gate</code>)</td><td>Переход к обработчику в текущей задаче со сбросом флага <code>IF = 0</code> (запрещает новые прерывания)</td></tr>'
-           + '<tr><td>Коммутатор перехвата (<code>trap gate</code>)</td><td>Переход к обработчику в текущей задаче без сброса флага <code>IF</code></td></tr>'
-           + '<tr><td>Коммутатор задачи (<code>task gate</code>)</td><td>Переключение процессора на новую задачу (смену контекста через <code>TSS</code>)</td></tr>'
-           + '</tbody></table></div>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Какие прерывания вызывают выполнение обработчика, входящего в виртуальное адресное пространство текущей задачи?',
-          a: '<p>Обрабатываемые через <strong>коммутаторы прерываний</strong> (<code>interrupt gate</code>) и <strong>коммутаторы перехвата</strong> (<code>trap gate</code>) — смены контекста задачи при этом не происходит.</p>'
-        },
-        {
-          c: 'Глава 7 · Аппаратная поддержка ОС (i80x86)',
-          q: 'Какие прерывания вызывают переключение процессора на выполнение программы обработки новой задачи?',
-          a: '<p>Обрабатываемые через <strong>коммутатор задачи</strong> (<code>task gate</code>) — происходит полная смена контекста через сегмент <code>TSS</code>.</p>'
-        },
-
-        // Дополнительные вопросы (ДОП из файла)
-        {
-          c: 'ДОП · Тестовые вопросы',
-          q: 'X.1. В чём состоит основная функция кэш-памяти? (Оптимизировать размещение программ при их выполнении / ускорить процесс определения физического адреса / повысить надёжность выполнения программ)',
-          a: '<p><strong>Ускорить процесс определения физического адреса</strong> (в пособии ассоциативная кэш-память / <code>TLB</code> ускоряет преобразование виртуальных и линейных адресов в физические).</p>'
-        },
-        {
-          c: 'ДОП · Тестовые вопросы',
-          q: 'X.2. При выполнении операции V(S) один из ранее заблокированных процессов деблокируется. В какое состояние такой процесс переходит? (Выполнение / Бездействие / Готовность)',
-          a: '<p><strong>Готовность</strong> (<code>Г</code>). Он покидает очередь к семафору и ждёт выделения процессора.</p>'
-        },
-        {
-          c: 'ДОП · Тестовые вопросы',
-          q: 'X.3. В решении задачи «Читатели — Писатели» какой отрицательный эффект произойдёт, если в процедуре чтения будет отсутствовать операция P(W) (при count_r = 1)? (Нарушится требование монопольности записи в базу / нарушится требование запрета записи при параллельном чтении из базы / нарушится возможность параллельного чтения)',
-          a: '<p><strong>Нарушится требование запрета записи при параллельном чтении из базы</strong> (Писатель сможет занять семафор <code>W</code> и изменять базу одновременно с читающими процессами).</p>'
-        },
-        {
-          c: 'ДОП · Тестовые вопросы',
-          q: 'X.4. Для каких целей используются дескрипторы-шлюзы? (Для обращения к кодовым сегментам прикладных задач / при переключении задач / для реализации системных вызовов)',
-          a: '<p><strong>Для обращения к более привилегированным неподчинённым сегментам (реализации системных вызовов)</strong> и при переключении задач (в <code>GDT</code> хранятся шлюзы, используемые при переключении задач и межзадачного взаимодействия, а также для входа в код ядра ОС).</p>'
-        },
-        {
-          c: 'ДОП · Тестовые вопросы',
-          q: 'X.5. Сколько обращений к памяти необходимо сделать, чтобы определить физический адрес при сегментно-страничной организации памяти? (Два / Три / Четыре)',
-          a: '<p><strong>Три</strong> обращения: к каталогу разделов, к таблице страниц и непосредственно к самой физической странице.</p>'
-        },
-        {
-          c: 'ДОП · Тестовые вопросы',
-          q: 'X.6. Начальное значение числового поля семафора S равняется трём. Какой по счёту процесс заблокируется при обращении к операции P(S)? (Четвёртый / Третий / Пятый)',
-          a: '<p><strong>Четвёртый</strong>: первые три процесса уменьшат <code>S</code> с <code>3</code> до <code>2</code>, <code>1</code> и <code>0</code> (блокировка при <code>S &lt; 0</code>), а четвёртый получит <code>S = -1</code> и заблокируется.</p>'
-        }
-      ];
-
-      // Автоматическое присвоение уникального id каждой карточке
-      var CARDS = RAW_CARDS.map(function (item, idx) {
-        return {
-          id: 'q' + (idx + 1),
-          c: item.c,
-          q: item.q,
-          a: item.a
-        };
-      });
-
-      var CARD_MAP = {};
-      CARDS.forEach(function (card) {
-        CARD_MAP[card.id] = card;
-      });
-
-      // DOM-элементы
+      // --- Переключатель темы (солнце / полумесяц) ---
       var themeToggle = document.getElementById('themeToggle');
-      var themeIcon = document.getElementById('themeIcon');
-      var themeLabel = document.getElementById('themeLabel');
-      var doneCountEl = document.getElementById('doneCount');
-      var leftCountEl = document.getElementById('leftCount');
-      var unknownCountEl = document.getElementById('unknownCount');
-      var unknownNavBtn = document.getElementById('unknownNavBtn');
-      var progressFill = document.getElementById('progressFill');
-      var reviewBanner = document.getElementById('reviewBanner');
-      var backToMainBtn = document.getElementById('backToMainBtn');
-      var cardContainer = document.getElementById('cardContainer');
-      var resetBtn = document.getElementById('resetBtn');
-
-      // Иконки темы (солнце / луна)
       var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
       var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-      // Перемешивание Фишера–Йетса
+      function updateThemeUI(t) {
+        themeToggle.innerHTML = (t === 'dark') ? ICON_SUN : ICON_MOON;
+        themeToggle.setAttribute('aria-label', t === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        updateThemeUI(next);
+      });
+      updateThemeUI(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+      // --- Отрисовка расписания из data/schedule.js ---
+      function renderSchedule() {
+        var grid = document.getElementById('schedule-grid');
+        var list = Array.isArray(window.EXAM_SCHEDULE) ? window.EXAM_SCHEDULE.slice() : [];
+        list.sort(function (a, b) {
+          return (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '');
+        });
+        grid.innerHTML = list.map(function (ex) {
+          return '<article class="portal-card">'
+            + '<span class="portal-card-subject">' + ex.subject + '</span>'
+            + '<div class="exam-details">'
+            + '  <div><strong>Дата:</strong> ' + ex.dateLabel + '</div>'
+            + '  <div><strong>Время:</strong> ' + ex.time + '</div>'
+            + '  <div><strong>Аудитория:</strong> ' + ex.room + '</div>'
+            + '  <div><strong>Преподаватель:</strong> ' + ex.teacher + '</div>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+      }
+      renderSchedule();
+
+      // --- Переключение вкладок ---
+      var views = {
+        home: document.getElementById('view-home'),
+        theory: document.getElementById('view-theory'),
+        schedule: document.getElementById('view-schedule'),
+        tests: document.getElementById('view-tests')
+      };
+      var navBtns = document.querySelectorAll('.site-nav .nav-link');
+
+      function showTab(name) {
+        if (!views[name]) name = 'home';
+        Object.keys(views).forEach(function (k) { views[k].hidden = (k !== name); });
+        navBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tab') === name); });
+        if (history.replaceState) history.replaceState(null, '', name === 'home' ? '#' : '#' + name);
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(function (el) {
+        el.addEventListener('click', function () { showTab(el.getAttribute('data-tab')); });
+      });
+
+      var initialHash = (location.hash || '').replace('#', '');
+      showTab(views[initialHash] ? initialHash : 'home');
+
+      // --- Универсальный движок карточных тестов ---
+      var decks = Array.isArray(window.EXAM_TESTS) ? window.EXAM_TESTS : [];
+      var testsListEl = document.getElementById('tests-list');
+      var trainerShell = document.getElementById('trainer-shell');
+      var doneEl = document.getElementById('doneCount');
+      var leftEl = document.getElementById('leftCount');
+      var unkEl = document.getElementById('unknownCount');
+      var unkBtn = document.getElementById('unknownNavBtn');
+      var reviewBanner = document.getElementById('reviewBanner');
+      var backToMainBtn = document.getElementById('backToMainBtn');
+      var fillEl = document.getElementById('progressFill');
+      var cardEl = document.getElementById('cardContainer');
+      var resetBtn = document.getElementById('resetBtn');
+
+      var activeDeck = null;
+      var cardMap = {};
+      var state = null;
+      var answerOpen = false;
+      var resetTimer = null;
+
+      function renderTestsList() {
+        var html = decks.map(function (d) {
+          return '<article class="portal-card">'
+            + '<span class="portal-card-subject">' + d.subject + '</span>'
+            + '<span class="portal-card-meta">' + d.meta + '</span>'
+            + '<p>' + d.description + '</p>'
+            + '<div class="card-actions">'
+            + '  <button type="button" class="btn btn-primary open-deck-btn" data-deck-id="' + d.id + '">Открыть тренажёр</button>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+
+        html += '<article class="portal-card">'
+          + '<span class="portal-card-subject">Новый предмет</span>'
+          + '<span class="portal-card-meta">Скоро</span>'
+          + '<p>Присылай вопросы — добавим отдельный файл в папку <code>tests/</code>, и тест появится здесь.</p>'
+          + '<div class="card-actions">'
+          + '  <button type="button" class="btn btn-neutral" disabled>Скоро</button>'
+          + '</div>'
+          + '</article>';
+
+        testsListEl.innerHTML = html;
+
+        testsListEl.querySelectorAll('.open-deck-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openDeck(btn.getAttribute('data-deck-id'));
+          });
+        });
+      }
+
       function shuffle(arr) {
         var copy = arr.slice();
         for (var i = copy.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
         }
         return copy;
       }
 
-      function allIds() {
-        return CARDS.map(function (c) { return c.id; });
+      function allDeckIds() {
+        return activeDeck.cards.map(function (c) { return c.id; });
       }
 
       function createDefaultState() {
         return {
-          order: shuffle(allIds()),
+          order: shuffle(allDeckIds()),
           currentIndex: 0,
           unknownIds: [],
           mode: 'main',
@@ -1414,12 +907,11 @@
         };
       }
 
-      // Безопасная загрузка и проверка целостности состояния
-      function loadState() {
+      function loadState(deck) {
         var validSet = {};
-        CARDS.forEach(function (c) { validSet[c.id] = true; });
+        deck.cards.forEach(function (c) { validSet[c.id] = true; });
         try {
-          var raw = localStorage.getItem(STATE_KEY);
+          var raw = localStorage.getItem(deck.storageKey);
           if (!raw) return createDefaultState();
           var parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return createDefaultState();
@@ -1427,9 +919,7 @@
           var order = Array.isArray(parsed.order)
             ? parsed.order.filter(function (id, idx, arr) { return validSet[id] && arr.indexOf(id) === idx; })
             : [];
-          if (order.length !== CARDS.length) {
-            order = shuffle(allIds());
-          }
+          if (order.length !== deck.cards.length) order = shuffle(allDeckIds());
 
           var currentIndex = Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0;
           currentIndex = Math.max(0, Math.min(currentIndex, order.length));
@@ -1439,14 +929,11 @@
             : [];
 
           var mode = (parsed.mode === 'review') ? 'review' : 'main';
-
           var reviewOrder = Array.isArray(parsed.reviewOrder)
             ? parsed.reviewOrder.filter(function (id, idx, arr) { return validSet[id] && arr.indexOf(id) === idx; })
             : [];
-
           var reviewIndex = Number.isInteger(parsed.reviewIndex) ? parsed.reviewIndex : 0;
           reviewIndex = Math.max(0, Math.min(reviewIndex, reviewOrder.length));
-
           var reviewRemarkedIds = Array.isArray(parsed.reviewRemarkedIds)
             ? parsed.reviewRemarkedIds.filter(function (id, idx, arr) { return validSet[id] && arr.indexOf(id) === idx; })
             : [];
@@ -1466,269 +953,181 @@
       }
 
       function saveState() {
-        try {
-          localStorage.setItem(STATE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        if (!activeDeck || !state) return;
+        try { localStorage.setItem(activeDeck.storageKey, JSON.stringify(state)); } catch (e) {}
       }
 
-      var state = loadState();
-      var answerOpen = false;
-      var resetConfirmTimer = null;
-
-      // Работа с темой
-      function updateThemeUI(theme) {
-        if (theme === 'dark') {
-          themeIcon.innerHTML = ICON_SUN;
-          themeLabel.textContent = 'Светлая тема';
-        } else {
-          themeIcon.innerHTML = ICON_MOON;
-          themeLabel.textContent = 'Тёмная тема';
+      function openDeck(deckId) {
+        var found = null;
+        for (var i = 0; i < decks.length; i++) {
+          if (decks[i].id === deckId) { found = decks[i]; break; }
         }
+        if (!found) return;
+        activeDeck = found;
+        cardMap = {};
+        activeDeck.cards.forEach(function (c) { cardMap[c.id] = c; });
+        state = loadState(activeDeck);
+        answerOpen = false;
+        testsListEl.hidden = true;
+        trainerShell.hidden = false;
+        renderTrainer();
       }
 
-      function toggleTheme() {
-        var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try {
-          localStorage.setItem(THEME_KEY, next);
-        } catch (e) {}
-        updateThemeUI(next);
+      function closeTrainer() {
+        activeDeck = null;
+        trainerShell.hidden = true;
+        testsListEl.hidden = false;
       }
 
-      updateThemeUI(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-      themeToggle.addEventListener('click', toggleTheme);
+      document.getElementById('closeTrainerBtn').addEventListener('click', closeTrainer);
 
-      // Вспомогательные функции работы с очередями
-      function getActiveOrder() {
-        return state.mode === 'review' ? state.reviewOrder : state.order;
-      }
-
-      function getActiveIndex() {
-        return state.mode === 'review' ? state.reviewIndex : state.currentIndex;
-      }
-
-      function setActiveIndex(val) {
-        if (state.mode === 'review') {
-          state.reviewIndex = val;
-        } else {
-          state.currentIndex = val;
-        }
-      }
+      function getOrder() { return state.mode === 'review' ? state.reviewOrder : state.order; }
+      function getIdx() { return state.mode === 'review' ? state.reviewIndex : state.currentIndex; }
+      function setIdx(v) { if (state.mode === 'review') state.reviewIndex = v; else state.currentIndex = v; }
 
       function getCurrentCardId() {
-        var order = getActiveOrder();
-        var idx = getActiveIndex();
-        if (idx >= 0 && idx < order.length) {
-          return order[idx];
-        }
-        return null;
+        if (!activeDeck || !state) return null;
+        var order = getOrder(), idx = getIdx();
+        return (idx >= 0 && idx < order.length) ? order[idx] : null;
       }
 
       function enterReviewMode() {
-        if (state.unknownIds.length === 0) return;
+        if (!state || state.unknownIds.length === 0) return;
         state.mode = 'review';
         state.reviewOrder = shuffle(state.unknownIds);
         state.reviewIndex = 0;
         state.reviewRemarkedIds = [];
         answerOpen = false;
         saveState();
-        render();
+        renderTrainer();
       }
 
       function backToMainMode() {
+        if (!state) return;
         state.mode = 'main';
         answerOpen = false;
         saveState();
-        render();
+        renderTrainer();
+      }
+
+      function goPrev() {
+        if (!state) return;
+        var idx = getIdx();
+        if (idx <= 0) return;
+        setIdx(idx - 1);
+        answerOpen = false;
+        saveState();
+        renderTrainer();
+      }
+
+      function goNext() {
+        if (!state) return;
+        var order = getOrder(), idx = getIdx();
+        if (idx >= order.length) return;
+        setIdx(idx + 1);
+        answerOpen = false;
+        saveState();
+        renderTrainer();
       }
 
       function toggleAnswer() {
-        var id = getCurrentCardId();
-        if (!id) return;
+        if (!getCurrentCardId()) return;
         answerOpen = !answerOpen;
-        syncAnswerUI();
+        var collapse = document.getElementById('ansWrap');
+        var btn = document.getElementById('ansBtn');
+        if (!collapse || !btn) return;
+        if (answerOpen) {
+          collapse.classList.add('is-open');
+          btn.textContent = 'Скрыть ответ';
+          btn.className = 'btn btn-primary-soft';
+        } else {
+          collapse.classList.remove('is-open');
+          btn.textContent = 'Посмотреть ответ';
+          btn.className = 'btn btn-primary';
+        }
       }
 
       function toggleUnknown() {
         var id = getCurrentCardId();
         if (!id) return;
-
-        if (state.mode === 'main') {
-          var pos = state.unknownIds.indexOf(id);
-          if (pos === -1) {
-            state.unknownIds.push(id);
-            answerOpen = true;
-          } else {
-            state.unknownIds.splice(pos, 1);
-          }
+        var arr = state.mode === 'review' ? state.reviewRemarkedIds : state.unknownIds;
+        var pos = arr.indexOf(id);
+        if (pos === -1) {
+          arr.push(id);
+          answerOpen = true;
         } else {
-          var rPos = state.reviewRemarkedIds.indexOf(id);
-          if (rPos === -1) {
-            state.reviewRemarkedIds.push(id);
-            answerOpen = true;
-          } else {
-            state.reviewRemarkedIds.splice(rPos, 1);
-          }
+          arr.splice(pos, 1);
         }
-
         saveState();
-        renderHeader();
-        syncCardFlagsUI();
-        syncAnswerUI();
+        renderTrainer();
       }
 
-      function goPrev() {
-        var idx = getActiveIndex();
-        if (idx <= 0) return;
-        setActiveIndex(idx - 1);
-        answerOpen = false;
-        saveState();
-        render();
-      }
+      function renderTrainer() {
+        if (!activeDeck || !state) return;
+        var order = getOrder(), total = order.length, idx = getIdx();
+        var done = Math.min(idx, total), left = Math.max(0, total - done);
 
-      function goNext() {
-        var order = getActiveOrder();
-        var idx = getActiveIndex();
-        if (idx >= order.length) return;
-        setActiveIndex(idx + 1);
-        answerOpen = false;
-        saveState();
-        render();
-      }
-
-      // Обновление шапки и прогресса
-      function renderHeader() {
-        var order = getActiveOrder();
-        var total = order.length;
-        var idx = getActiveIndex();
-        var done = Math.min(idx, total);
-        var left = Math.max(0, total - done);
-
-        doneCountEl.textContent = String(done);
-        leftCountEl.textContent = String(left);
-        unknownCountEl.textContent = String(state.unknownIds.length);
-
-        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        progressFill.style.width = pct + '%';
+        doneEl.textContent = String(done);
+        leftEl.textContent = String(left);
+        unkEl.textContent = String(state.unknownIds.length);
+        fillEl.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + '%';
 
         if (state.mode === 'review') {
-          progressFill.classList.add('is-review');
-          unknownNavBtn.classList.add('is-active');
-          unknownNavBtn.disabled = false;
-          unknownNavBtn.title = 'Вернуться к основным вопросам';
+          fillEl.classList.add('is-review');
+          unkBtn.classList.add('is-active');
+          unkBtn.disabled = false;
           reviewBanner.hidden = false;
         } else {
-          progressFill.classList.remove('is-review');
-          unknownNavBtn.classList.remove('is-active');
-          unknownNavBtn.disabled = (state.unknownIds.length === 0);
-          unknownNavBtn.title = state.unknownIds.length === 0 ? 'Список «Не знаю» пуст' : 'Перейти к повторению «Не знаю»';
+          fillEl.classList.remove('is-review');
+          unkBtn.classList.remove('is-active');
+          unkBtn.disabled = (state.unknownIds.length === 0);
           reviewBanner.hidden = true;
         }
-      }
 
-      function syncAnswerUI() {
-        var collapse = document.getElementById('answerCollapse');
-        var answerBtn = document.getElementById('toggleAnswerBtn');
-        if (!collapse || !answerBtn) return;
-
-        if (answerOpen) {
-          collapse.classList.add('is-open');
-          answerBtn.textContent = 'Скрыть ответ';
-          answerBtn.className = 'btn btn-primary-soft';
-        } else {
-          collapse.classList.remove('is-open');
-          answerBtn.textContent = 'Посмотреть ответ';
-          answerBtn.className = 'btn btn-primary';
-        }
-      }
-
-      function syncCardFlagsUI() {
-        var id = getCurrentCardId();
-        var badge = document.getElementById('statusBadge');
-        var unkBtn = document.getElementById('toggleUnknownBtn');
-        if (!id || !badge || !unkBtn) return;
-
-        var marked = (state.mode === 'review')
-          ? state.reviewRemarkedIds.indexOf(id) !== -1
-          : state.unknownIds.indexOf(id) !== -1;
-
-        unkBtn.setAttribute('aria-pressed', marked ? 'true' : 'false');
-
-        if (state.mode === 'review') {
-          badge.textContent = 'Отмечено снова';
-          badge.hidden = !marked;
-          unkBtn.textContent = marked ? 'Снять отметку' : 'Не знаю';
-        } else {
-          badge.textContent = 'Сохранено в «Не знаю»';
-          badge.hidden = !marked;
-          unkBtn.textContent = marked ? 'Убрать из «Не знаю»' : 'Не знаю';
-        }
-      }
-
-      // Отрисовка карточки или экрана завершения
-      function renderCard() {
-        var order = getActiveOrder();
-        var idx = getActiveIndex();
-
-        // Пустая стопка «Не знаю» в режиме повторения
-        if (state.mode === 'review' && order.length === 0) {
-          cardContainer.innerHTML = ''
-            + '<h2 class="summary-title">Список «Не знаю» пуст</h2>'
-            + '<p class="summary-subtitle">Отметьте сложные вопросы в основной колоде, чтобы повторить их здесь.</p>'
-            + '<div class="summary-actions">'
-            + '  <button type="button" id="emptyBackBtn" class="btn btn-primary">К основным вопросам</button>'
-            + '</div>';
+        if (state.mode === 'review' && total === 0) {
+          cardEl.innerHTML = '<h3>Список «Не знаю» пуст</h3>'
+            + '<p>Отметьте сложные вопросы в основной колоде, чтобы повторить их здесь.</p>'
+            + '<div class="summary-actions"><button type="button" id="emptyBackBtn" class="btn btn-primary">К основным вопросам</button></div>';
           document.getElementById('emptyBackBtn').addEventListener('click', backToMainMode);
           return;
         }
 
-        // Экран завершения круга
-        if (idx >= order.length) {
+        if (idx >= total) {
           if (state.mode === 'main') {
             var unkCount = state.unknownIds.length;
-            cardContainer.innerHTML = ''
-              + '<h2 class="summary-title">Основная колода пройдена</h2>'
-              + '<p class="summary-subtitle">Вы дошли до конца перемешанной очереди.</p>'
+            cardEl.innerHTML = '<h3>Основная колода пройдена</h3>'
               + '<div class="summary-stats">'
-              + '  <div class="summary-stat"><div class="summary-stat-label">Пройдено</div><div class="summary-stat-value">' + order.length + '</div></div>'
+              + '  <div class="summary-stat"><div class="summary-stat-label">Пройдено</div><div class="summary-stat-value">' + total + '</div></div>'
               + '  <div class="summary-stat"><div class="summary-stat-label">В «Не знаю»</div><div class="summary-stat-value">' + unkCount + '</div></div>'
               + '</div>'
               + '<div class="summary-actions">'
               + '  <button type="button" id="finishPrevBtn" class="btn btn-neutral">Предыдущий вопрос</button>'
-              + (unkCount > 0 ? '  <button type="button" id="finishReviewBtn" class="btn btn-amber">Повторить «Не знаю» (' + unkCount + ')</button>' : '')
+              + (unkCount > 0 ? '  <button type="button" id="finishReviewBtn" class="btn btn-orange">Повторить «Не знаю» (' + unkCount + ')</button>' : '')
               + '  <button type="button" id="finishRestartBtn" class="btn btn-primary">Пройти все заново</button>'
               + '</div>';
-
             document.getElementById('finishPrevBtn').addEventListener('click', goPrev);
-            if (unkCount > 0) {
-              document.getElementById('finishReviewBtn').addEventListener('click', enterReviewMode);
-            }
+            if (unkCount > 0) document.getElementById('finishReviewBtn').addEventListener('click', enterReviewMode);
             document.getElementById('finishRestartBtn').addEventListener('click', function () {
-              state.order = shuffle(allIds());
+              state.order = shuffle(allDeckIds());
               state.currentIndex = 0;
               answerOpen = false;
               saveState();
-              render();
+              renderTrainer();
             });
           } else {
-            var totalUnk = state.unknownIds.length;
             var remarkedCount = state.reviewRemarkedIds.length;
-            cardContainer.innerHTML = ''
-              + '<h2 class="summary-title">Круг повторения завершён</h2>'
-              + '<p class="summary-subtitle">Выберите следующее действие для списка «Не знаю».</p>'
+            cardEl.innerHTML = '<h3>Круг повторения завершён</h3>'
               + '<div class="summary-stats">'
-              + '  <div class="summary-stat"><div class="summary-stat-label">Всего в «Не знаю»</div><div class="summary-stat-value">' + totalUnk + '</div></div>'
+              + '  <div class="summary-stat"><div class="summary-stat-label">Всего в «Не знаю»</div><div class="summary-stat-value">' + state.unknownIds.length + '</div></div>'
               + '  <div class="summary-stat"><div class="summary-stat-label">Отмечено снова</div><div class="summary-stat-value">' + remarkedCount + '</div></div>'
               + '</div>'
               + '<div class="summary-actions">'
               + '  <button type="button" id="revPrevBtn" class="btn btn-neutral">Предыдущий вопрос</button>'
-              + (remarkedCount > 0 ? '  <button type="button" id="revKeepBtn" class="btn btn-amber">Оставить только отмеченные снова (' + remarkedCount + ')</button>' : '')
+              + (remarkedCount > 0 ? '  <button type="button" id="revKeepBtn" class="btn btn-orange">Оставить только отмеченные снова (' + remarkedCount + ')</button>' : '')
               + '  <button type="button" id="revAgainBtn" class="btn btn-primary">Пройти «Не знаю» заново</button>'
               + '  <button type="button" id="revClearBtn" class="btn btn-neutral">Очистить «Не знаю»</button>'
               + '  <button type="button" id="revMainBtn" class="btn btn-neutral">К основным вопросам</button>'
               + '</div>';
-
             document.getElementById('revPrevBtn').addEventListener('click', goPrev);
             if (remarkedCount > 0) {
               document.getElementById('revKeepBtn').addEventListener('click', function () {
@@ -1738,7 +1137,7 @@
                 state.reviewRemarkedIds = [];
                 answerOpen = false;
                 saveState();
-                render();
+                renderTrainer();
               });
             }
             document.getElementById('revAgainBtn').addEventListener('click', function () {
@@ -1747,7 +1146,7 @@
               state.reviewRemarkedIds = [];
               answerOpen = false;
               saveState();
-              render();
+              renderTrainer();
             });
             document.getElementById('revClearBtn').addEventListener('click', function () {
               state.unknownIds = [];
@@ -1757,124 +1156,93 @@
               state.mode = 'main';
               answerOpen = false;
               saveState();
-              render();
+              renderTrainer();
             });
             document.getElementById('revMainBtn').addEventListener('click', backToMainMode);
           }
           return;
         }
 
-        // Обычная карточка вопроса
-        var card = CARD_MAP[order[idx]];
-        cardContainer.innerHTML = ''
+        var card = cardMap[order[idx]];
+        var marked = (state.mode === 'review' ? state.reviewRemarkedIds : state.unknownIds).indexOf(card.id) !== -1;
+
+        cardEl.innerHTML = ''
           + '<div class="card-header">'
           + '  <span class="category-label"></span>'
-          + '  <span id="statusBadge" class="status-badge" hidden></span>'
+          + '  <span id="stBadge" class="status-badge"' + (marked ? '' : ' hidden') + '>' + (state.mode === 'review' ? 'Отмечено снова' : 'Сохранено в «Не знаю»') + '</span>'
           + '</div>'
-          + '<h2 class="question-text"></h2>'
-          + '<div id="answerCollapse" class="answer-collapse">'
+          + '<h3 class="question-text"></h3>'
+          + '<div id="ansWrap" class="answer-collapse' + (answerOpen ? ' is-open' : '') + '">'
           + '  <div class="answer-inner">'
           + '    <div class="answer-content">'
           + '      <div class="answer-heading">Ответ</div>'
-          + '      <div id="answerBody"></div>'
+          + '      <div id="ansBody"></div>'
           + '    </div>'
           + '  </div>'
           + '</div>'
           + '<div class="actions-grid">'
-          + '  <button type="button" id="toggleAnswerBtn" class="btn btn-primary">Посмотреть ответ</button>'
-          + '  <button type="button" id="toggleUnknownBtn" class="btn btn-amber" aria-pressed="false">Не знаю</button>'
+          + '  <button type="button" id="ansBtn" class="btn ' + (answerOpen ? 'btn-primary-soft' : 'btn-primary') + '">' + (answerOpen ? 'Скрыть ответ' : 'Посмотреть ответ') + '</button>'
+          + '  <button type="button" id="markBtn" class="btn btn-orange" aria-pressed="' + marked + '">' + (marked ? (state.mode === 'review' ? 'Снять отметку' : 'Убрать из «Не знаю»') : 'Не знаю') + '</button>'
           + '</div>'
           + '<div class="nav-grid">'
           + '  <button type="button" id="prevBtn" class="btn btn-neutral"' + (idx === 0 ? ' disabled' : '') + '>Предыдущий вопрос</button>'
           + '  <button type="button" id="nextBtn" class="btn btn-neutral">Некст вопрос</button>'
           + '</div>';
 
-        cardContainer.querySelector('.category-label').textContent = card.c;
-        cardContainer.querySelector('.question-text').textContent = card.q;
-        document.getElementById('answerBody').innerHTML = card.a;
+        cardEl.querySelector('.category-label').textContent = card.c;
+        cardEl.querySelector('.question-text').textContent = card.q;
+        document.getElementById('ansBody').innerHTML = card.a;
 
-        document.getElementById('toggleAnswerBtn').addEventListener('click', toggleAnswer);
-        document.getElementById('toggleUnknownBtn').addEventListener('click', toggleUnknown);
+        document.getElementById('ansBtn').addEventListener('click', toggleAnswer);
+        document.getElementById('markBtn').addEventListener('click', toggleUnknown);
         document.getElementById('prevBtn').addEventListener('click', goPrev);
         document.getElementById('nextBtn').addEventListener('click', goNext);
-
-        syncCardFlagsUI();
-        syncAnswerUI();
       }
 
-      function render() {
-        renderHeader();
-        renderCard();
-      }
-
-      // Навигация между основной колодой и «Не знаю»
-      unknownNavBtn.addEventListener('click', function () {
-        if (state.mode === 'review') {
-          backToMainMode();
-        } else {
-          enterReviewMode();
-        }
+      unkBtn.addEventListener('click', function () {
+        if (!state) return;
+        if (state.mode === 'review') backToMainMode();
+        else enterReviewMode();
       });
-
       backToMainBtn.addEventListener('click', backToMainMode);
 
-      // Двухшаговое встроенное подтверждение сброса прогресса
-      function cancelResetConfirm() {
-        if (resetConfirmTimer) {
-          clearTimeout(resetConfirmTimer);
-          resetConfirmTimer = null;
-        }
-        resetBtn.classList.remove('is-confirm');
-        resetBtn.textContent = 'Сбросить прогресс';
-      }
-
       resetBtn.addEventListener('click', function () {
+        if (!activeDeck) return;
         if (!resetBtn.classList.contains('is-confirm')) {
           resetBtn.classList.add('is-confirm');
           resetBtn.textContent = 'Точно сбросить весь прогресс?';
-          resetConfirmTimer = setTimeout(cancelResetConfirm, 3500);
+          resetTimer = setTimeout(function () {
+            resetBtn.classList.remove('is-confirm');
+            resetBtn.textContent = 'Сбросить прогресс';
+          }, 3500);
         } else {
-          cancelResetConfirm();
+          clearTimeout(resetTimer);
+          resetBtn.classList.remove('is-confirm');
+          resetBtn.textContent = 'Сбросить прогресс';
           state = createDefaultState();
           answerOpen = false;
           saveState();
-          render();
+          renderTrainer();
         }
       });
 
-      // Горячие клавиши (игнорируем Ctrl, Alt, Meta)
       document.addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (!activeDeck || trainerShell.hidden || e.ctrlKey || e.altKey || e.metaKey) return;
         var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-        var key = e.key;
-        var code = e.code;
-
-        if (code === 'Space' || key === ' ') {
-          if (getCurrentCardId()) {
-            e.preventDefault();
-            toggleAnswer();
-          }
-        } else if (key === 'x' || key === 'X' || key === 'ч' || key === 'Ч' || key === 'd' || key === 'D' || key === 'в' || key === 'В') {
-          if (getCurrentCardId()) {
-            e.preventDefault();
-            toggleUnknown();
-          }
-        } else if (key === 'ArrowLeft') {
-          e.preventDefault();
-          goPrev();
-        } else if (key === 'ArrowRight' || key === 'Enter') {
-          // Не перехватываем Enter на кнопках (кроме перехода с карточки)
-          if (key === 'Enter' && tag === 'button') return;
-          if (getCurrentCardId()) {
-            e.preventDefault();
-            goNext();
-          }
+        if (e.code === 'Space' || e.key === ' ') {
+          if (getCurrentCardId()) { e.preventDefault(); toggleAnswer(); }
+        } else if (['x', 'X', 'ч', 'Ч', 'd', 'D', 'в', 'В'].indexOf(e.key) !== -1) {
+          if (getCurrentCardId()) { e.preventDefault(); toggleUnknown(); }
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault(); goPrev();
+        } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && tag !== 'button')) {
+          if (getCurrentCardId()) { e.preventDefault(); goNext(); }
         }
       });
 
-      render();
+      renderTestsList();
     })();
   </script>
 </body>
