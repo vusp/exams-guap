@@ -7,7 +7,7 @@
   <title>ЭКЗАМЕНЫ ГУАП · 4441</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <!-- Синхронное применение темы до отрисовки (по умолчанию — светлая) -->
   <script>
     (function () {
@@ -20,96 +20,105 @@
   </script>
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-alt: #f3f4f6;
-      --card: #ffffff;
+      --bg: #f6f5f0;
+      --bg-alt: #efeee8;
+      --card: #f6f5f0;
+      --card-elevated: #fbfaf6;
       --text: #111111;
-      --text-muted: #4a4a4a;
-      --text-soft: #6b6b6b;
-      --border: #d4d4d4;
-      --border-strong: #b8b8b8;
-      --nav-border: #1a1a1a;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      --text-muted: #4a4a45;
+      --text-soft: #6d6d66;
+      --border: #d0cec4;
+      --border-strong: #a5a399;
+      --nav-border: #111111;
+      --shadow: 4px 4px 0 rgba(17, 17, 17, 0.06);
+      --shadow-hover: 6px 6px 0 rgba(27, 94, 32, 0.14);
 
       /* Тёмно-зелёный акцент */
       --accent: #1b5e20;
       --accent-hover: #144a18;
-      --accent-soft: #e8f5e9;
-      --accent-soft-border: #a5d6a7;
+      --accent-soft: #e6f2e7;
+      --accent-soft-border: #9ec9a1;
       --accent-soft-text: #1b5e20;
 
-      /* Серая аура при наведении в светлой теме (увеличена) */
-      --nav-glow: rgba(0, 0, 0, 0.34);
+      /* Серая аура при наведении */
+      --nav-glow: rgba(0, 0, 0, 0.28);
 
-      /* Оранжевый акцент для «Не знаю» */
+      /* Оранжевый акцент */
       --orange: #ef6c00;
       --orange-hover: #d86000;
-      --orange-soft: #fff3e0;
-      --orange-soft-border: #ffcc80;
-      --orange-soft-text: #d85a00;
+      --orange-soft: #fff2e0;
+      --orange-soft-border: #f5c182;
+      --orange-soft-text: #d95d00;
 
-      --code-bg: #f1f1f1;
-      --code-border: #dcdcdc;
-      --code-text: #1a1a1a;
+      --code-bg: #ebe9e1;
+      --code-border: #d0cec4;
+      --code-text: #161614;
 
       --danger-active-bg: #fef2f2;
-      --danger-active-border: #fecaca;
+      --danger-active-border: #f8b4b4;
       --danger-active-text: #b91c1c;
 
-      --svg-bg: #f8fafc;
+      /* Волны */
+      --wave-main: rgba(27, 94, 32, 0.20);
+      --wave-sec: rgba(17, 17, 17, 0.085);
+
+      --svg-bg: #f1efe8;
       --svg-box-blue: #dbeafe;
       --svg-box-yellow: #fef3c7;
       --svg-box-green: #dcfce7;
-      --svg-box-gray: #f1f5f9;
-      --svg-stroke: #64748b;
+      --svg-box-gray: #e5e3da;
+      --svg-stroke: #57574f;
 
       --font-display: "Oswald", Impact, "Arial Black", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     [data-theme="dark"] {
-      /* Нейтральный тёмно-серый */
-      --bg: #2c2c2c;
-      --bg-alt: #242424;
-      --card: #363636;
-      --text: #f3f3f3;
-      --text-muted: #d0d0d0;
-      --text-soft: #a3a3a3;
-      --border: #4a4a4a;
-      --border-strong: #5e5e5e;
-      --nav-border: #e5e5e5;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --bg: #242424;
+      --bg-alt: #1e1e1e;
+      --card: #2c2c2c;
+      --card-elevated: #323232;
+      --text: #f2f1ec;
+      --text-muted: #cfcec8;
+      --text-soft: #a09f99;
+      --border: #464646;
+      --border-strong: #666666;
+      --nav-border: #e6e5df;
+      --shadow: 4px 4px 0 rgba(0, 0, 0, 0.28);
+      --shadow-hover: 6px 6px 0 rgba(129, 199, 132, 0.16);
 
-      /* Тёмно-зелёный акцент */
       --accent: #226b27;
       --accent-hover: #1b561f;
-      --accent-soft: rgba(46, 125, 50, 0.25);
-      --accent-soft-border: rgba(102, 187, 106, 0.5);
+      --accent-soft: rgba(46, 125, 50, 0.28);
+      --accent-soft-border: rgba(129, 199, 132, 0.55);
       --accent-soft-text: #a5d6a7;
 
-      /* Светло-серая аура в тёмной теме */
-      --nav-glow: rgba(255, 255, 255, 0.38);
+      --nav-glow: rgba(255, 255, 255, 0.34);
 
-      /* Оранжевый акцент для «Не знаю» */
       --orange: #f57c00;
       --orange-hover: #ef6c00;
       --orange-soft: rgba(245, 124, 0, 0.22);
       --orange-soft-border: rgba(255, 183, 77, 0.55);
       --orange-soft-text: #ffb74d;
 
-      --code-bg: #232323;
-      --code-border: #4a4a4a;
-      --code-text: #f0f0f0;
+      --code-bg: #1b1b1b;
+      --code-border: #454545;
+      --code-text: #efefef;
 
-      --danger-active-bg: rgba(239, 68, 68, 0.18);
-      --danger-active-border: rgba(239, 68, 68, 0.5);
+      --danger-active-bg: rgba(239, 68, 68, 0.2);
+      --danger-active-border: rgba(239, 68, 68, 0.55);
       --danger-active-text: #fca5a5;
 
-      --svg-bg: #262626;
+      --wave-main: rgba(129, 199, 132, 0.18);
+      --wave-sec: rgba(255, 255, 255, 0.07);
+
+      --svg-bg: #202020;
       --svg-box-blue: rgba(59, 130, 246, 0.22);
       --svg-box-yellow: rgba(245, 158, 11, 0.22);
       --svg-box-green: rgba(34, 197, 94, 0.20);
-      --svg-box-gray: #333333;
-      --svg-stroke: #888888;
+      --svg-box-gray: #303030;
+      --svg-stroke: #8f8f88;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -120,7 +129,7 @@
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -128,23 +137,80 @@
     body {
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    /* На главной на десктопе всё идеально помещается в 1 экран без скролла */
+    @media (min-width: 641px) and (min-height: 600px) {
+      body.is-home {
+        height: 100vh;
+        overflow: hidden;
+      }
     }
 
     [hidden] { display: none !important; }
 
-    /* Верхняя навигация */
+    /* Интерактивный Canvas-фон с волнами */
+    #wavesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Кастомное кольцо курсора только для устройств с мышью */
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid var(--text-soft);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      display: none;
+    }
+
+    @media (pointer: fine) {
+      .cursor-ring { display: block; }
+    }
+
+    .cursor-ring.is-visible { opacity: 0.72; }
+    .cursor-ring.is-hover {
+      width: 40px;
+      height: 40px;
+      border-color: var(--accent-soft-text);
+      opacity: 0.9;
+    }
+
+    /* Весь контент поверх canvas */
+    .site-nav, .theme-anchor, .view, .bottom-bar {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Верхняя навигация — максимально близко к макету */
     .site-nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--bg);
-      border-bottom: 3px solid var(--nav-border);
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--nav-border);
     }
 
     .site-nav-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 32px;
+      padding: 13px 32px;
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       align-items: center;
@@ -153,112 +219,353 @@
     .nav-link {
       background: none;
       border: none;
-      padding: 4px 10px;
+      padding: 3px 8px;
       font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.5vw, 1.85rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
       font-weight: 600;
       letter-spacing: 0.03em;
       text-transform: lowercase;
       color: var(--text);
       cursor: pointer;
       border-radius: 4px;
-      transition: text-shadow 0.2s ease, transform 0.15s ease;
+      transition: text-shadow 0.2s ease, transform 0.16s ease;
     }
 
-    /* Увеличенная серая аура при наведении */
     .nav-link:hover {
-      text-shadow: 0 0 18px var(--nav-glow), 0 0 36px var(--nav-glow), 0 4px 12px var(--nav-glow);
+      text-shadow: 0 0 18px var(--nav-glow), 0 0 34px var(--nav-glow), 0 3px 10px var(--nav-glow);
     }
 
-    /* Выбранный пункт просто подчёркивается */
     .nav-link.is-active {
       color: var(--text);
       text-decoration: underline;
       text-underline-offset: 6px;
-      text-decoration-thickness: 3px;
+      text-decoration-thickness: 2.5px;
     }
 
     .nav-left { justify-self: start; }
     .nav-center { justify-self: center; }
     .nav-right { justify-self: end; }
 
-    /* Якорь переключателя темы — выровнен по сетке контента на уровне «← на главную» */
+    /* Круглая кнопка переключения темы как на первом скриншоте */
     .theme-anchor {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       position: relative;
       height: 0;
+      flex-shrink: 0;
       z-index: 40;
     }
 
     .theme-btn {
       position: absolute;
-      top: 36px;
+      top: 18px;
       right: 24px;
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
-      border: none;
-      border-radius: 6px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
       color: var(--text);
       cursor: pointer;
-      transition: transform 0.18s ease, filter 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
     }
 
     .theme-btn:hover {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 14px var(--nav-glow));
+      transform: scale(1.08);
+      border-color: var(--nav-border);
+      box-shadow: 0 0 12px var(--nav-glow);
     }
 
     .theme-btn svg {
-      width: 30px;
-      height: 30px;
+      width: 17px;
+      height: 17px;
     }
 
     /* Экраны (вкладки) */
     .view {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 24px 72px;
+      padding: 20px 24px 24px;
     }
 
-    /* Главная */
+    /* Главная — строго в 1 экран */
+    #view-home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 24px;
+    }
+
     .hero {
-      min-height: calc(100vh - 160px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px 12px 60px;
+      gap: clamp(10px, 1.8vh, 18px);
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border: 1px solid var(--border-strong);
+      background: color-mix(in srgb, var(--bg-alt) 78%, transparent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Исправлено обрезание буквы У снизу */
+    .hero-title-wrap {
+      overflow: visible;
+      padding: 2px 0 8px;
     }
 
     .hero-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(3rem, 11vw, 7.6rem);
+      font-size: clamp(2.8rem, min(10.2vw, 14vh), 6.8rem);
       font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
       text-transform: uppercase;
       color: var(--text);
+      padding-bottom: 0.08em;
+      animation: heroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero-sub {
-      margin: 18px 0 0;
+      margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.3rem, 3.6vw, 2.5rem);
+      font-size: clamp(1.3rem, min(3.4vw, 4.6vh), 2.3rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text);
+      animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Карточка обратного отсчёта — в точности как на первом скрине */
+    .countdown-card {
+      width: 100%;
+      max-width: 490px;
+      margin-top: clamp(4px, 1.2vh, 12px);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      border: 1px solid var(--nav-border);
+      padding: 16px 20px 14px;
+      text-align: left;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .countdown-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .countdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .countdown-live {
+      color: var(--orange-soft-text);
+      font-weight: 700;
+    }
+
+    .countdown-subject {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.8vw, 1.6rem);
       font-weight: 700;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text);
+      line-height: 1.15;
+    }
+
+    .countdown-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-cell {
+      padding: 2px 10px;
+      text-align: left;
+      border-left: 1px solid var(--border);
+    }
+
+    .cd-cell:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .cd-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .cd-lbl {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+    }
+
+    .countdown-meta {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Нижний блок: бегущая строка + подвал */
+    .bottom-bar {
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .marquee-wrap {
+      display: none;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--nav-border);
+      border-bottom: 1px solid var(--nav-border);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      padding: 9px 0;
+    }
+
+    body.is-home .marquee-wrap {
+      display: block;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .marquee-wrap:hover .marquee-track,
+    body.waves-paused .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      padding: 0 20px;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      color: var(--orange-soft-text);
+      margin: 0 12px;
+      font-weight: 700;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Подвал с кнопками паузы волн и перезагрузки */
+    .site-footer {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--card-elevated) 92%, transparent);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-soft-text);
+      color: var(--accent-soft-text);
+    }
+
+    .ctrl-btn.is-paused {
+      border-color: var(--orange-soft-border);
+      background: var(--orange-soft);
+      color: var(--orange-soft-text);
+    }
+
+    .ctrl-btn svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
     /* Шапка внутренних разделов */
@@ -270,7 +577,7 @@
       flex-wrap: wrap;
       min-height: 42px;
       margin-bottom: 24px;
-      padding-right: 54px;
+      padding-right: 52px;
     }
 
     .section-title {
@@ -278,18 +585,17 @@
       font-family: var(--font-display);
       font-size: clamp(1.7rem, 3vw, 2.2rem);
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text);
     }
 
-    /* Кнопка «← на главную» */
     .back-home {
       background: none;
       border: none;
       padding: 4px 0;
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       text-transform: lowercase;
@@ -306,7 +612,7 @@
       opacity: 0.9;
     }
 
-    /* Сетка карточек */
+    /* Сетка карточек (Теория / Расписание / Тесты) */
     .grid-cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -314,14 +620,21 @@
     }
 
     .portal-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--card-elevated);
+      border: 1px solid var(--nav-border);
+      border-radius: 4px;
       padding: 22px 24px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .portal-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-soft-text);
     }
 
     .portal-card-subject {
@@ -335,14 +648,15 @@
     }
 
     .portal-card-meta {
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
       color: var(--text-soft);
     }
 
     .portal-card h3 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -351,14 +665,14 @@
       margin: 0;
       font-size: 0.92rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.52;
       flex: 1;
     }
 
     .exam-details {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-top: 2px;
@@ -373,14 +687,14 @@
       margin-top: 8px;
     }
 
-    /* Кнопки — единый стиль */
+    /* Кнопки — единый нео-бруталистский стиль */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 10px 16px;
-      border-radius: 6px;
+      border-radius: 4px;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
@@ -391,20 +705,20 @@
     }
 
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-primary-soft {
       background: var(--accent-soft);
       border-color: var(--accent-soft-border);
       color: var(--accent-soft-text);
     }
     .btn-neutral {
-      background: var(--card);
+      background: var(--card-elevated);
       border-color: var(--border-strong);
       color: var(--text);
     }
     .btn-neutral:hover:not(:disabled) {
-      border-color: var(--accent);
+      border-color: var(--accent-soft-text);
       color: var(--accent-soft-text);
     }
 
@@ -420,7 +734,7 @@
       color: #ffffff;
     }
 
-    /* Встроенный универсальный тренажёр карточек */
+    /* Тренажёр карточек */
     .trainer-shell {
       max-width: 820px;
       margin: 8px auto 0;
@@ -430,9 +744,9 @@
     }
 
     .trainer-topbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--card-elevated);
+      border: 1px solid var(--nav-border);
+      border-radius: 4px;
       padding: 12px 16px;
       display: flex;
       align-items: center;
@@ -440,13 +754,16 @@
       flex-wrap: wrap;
       font-variant-numeric: tabular-nums;
       font-size: 0.86rem;
+      box-shadow: var(--shadow);
     }
 
     .stat-pill {
       color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       font-weight: 500;
       padding: 5px 10px;
-      border-radius: 6px;
+      border-radius: 3px;
       background: var(--bg-alt);
       border: 1px solid var(--border);
     }
@@ -456,13 +773,13 @@
     .unknown-counter-btn {
       margin-left: auto;
       padding: 5px 12px;
-      border-radius: 6px;
+      border-radius: 3px;
       border: 1px solid var(--orange-soft-border);
       background: var(--orange-soft);
       color: var(--orange-soft-text);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -480,7 +797,7 @@
       gap: 12px;
       flex-wrap: wrap;
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--orange-soft);
       border: 1px solid var(--orange-soft-border);
       color: var(--orange-soft-text);
@@ -506,9 +823,9 @@
     .progress-fill.is-review { background: var(--orange); }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--card-elevated);
+      border: 1px solid var(--nav-border);
+      border-radius: 4px;
       box-shadow: var(--shadow);
       padding: 26px 28px;
       display: flex;
@@ -525,7 +842,8 @@
     }
 
     .category-label {
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -534,30 +852,31 @@
 
     .status-badge {
       padding: 3px 10px;
-      border-radius: 6px;
+      border-radius: 3px;
       background: var(--orange-soft);
       border: 1px solid var(--orange-soft-border);
       color: var(--orange-soft-text);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
     }
 
     .question-text {
       margin: 0;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       font-weight: 600;
       line-height: 1.45;
       color: var(--text);
     }
 
-    .question-text code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
+    .question-text code, .answer-content code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
       background: var(--code-bg);
       border: 1px solid var(--code-border);
       color: var(--code-text);
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: 3px;
       word-break: break-word;
     }
 
@@ -581,9 +900,10 @@
 
     .answer-heading {
       margin: 0 0 8px;
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-soft-text);
     }
@@ -593,22 +913,11 @@
     .answer-content ul, .answer-content ol { margin: 6px 0 12px; padding-left: 22px; }
     .answer-content li { margin-bottom: 4px; }
 
-    .answer-content code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--code-bg);
-      border: 1px solid var(--code-border);
-      color: var(--code-text);
-      padding: 1px 5px;
-      border-radius: 4px;
-      word-break: break-word;
-    }
-
     /* Встроенные SVG-схемы и таблицы внутри ответов */
     .diagram-wrap {
       margin: 12px 0;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--svg-bg);
       overflow-x: auto;
@@ -624,7 +933,7 @@
 
     .diagram-caption {
       margin-top: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-soft);
       text-align: center;
     }
@@ -650,17 +959,18 @@
       flex: 1;
       min-width: 140px;
       padding: 14px 16px;
-      border-radius: 8px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--svg-bg);
     }
-    .summary-stat-label { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 4px; }
-    .summary-stat-value { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .summary-stat-label { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-soft); margin-bottom: 4px; text-transform: uppercase; }
+    .summary-stat-value { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--text); }
     .summary-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .hints {
       text-align: center;
-      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       color: var(--text-soft);
     }
 
@@ -669,10 +979,10 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-soft);
-      font-family: inherit;
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 4px;
       cursor: pointer;
     }
 
@@ -685,37 +995,65 @@
     }
 
     @media (max-width: 640px) {
-      .site-nav-inner { padding: 14px 16px; }
-      .theme-btn { top: 24px; right: 14px; width: 38px; height: 38px; }
-      .theme-btn svg { width: 25px; height: 25px; }
-      .view { padding: 24px 14px 64px; }
-      .section-head { min-height: 38px; padding-right: 48px; }
+      .site-nav-inner { padding: 12px 16px; }
+      .theme-btn { top: 16px; right: 14px; width: 34px; height: 34px; }
+      .theme-btn svg { width: 15px; height: 15px; }
+      .view { padding: 20px 14px 28px; }
+      #view-home { padding: 28px 14px 20px; }
+      .section-head { min-height: 36px; padding-right: 44px; }
+      .hero { gap: 14px; }
+      .hero-title { line-height: 1.1; }
+      .countdown-card { padding: 14px 14px 12px; }
+      .cd-cell { padding: 2px 6px; }
       .card { padding: 18px 16px; }
       .actions-grid { grid-template-columns: 1fr; }
       .unknown-counter-btn { margin-left: 0; }
+      .site-footer { padding: 10px 14px 16px; justify-content: center; text-align: center; }
     }
   </style>
 </head>
-<body>
+<body class="is-home">
+  <!-- Интерактивный фон волн -->
+  <canvas id="wavesCanvas" aria-hidden="true"></canvas>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
   <!-- Верхняя панель навигации -->
   <nav class="site-nav" aria-label="Основная навигация">
     <div class="site-nav-inner">
-      <button type="button" class="nav-link nav-left" data-tab="theory">теория</button>
-      <button type="button" class="nav-link nav-center" data-tab="schedule">расписание</button>
-      <button type="button" class="nav-link nav-right" data-tab="tests">тесты</button>
+      <button type="button" class="nav-link nav-left magnetic" data-tab="theory">теория</button>
+      <button type="button" class="nav-link nav-center magnetic" data-tab="schedule">расписание</button>
+      <button type="button" class="nav-link nav-right magnetic" data-tab="tests">тесты</button>
     </div>
   </nav>
 
-  <!-- Иконка переключения темы (солнце / полумесяц) -->
+  <!-- Круглая кнопка переключения темы -->
   <div class="theme-anchor">
-    <button type="button" id="themeToggle" class="theme-btn" aria-label="Переключить тему" title="Переключить тему"></button>
+    <button type="button" id="themeToggle" class="theme-btn magnetic" aria-label="Переключить тему" title="Переключить тему"></button>
   </div>
 
   <!-- Главный экран -->
   <main id="view-home" class="view">
     <section class="hero">
-      <h1 class="hero-title">ЭКЗАМЕНЫ ГУАП</h1>
+      <div class="session-pill">WINTER SESSION · 2026/27</div>
+      <div class="hero-title-wrap">
+        <h1 class="hero-title">ЭКЗАМЕНЫ ГУАП</h1>
+      </div>
       <p class="hero-sub">ДЛЯ ГРУППЫ 4441</p>
+
+      <div id="countdownCard" class="countdown-card">
+        <div class="countdown-top">
+          <span>Ближайший экзамен</span>
+          <span class="countdown-live">LIVE</span>
+        </div>
+        <div id="cdSubject" class="countdown-subject">—</div>
+        <div class="countdown-grid" aria-live="polite">
+          <div class="cd-cell"><div id="cdDays" class="cd-num">00</div><div class="cd-lbl">дней</div></div>
+          <div class="cd-cell"><div id="cdHours" class="cd-num">00</div><div class="cd-lbl">часов</div></div>
+          <div class="cd-cell"><div id="cdMins" class="cd-num">00</div><div class="cd-lbl">минут</div></div>
+          <div class="cd-cell"><div id="cdSecs" class="cd-num">00</div><div class="cd-lbl">секунд</div></div>
+        </div>
+        <div id="cdMeta" class="countdown-meta">—</div>
+      </div>
     </section>
   </main>
 
@@ -723,7 +1061,7 @@
   <main id="view-theory" class="view" hidden>
     <div class="section-head">
       <h2 class="section-title">Теория и конспекты</h2>
-      <button type="button" class="back-home" data-tab="home">← на главную</button>
+      <button type="button" class="back-home magnetic" data-tab="home">← на главную</button>
     </div>
     <div class="grid-cards">
       <article class="portal-card">
@@ -761,25 +1099,25 @@
     </div>
   </main>
 
-  <!-- Вкладка «расписание» (загружается из data/schedule.js) -->
+  <!-- Вкладка «расписание» -->
   <main id="view-schedule" class="view" hidden>
     <div class="section-head">
       <h2 class="section-title">Расписание экзаменов · 4441</h2>
-      <button type="button" class="back-home" data-tab="home">← на главную</button>
+      <button type="button" class="back-home magnetic" data-tab="home">← на главную</button>
     </div>
     <div id="schedule-grid" class="grid-cards"></div>
   </main>
 
-  <!-- Вкладка «тесты» (колоды загружаются из папки tests/) -->
+  <!-- Вкладка «тесты» -->
   <main id="view-tests" class="view" hidden>
     <div class="section-head">
       <h2 class="section-title">Карточные тесты</h2>
-      <button type="button" class="back-home" data-tab="home">← на главную</button>
+      <button type="button" class="back-home magnetic" data-tab="home">← на главную</button>
     </div>
 
     <div id="tests-list" class="grid-cards"></div>
 
-    <!-- Встроенный универсальный тренажёр карточек (скрыт до выбора теста) -->
+    <!-- Встроенный универсальный тренажёр карточек -->
     <div id="trainer-shell" class="trainer-shell" hidden>
       <div class="trainer-topbar">
         <button type="button" id="closeTrainerBtn" class="btn btn-neutral" style="padding:5px 12px;font-size:0.84rem;">← К списку тестов</button>
@@ -798,12 +1136,36 @@
     </div>
   </main>
 
-  <!-- Подключение вынесенных данных: расписание и колоды тестов -->
+  <!-- Нижний блок: бегущая строка + подвал -->
+  <div class="bottom-bar">
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">ОПЕРАЦИОННЫЕ СИСТЕМЫ<span class="marquee-dot">•</span>ОТКРЫТЫЕ СИСТЕМЫ<span class="marquee-dot">•</span>ТЕХНОЛОГИЯ ПРОГРАММИРОВАНИЯ<span class="marquee-dot">•</span>ИНТЕРАКТИВНАЯ КОМПЬЮТЕРНАЯ ГРАФИКА<span class="marquee-dot">•</span>ГУАП 4441<span class="marquee-dot">•</span></span>
+        <span class="marquee-item">ОПЕРАЦИОННЫЕ СИСТЕМЫ<span class="marquee-dot">•</span>ОТКРЫТЫЕ СИСТЕМЫ<span class="marquee-dot">•</span>ТЕХНОЛОГИЯ ПРОГРАММИРОВАНИЯ<span class="marquee-dot">•</span>ИНТЕРАКТИВНАЯ КОМПЬЮТЕРНАЯ ГРАФИКА<span class="marquee-dot">•</span>ГУАП 4441<span class="marquee-dot">•</span></span>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <span id="footerClock">SPB --:--:-- · ГУАП 4441</span>
+      <div class="footer-controls">
+        <button type="button" id="wavePauseBtn" class="ctrl-btn" aria-pressed="false" title="Пауза / продолжить анимацию волн">
+          <span id="wavePauseIcon" aria-hidden="true"></span>
+          <span id="wavePauseLabel">Пауза волн</span>
+        </button>
+        <button type="button" id="waveResetBtn" class="ctrl-btn" title="Перезапустить анимацию волн">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Перезагрузить анимацию</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Подключение вынесенных данных -->
   <script src="data/schedule.js"></script>
   <script src="tests/os.js"></script>
   <script src="tests/kursach_admin.js"></script>
-  <!-- Чтобы добавить новый тест, просто подключи новый файл ниже:
-       <script src="tests/new_subject.js"></script> -->
 
   <script>
     (function () {
@@ -811,10 +1173,10 @@
 
       var THEME_KEY = 'exams_guap_4441_theme';
 
-      // --- Переключатель темы (солнце / полумесяц) ---
+      // --- 1. Тема (круглая кнопка с луной / солнцем) ---
       var themeToggle = document.getElementById('themeToggle');
-      var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
-      var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+      var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
 
       function updateThemeUI(t) {
         themeToggle.innerHTML = (t === 'dark') ? ICON_SUN : ICON_MOON;
@@ -827,16 +1189,189 @@
         document.documentElement.setAttribute('data-theme', next);
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         updateThemeUI(next);
+        drawWaves();
       });
       updateThemeUI(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
-      // --- Отрисовка расписания из data/schedule.js ---
-      function renderSchedule() {
-        var grid = document.getElementById('schedule-grid');
+      // --- 2. Плавный интерактивный Canvas-фон волн (как в showcase) ---
+      var canvas = document.getElementById('wavesCanvas');
+      var ctx = canvas.getContext('2d');
+      var wavePauseBtn = document.getElementById('wavePauseBtn');
+      var wavePauseIcon = document.getElementById('wavePauseIcon');
+      var wavePauseLabel = document.getElementById('wavePauseLabel');
+      var waveResetBtn = document.getElementById('waveResetBtn');
+
+      var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>';
+
+      var waveTime = 0;
+      var wavesPaused = false;
+      var targetMouse = { x: -9999, y: -9999 };
+      var smoothMouse = { x: -9999, y: -9999 };
+      var dpr = 1;
+      var cw = 0, ch = 0;
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        canvas.style.width = cw + 'px';
+        canvas.style.height = ch + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWaves();
+      }
+
+      function getVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      function drawWaves() {
+        if (!ctx || cw === 0 || ch === 0) return;
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Плавная интерполяция позиции курсора
+        if (targetMouse.x < -1000) {
+          smoothMouse.x += (-9999 - smoothMouse.x) * 0.04;
+          smoothMouse.y += (-9999 - smoothMouse.y) * 0.04;
+        } else if (smoothMouse.x < -1000) {
+          smoothMouse.x = targetMouse.x;
+          smoothMouse.y = targetMouse.y;
+        } else {
+          smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.1;
+          smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.1;
+        }
+
+        var mainColor = getVar('--wave-main');
+        var secColor = getVar('--wave-sec');
+        var lines = 14;
+        var sigma2 = 2 * 135 * 135; // широкий плавный Гауссов колокол без заломов
+
+        for (var i = 0; i < lines; i++) {
+          ctx.beginPath();
+          var baseY = ch * (0.09 + (i / (lines - 1)) * 0.84);
+          var isAccent = (i >= 5 && i <= 11 && i % 2 === 1) || i === 8;
+          ctx.strokeStyle = isAccent ? mainColor : secColor;
+          ctx.lineWidth = isAccent ? 1.3 : 1.05;
+
+          var step = cw < 640 ? 18 : 10;
+          for (var x = -24; x <= cw + 24; x += step) {
+            var y = baseY
+              + Math.sin(x * 0.0036 + waveTime * (0.48 + i * 0.03) + i * 0.55) * 14
+              + Math.cos(x * 0.0018 - waveTime * 0.28 + i * 0.95) * 8;
+
+            if (smoothMouse.x > -1000) {
+              var dx = x - smoothMouse.x;
+              var dy = baseY - smoothMouse.y;
+              var d2 = dx * dx + dy * dy;
+              if (d2 < sigma2 * 4.5) {
+                var infl = Math.exp(-d2 / sigma2);
+                y += Math.sign(dy || 1) * infl * 28 * Math.min(1, Math.abs(dy) / 36 + 0.25);
+              }
+            }
+
+            if (x === -24) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function animateWaves() {
+        if (!wavesPaused) {
+          waveTime += 0.014;
+        }
+        drawWaves();
+        requestAnimationFrame(animateWaves);
+      }
+
+      function updatePauseUI() {
+        document.body.classList.toggle('waves-paused', wavesPaused);
+        wavePauseBtn.setAttribute('aria-pressed', wavesPaused ? 'true' : 'false');
+        wavePauseBtn.classList.toggle('is-paused', wavesPaused);
+        wavePauseIcon.innerHTML = wavesPaused ? ICON_PLAY : ICON_PAUSE;
+        wavePauseLabel.textContent = wavesPaused ? 'Старт волн' : 'Пауза волн';
+      }
+
+      wavePauseBtn.addEventListener('click', function () {
+        wavesPaused = !wavesPaused;
+        updatePauseUI();
+      });
+
+      waveResetBtn.addEventListener('click', function () {
+        waveTime = 0;
+        wavesPaused = false;
+        updatePauseUI();
+        drawWaves();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', function (e) {
+        targetMouse.x = e.clientX;
+        targetMouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', function () {
+        targetMouse.x = -9999;
+        targetMouse.y = -9999;
+      });
+
+      updatePauseUI();
+      resizeCanvas();
+      animateWaves();
+
+      // --- 3. Кастомный курсор-кольцо и магнитные кнопки (только мышь) ---
+      var cursorRing = document.getElementById('cursorRing');
+      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        document.addEventListener('mousemove', function (e) {
+          cursorRing.style.left = e.clientX + 'px';
+          cursorRing.style.top = e.clientY + 'px';
+          cursorRing.classList.add('is-visible');
+        });
+        document.addEventListener('mouseleave', function () {
+          cursorRing.classList.remove('is-visible');
+        });
+        document.addEventListener('mouseover', function (e) {
+          var interactive = e.target.closest('button, a');
+          cursorRing.classList.toggle('is-hover', !!interactive);
+        });
+
+        document.querySelectorAll('.magnetic').forEach(function (el) {
+          el.addEventListener('mousemove', function (e) {
+            var r = el.getBoundingClientRect();
+            var x = (e.clientX - (r.left + r.width / 2)) * 0.14;
+            var y = (e.clientY - (r.top + r.height / 2)) * 0.2;
+            el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+          });
+          el.addEventListener('mouseleave', function () {
+            el.style.transform = '';
+          });
+        });
+
+        var cdCard = document.getElementById('countdownCard');
+        cdCard.addEventListener('mousemove', function (e) {
+          var r = cdCard.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          cdCard.style.transform = 'perspective(900px) rotateY(' + (px * 5).toFixed(2) + 'deg) rotateX(' + (-py * 5).toFixed(2) + 'deg)';
+        });
+        cdCard.addEventListener('mouseleave', function () {
+          cdCard.style.transform = '';
+        });
+      }
+
+      // --- 4. Расписание, часы СПб и живой обратный отсчёт ---
+      function getSortedExams() {
         var list = Array.isArray(window.EXAM_SCHEDULE) ? window.EXAM_SCHEDULE.slice() : [];
         list.sort(function (a, b) {
           return (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '');
         });
+        return list;
+      }
+
+      function renderSchedule() {
+        var grid = document.getElementById('schedule-grid');
+        var list = getSortedExams();
         grid.innerHTML = list.map(function (ex) {
           return '<article class="portal-card">'
             + '<span class="portal-card-subject">' + ex.subject + '</span>'
@@ -851,7 +1386,73 @@
       }
       renderSchedule();
 
-      // --- Переключение вкладок ---
+      function parseExamTime(ex) {
+        if (!ex || !ex.date) return null;
+        var t = (ex.time && ex.time.indexOf(':') !== -1) ? ex.time : '10:00';
+        var iso = ex.date + 'T' + t + ':00+03:00';
+        var d = new Date(iso);
+        return isNaN(d.getTime()) ? null : d;
+      }
+
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+      function updateClocks() {
+        // Время в Санкт-Петербурге (Europe/Moscow, UTC+3)
+        var nowDate = new Date();
+        var spbStr = '';
+        try {
+          spbStr = new Intl.DateTimeFormat('ru-RU', {
+            timeZone: 'Europe/Moscow',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          }).format(nowDate);
+        } catch (e) {
+          spbStr = pad2(nowDate.getHours()) + ':' + pad2(nowDate.getMinutes()) + ':' + pad2(nowDate.getSeconds());
+        }
+        document.getElementById('footerClock').textContent = 'SPB ' + spbStr + ' · ГУАП 4441';
+
+        var exams = getSortedExams();
+        var now = nowDate.getTime();
+        var next = null;
+        for (var i = 0; i < exams.length; i++) {
+          var dt = parseExamTime(exams[i]);
+          if (dt && dt.getTime() > now) {
+            next = { exam: exams[i], target: dt.getTime() };
+            break;
+          }
+        }
+        var subjEl = document.getElementById('cdSubject');
+        var metaEl = document.getElementById('cdMeta');
+        if (!next) {
+          subjEl.textContent = 'Сессия завершена';
+          metaEl.textContent = 'Ближайших экзаменов нет';
+          document.getElementById('cdDays').textContent = '00';
+          document.getElementById('cdHours').textContent = '00';
+          document.getElementById('cdMins').textContent = '00';
+          document.getElementById('cdSecs').textContent = '00';
+          return;
+        }
+        var shortDate = (next.exam.dateLabel || '').split(',')[0];
+        subjEl.textContent = next.exam.subject;
+        metaEl.textContent = shortDate + ' · ' + next.exam.time + ' MSK · ' + next.exam.room;
+
+        var diff = Math.max(0, Math.floor((next.target - now) / 1000));
+        var days = Math.floor(diff / 86400); diff %= 86400;
+        var hrs = Math.floor(diff / 3600); diff %= 3600;
+        var mins = Math.floor(diff / 60);
+        var secs = diff % 60;
+
+        document.getElementById('cdDays').textContent = pad2(days);
+        document.getElementById('cdHours').textContent = pad2(hrs);
+        document.getElementById('cdMins').textContent = pad2(mins);
+        document.getElementById('cdSecs').textContent = pad2(secs);
+      }
+
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      // --- 5. Переключение вкладок ---
       var views = {
         home: document.getElementById('view-home'),
         theory: document.getElementById('view-theory'),
@@ -864,7 +1465,9 @@
         if (!views[name]) name = 'home';
         Object.keys(views).forEach(function (k) { views[k].hidden = (k !== name); });
         navBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tab') === name); });
+        document.body.classList.toggle('is-home', name === 'home');
         if (history.replaceState) history.replaceState(null, '', name === 'home' ? '#' : '#' + name);
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
       document.querySelectorAll('[data-tab]').forEach(function (el) {
@@ -874,7 +1477,7 @@
       var initialHash = (location.hash || '').replace('#', '');
       showTab(views[initialHash] ? initialHash : 'home');
 
-      // --- Универсальный движок карточных тестов ---
+      // --- 6. Универсальный движок карточных тестов ---
       var decks = Array.isArray(window.EXAM_TESTS) ? window.EXAM_TESTS : [];
       var testsListEl = document.getElementById('tests-list');
       var trainerShell = document.getElementById('trainer-shell');
@@ -1172,13 +1775,13 @@
             document.getElementById('revPrevBtn').addEventListener('click', goPrev);
             if (totalUnk > 0) {
               document.getElementById('revAgainBtn').addEventListener('click', function () {
-              state.reviewOrder = shuffle(state.unknownIds);
-              state.reviewIndex = 0;
-              state.reviewRemarkedIds = [];
-              answerOpen = false;
-              saveState();
-              renderTrainer();
-            });
+                state.reviewOrder = shuffle(state.unknownIds);
+                state.reviewIndex = 0;
+                state.reviewRemarkedIds = [];
+                answerOpen = false;
+                saveState();
+                renderTrainer();
+              });
               document.getElementById('revClearBtn').addEventListener('click', function () {
                 state.unknownIds = [];
                 state.reviewOrder = [];
