@@ -921,10 +921,49 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 4px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--bg-alt);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .q-options li.q-opt {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .q-options li.q-opt:hover:not(.is-locked) {
+      border-color: var(--nav-border);
+      background: var(--card);
+    }
+
+    .q-options li.q-opt:active:not(.is-locked) {
+      transform: translateY(1px);
+    }
+
+    .q-options li.q-opt.is-locked {
+      cursor: default;
+    }
+
+    .q-options li.q-opt.is-correct {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+    }
+
+    .q-options li.q-opt.is-correct .opt-key {
+      color: var(--accent-soft-text);
+    }
+
+    .q-options li.q-opt.is-wrong {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      color: var(--orange-soft-text);
+    }
+
+    .q-options li.q-opt.is-wrong .opt-key {
+      color: var(--orange-soft-text);
     }
 
     .q-options .opt-key {
@@ -965,6 +1004,14 @@
 
     .answer-content p { margin: 0 0 10px; }
     .answer-content p:last-child { margin-bottom: 0; }
+    .answer-content p.answer-note {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      line-height: 1.52;
+      color: var(--text-soft);
+    }
+
+
     .answer-content ul, .answer-content ol { margin: 6px 0 12px; padding-left: 22px; }
     .answer-content li { margin-bottom: 4px; }
 
@@ -1551,7 +1598,12 @@
       var cardMap = {};
       var state = null;
       var answerOpen = false;
+      var quizState = { picked: [], resolved: false };
       var resetTimer = null;
+
+      function resetQuizState() {
+        quizState = { picked: [], resolved: false };
+      }
 
       function renderTestsList() {
         var html = decks.map(function (d) {
@@ -1669,6 +1721,7 @@
         activeDeck.cards.forEach(function (c) { cardMap[c.id] = c; });
         state = loadState(activeDeck);
         answerOpen = false;
+        resetQuizState();
         testsListEl.hidden = true;
         trainerShell.hidden = false;
         renderTrainer();
@@ -1699,6 +1752,7 @@
         state.reviewIndex = 0;
         state.reviewRemarkedIds = [];
         answerOpen = false;
+        resetQuizState();
         saveState();
         renderTrainer();
       }
@@ -1707,6 +1761,7 @@
         if (!state) return;
         state.mode = 'main';
         answerOpen = false;
+        resetQuizState();
         saveState();
         renderTrainer();
       }
@@ -1717,6 +1772,7 @@
         if (idx <= 0) return;
         setIdx(idx - 1);
         answerOpen = false;
+        resetQuizState();
         saveState();
         renderTrainer();
       }
@@ -1727,6 +1783,7 @@
         if (idx >= order.length) return;
         setIdx(idx + 1);
         answerOpen = false;
+        resetQuizState();
         saveState();
         renderTrainer();
       }
@@ -1812,6 +1869,7 @@
               state.order = shuffle(allDeckIds());
               state.currentIndex = 0;
               answerOpen = false;
+              resetQuizState();
               saveState();
               renderTrainer();
             });
@@ -1835,6 +1893,7 @@
                 state.reviewIndex = 0;
                 state.reviewRemarkedIds = [];
                 answerOpen = false;
+                resetQuizState();
                 saveState();
                 renderTrainer();
               });
@@ -1888,6 +1947,64 @@
         document.getElementById('markBtn').addEventListener('click', toggleUnknown);
         document.getElementById('prevBtn').addEventListener('click', goPrev);
         document.getElementById('nextBtn').addEventListener('click', goNext);
+
+        // Интерактивный выбор варианта ответа для тестовых карточек
+        if (Array.isArray(card.correct) && card.correct.length > 0) {
+          var optEls = cardEl.querySelectorAll('.q-opt');
+          var correctSet = card.correct;
+
+          optEls.forEach(function (el) {
+            var key = el.getAttribute('data-opt');
+            var isPicked = quizState.picked.indexOf(key) !== -1;
+            var isRight = correctSet.indexOf(key) !== -1;
+
+            if (quizState.resolved) {
+              el.classList.add('is-locked');
+              if (isRight) el.classList.add('is-correct');
+              else if (isPicked) el.classList.add('is-wrong');
+            } else if (isPicked) {
+              if (isRight) el.classList.add('is-correct');
+              else el.classList.add('is-wrong');
+            }
+
+            function handlePick() {
+              if (quizState.resolved) return;
+              if (quizState.picked.indexOf(key) !== -1) return;
+
+              quizState.picked.push(key);
+
+              if (correctSet.indexOf(key) === -1) {
+                // Неправильный ответ: подсвечиваем оранжевым, показываем правильный и добавляем в «Не знаю»
+                quizState.resolved = true;
+                answerOpen = true;
+                if (state.unknownIds.indexOf(card.id) === -1) {
+                  state.unknownIds.push(card.id);
+                }
+                saveState();
+                renderTrainer();
+              } else {
+                // Правильный ответ: проверяем, выбраны ли все правильные (для вопросов с 2 ответами)
+                var allFound = correctSet.every(function (ck) {
+                  return quizState.picked.indexOf(ck) !== -1;
+                });
+                if (allFound) {
+                  quizState.resolved = true;
+                  answerOpen = true;
+                }
+                renderTrainer();
+              }
+            }
+
+            el.addEventListener('click', handlePick);
+            el.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                ev.stopPropagation();
+                handlePick();
+              }
+            });
+          });
+        }
       }
 
       unkBtn.addEventListener('click', function () {
@@ -1912,6 +2029,7 @@
           resetBtn.textContent = 'Сбросить прогресс';
           state = createDefaultState();
           answerOpen = false;
+          resetQuizState();
           saveState();
           renderTrainer();
         }
