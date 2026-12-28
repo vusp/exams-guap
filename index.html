@@ -1990,6 +1990,13 @@
                 if (allFound) {
                   quizState.resolved = true;
                   answerOpen = true;
+                  if (state.mode === 'review') {
+                    var unkPos = state.unknownIds.indexOf(card.id);
+                    if (unkPos !== -1) {
+                      state.unknownIds.splice(unkPos, 1);
+                      saveState();
+                    }
+                  }
                 }
                 renderTrainer();
               }
