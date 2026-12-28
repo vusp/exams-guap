@@ -880,6 +880,29 @@
       word-break: break-word;
     }
 
+    .q-code {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--code-border);
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.48;
+      overflow-x: auto;
+      white-space: pre;
+      font-weight: 400;
+    }
+
+    .q-code u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+      color: var(--orange-soft-text);
+      font-weight: 700;
+    }
+
     .answer-collapse {
       display: grid;
       grid-template-rows: 0fr;
@@ -1165,6 +1188,7 @@
   <!-- Подключение вынесенных данных -->
   <script src="data/schedule.js"></script>
   <script src="tests/os.js"></script>
+  <script src="tests/os_tests.js"></script>
   <script src="tests/kursach_admin.js"></script>
 
   <script>
