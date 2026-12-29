@@ -1112,6 +1112,250 @@
       .unknown-counter-btn { margin-left: 0; }
       .site-footer { padding: 10px 14px 16px; justify-content: center; text-align: center; }
     }
+
+    /* --- Firebase: онлайн, админ-панель и модальные окна --- */
+    .online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .admin-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border: 1px dashed var(--accent-soft-text);
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+    }
+
+    body.is-admin .admin-toolbar {
+      display: flex;
+    }
+
+    .admin-toolbar-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-soft-text);
+      margin-right: 4px;
+    }
+
+    .admin-card-actions {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    body.is-admin .admin-card-actions {
+      display: flex;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-active-bg);
+      border-color: var(--danger-active-border);
+      color: var(--danger-active-text);
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      border-color: var(--danger-active-text);
+    }
+
+    .ctrl-btn.is-admin-on {
+      border-color: var(--accent-soft-border);
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+    }
+
+    /* Модальное окно */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card-elevated);
+      border: 1.5px solid var(--nav-border);
+      border-radius: 6px;
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.25);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      width: 30px;
+      height: 30px;
+      font-size: 1.1rem;
+      line-height: 1;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--nav-border);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent-soft-text);
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+
+    .opt-editor-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .opt-editor-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .opt-correct-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .opt-correct-lbl input {
+      width: auto;
+      margin: 0;
+    }
+
+    .modal-error {
+      padding: 8px 11px;
+      border-radius: 4px;
+      background: var(--danger-active-bg);
+      border: 1px solid var(--danger-active-border);
+      color: var(--danger-active-text);
+      font-size: 0.84rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .field-row { grid-template-columns: 1fr; }
+      .modal-box { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body class="is-home">
@@ -1165,40 +1409,11 @@
       <h2 class="section-title">Теория и конспекты</h2>
       <button type="button" class="back-home magnetic" data-tab="home">← на главную</button>
     </div>
-    <div class="grid-cards">
-      <article class="portal-card">
-        <span class="portal-card-subject">Операционные системы</span>
-        <h3>Краткий конспект к экзамену (13 стр.)</h3>
-        <p>Выжимка по всем 42 темам на основе пособия Кучина и Молчанова (ГУАП, 2017) со всеми 33 схемами и формулами.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="ОС_краткий_конспект.pdf" target="_blank" rel="noopener">Открыть PDF</a>
-        </div>
-      </article>
-      <article class="portal-card">
-        <span class="portal-card-subject">Операционные системы</span>
-        <h3>Полный конспект к экзамену (111 стр.)</h3>
-        <p>Подробные ответы на все 42 экзаменационные темы по учебному пособию Н. В. Кучина и А. Ю. Молчанова (ГУАП, 2017) со всеми схемами.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="Полный конспект.pdf" target="_blank" rel="noopener">Открыть PDF</a>
-        </div>
-      </article>
-      <article class="portal-card">
-        <span class="portal-card-subject">Открытые системы</span>
-        <h3>Конспект лекций (139 стр.)</h3>
-        <p>Тексты лекций А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, разметка MBR/GPT и UEFI, принципы UNIX и стандарты POSIX, файловая система Linux, права доступа, открытый код и лицензирование ПО.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="Конспект_лекций_fin.pdf" target="_blank" rel="noopener">Открыть PDF</a>
-        </div>
-      </article>
-      <article class="portal-card">
-        <span class="portal-card-subject">Новый предмет</span>
-        <h3>Место для следующего конспекта</h3>
-        <p>Скоро тут может появиться новая теория.</p>
-        <div class="card-actions">
-          <button type="button" class="btn btn-neutral" disabled>Скоро</button>
-        </div>
-      </article>
+    <div id="adminToolbarTheory" class="admin-toolbar">
+      <span class="admin-toolbar-label">Режим админа</span>
+      <button type="button" id="addTheoryBtn" class="btn btn-primary btn-sm">+ Добавить конспект</button>
     </div>
+    <div id="theory-grid" class="grid-cards"></div>
   </main>
 
   <!-- Вкладка «расписание» -->
@@ -1206,6 +1421,10 @@
     <div class="section-head">
       <h2 class="section-title">Расписание экзаменов · 4441</h2>
       <button type="button" class="back-home magnetic" data-tab="home">← на главную</button>
+    </div>
+    <div id="adminToolbarSchedule" class="admin-toolbar">
+      <span class="admin-toolbar-label">Режим админа</span>
+      <button type="button" id="addExamBtn" class="btn btn-primary btn-sm">+ Добавить экзамен</button>
     </div>
     <div id="schedule-grid" class="grid-cards"></div>
   </main>
@@ -1217,6 +1436,10 @@
       <button type="button" class="back-home magnetic" data-tab="home">← на главную</button>
     </div>
 
+    <div id="adminToolbarTests" class="admin-toolbar">
+      <span class="admin-toolbar-label">Режим админа</span>
+      <button type="button" id="addDeckBtn" class="btn btn-primary btn-sm">+ Добавить колоду</button>
+    </div>
     <div id="tests-list" class="grid-cards"></div>
 
     <!-- Встроенный универсальный тренажёр карточек -->
@@ -1226,6 +1449,12 @@
         <span class="stat-pill">Пройдено: <strong id="doneCount">0</strong></span>
         <span class="stat-pill">Осталось: <strong id="leftCount">0</strong></span>
         <button type="button" id="unknownNavBtn" class="unknown-counter-btn" disabled>Не знаю: <span id="unknownCount">0</span></button>
+      </div>
+      <div id="adminToolbarCards" class="admin-toolbar" style="margin-bottom:0;">
+        <span class="admin-toolbar-label">Карточки</span>
+        <button type="button" id="addCardBtn" class="btn btn-primary btn-sm">+ Добавить карточку</button>
+        <button type="button" id="editCardBtn" class="btn btn-neutral btn-sm">Изменить текущую</button>
+        <button type="button" id="deleteCardBtn" class="btn btn-danger-soft btn-sm">Удалить текущую</button>
       </div>
       <div id="reviewBanner" class="review-banner" hidden>
         <span>Повторение: Не знаю</span>
@@ -1247,8 +1476,9 @@
       </div>
     </div>
     <footer class="site-footer">
-      <span id="footerClock">SPB --:--:-- · ГУАП 4441</span>
+      <span><span id="footerClock">SPB --:--:-- · ГУАП 4441</span><span id="footerOnline" hidden> · <span class="online-dot"></span>ONLINE: <strong id="onlineCount">1</strong></span></span>
       <div class="footer-controls">
+        <button type="button" id="adminToggleBtn" class="ctrl-btn" title="Вход для редактирования карточек">Админ</button>
         <button type="button" id="wavePauseBtn" class="ctrl-btn" aria-pressed="false" title="Пауза / продолжить анимацию волн">
           <span id="wavePauseIcon" aria-hidden="true"></span>
           <span id="wavePauseLabel">Пауза волн</span>
@@ -1263,6 +1493,23 @@
       </div>
     </footer>
   </div>
+
+
+  <!-- Универсальное модальное окно (вход, расписание, теория, тесты) -->
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (compat — работает на GitHub Pages без сборщика) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <!-- Подключение вынесенных данных -->
   <script src="data/schedule.js"></script>
@@ -1464,8 +1711,18 @@
       }
 
       // --- 4. Расписание, часы СПб и живой обратный отсчёт ---
+      var scheduleData = (Array.isArray(window.EXAM_SCHEDULE) ? window.EXAM_SCHEDULE : []).map(function (ex, i) {
+        return { _id: 'local_' + i, date: ex.date || '', dateLabel: ex.dateLabel || '', time: ex.time || '', subject: ex.subject || '', room: ex.room || '', teacher: ex.teacher || '' };
+      });
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
       function getSortedExams() {
-        var list = Array.isArray(window.EXAM_SCHEDULE) ? window.EXAM_SCHEDULE.slice() : [];
+        var list = scheduleData.slice();
         list.sort(function (a, b) {
           return (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '');
         });
@@ -1477,17 +1734,108 @@
         var list = getSortedExams();
         grid.innerHTML = list.map(function (ex) {
           return '<article class="portal-card">'
-            + '<span class="portal-card-subject">' + ex.subject + '</span>'
+            + '<span class="portal-card-subject">' + escapeHtml(ex.subject) + '</span>'
             + '<div class="exam-details">'
-            + '  <div><strong>Дата:</strong> ' + ex.dateLabel + '</div>'
-            + '  <div><strong>Время:</strong> ' + ex.time + '</div>'
-            + '  <div><strong>Аудитория:</strong> ' + ex.room + '</div>'
-            + '  <div><strong>Преподаватель:</strong> ' + ex.teacher + '</div>'
+            + '  <div><strong>Дата:</strong> ' + escapeHtml(ex.dateLabel) + '</div>'
+            + '  <div><strong>Время:</strong> ' + escapeHtml(ex.time) + '</div>'
+            + '  <div><strong>Аудитория:</strong> ' + escapeHtml(ex.room) + '</div>'
+            + '  <div><strong>Преподаватель:</strong> ' + escapeHtml(ex.teacher) + '</div>'
+            + '</div>'
+            + '<div class="admin-card-actions">'
+            + '  <button type="button" class="btn btn-neutral btn-sm edit-exam-btn" data-id="' + escapeHtml(ex._id) + '">Изменить</button>'
+            + '  <button type="button" class="btn btn-danger-soft btn-sm del-exam-btn" data-id="' + escapeHtml(ex._id) + '">Удалить</button>'
             + '</div>'
             + '</article>';
         }).join('');
+
+        grid.querySelectorAll('.edit-exam-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            var ex = scheduleData.find(function (x) { return x._id === id; });
+            if (ex) openExamModal(ex);
+          });
+        });
+        grid.querySelectorAll('.del-exam-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            deleteExam(btn.getAttribute('data-id'));
+          });
+        });
       }
       renderSchedule();
+
+      // --- 4b. Теория (по умолчанию из списка + синхронизация с Firebase) ---
+      var DEFAULT_THEORY = [
+        {
+          _id: 'th_os_short',
+          subject: 'Операционные системы',
+          title: 'Краткий конспект к экзамену (13 стр.)',
+          description: 'Выжимка по всем 42 темам на основе пособия Кучина и Молчанова (ГУАП, 2017) со всеми 33 схемами и формулами.',
+          url: 'ОС_краткий_конспект.pdf',
+          buttonLabel: 'Открыть PDF'
+        },
+        {
+          _id: 'th_os_full',
+          subject: 'Операционные системы',
+          title: 'Полный конспект к экзамену (111 стр.)',
+          description: 'Подробные ответы на все 42 экзаменационные темы по учебному пособию Н. В. Кучина и А. Ю. Молчанова (ГУАП, 2017) со всеми схемами.',
+          url: 'Полный конспект.pdf',
+          buttonLabel: 'Открыть PDF'
+        },
+        {
+          _id: 'th_open_sys',
+          subject: 'Открытые системы',
+          title: 'Конспект лекций (139 стр.)',
+          description: 'Тексты лекций А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, разметка MBR/GPT и UEFI, принципы UNIX и стандарты POSIX, файловая система Linux, права доступа, открытый код и лицензирование ПО.',
+          url: 'Конспект_лекций_fin.pdf',
+          buttonLabel: 'Открыть PDF'
+        }
+      ];
+      var theoryData = DEFAULT_THEORY.slice();
+
+      function renderTheory() {
+        var grid = document.getElementById('theory-grid');
+        var html = theoryData.map(function (t) {
+          var btnText = t.buttonLabel || 'Открыть PDF';
+          var href = t.url || '#';
+          return '<article class="portal-card">'
+            + '<span class="portal-card-subject">' + escapeHtml(t.subject) + '</span>'
+            + '<h3>' + escapeHtml(t.title) + '</h3>'
+            + '<p>' + escapeHtml(t.description) + '</p>'
+            + '<div class="card-actions">'
+            + '  <a class="btn btn-primary" href="' + escapeHtml(href) + '" target="_blank" rel="noopener">' + escapeHtml(btnText) + '</a>'
+            + '</div>'
+            + '<div class="admin-card-actions">'
+            + '  <button type="button" class="btn btn-neutral btn-sm edit-theory-btn" data-id="' + escapeHtml(t._id) + '">Изменить</button>'
+            + '  <button type="button" class="btn btn-danger-soft btn-sm del-theory-btn" data-id="' + escapeHtml(t._id) + '">Удалить</button>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+
+        html += '<article class="portal-card">'
+          + '<span class="portal-card-subject">Новый предмет</span>'
+          + '<h3>Место для следующего конспекта</h3>'
+          + '<p>Скоро тут может появиться новая теория.</p>'
+          + '<div class="card-actions">'
+          + '  <button type="button" class="btn btn-neutral" disabled>Скоро</button>'
+          + '</div>'
+          + '</article>';
+
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('.edit-theory-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            var item = theoryData.find(function (x) { return x._id === id; });
+            if (item) openTheoryModal(item);
+          });
+        });
+        grid.querySelectorAll('.del-theory-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            deleteTheory(btn.getAttribute('data-id'));
+          });
+        });
+      }
+      renderTheory();
 
       function parseExamTime(ex) {
         if (!ex || !ex.date) return null;
@@ -1607,12 +1955,17 @@
 
       function renderTestsList() {
         var html = decks.map(function (d) {
+          var metaText = d.meta || (d.cards.length + ' карточек');
           return '<article class="portal-card">'
-            + '<span class="portal-card-subject">' + d.subject + '</span>'
-            + '<span class="portal-card-meta">' + d.meta + '</span>'
-            + '<p>' + d.description + '</p>'
+            + '<span class="portal-card-subject">' + escapeHtml(d.subject) + '</span>'
+            + '<span class="portal-card-meta">' + escapeHtml(metaText) + '</span>'
+            + '<p>' + escapeHtml(d.description || '') + '</p>'
             + '<div class="card-actions">'
-            + '  <button type="button" class="btn btn-primary open-deck-btn" data-deck-id="' + d.id + '">Открыть тренажёр</button>'
+            + '  <button type="button" class="btn btn-primary open-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Открыть тренажёр</button>'
+            + '</div>'
+            + '<div class="admin-card-actions">'
+            + '  <button type="button" class="btn btn-neutral btn-sm edit-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Изменить колоду</button>'
+            + '  <button type="button" class="btn btn-danger-soft btn-sm del-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Удалить</button>'
             + '</div>'
             + '</article>';
         }).join('');
@@ -1631,6 +1984,18 @@
         testsListEl.querySelectorAll('.open-deck-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             openDeck(btn.getAttribute('data-deck-id'));
+          });
+        });
+        testsListEl.querySelectorAll('.edit-deck-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-deck-id');
+            var d = decks.find(function (x) { return x.id === id; });
+            if (d) openDeckModal(d);
+          });
+        });
+        testsListEl.querySelectorAll('.del-deck-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            deleteDeck(btn.getAttribute('data-deck-id'));
           });
         });
       }
@@ -2057,6 +2422,611 @@
           if (getCurrentCardId()) { e.preventDefault(); goNext(); }
         }
       });
+
+
+      // --- 7. Firebase: онлайн-счётчик, облачная БД и админ-панель ---
+      var firebaseConfig = {
+        apiKey: "AIzaSyAKxZppeCXoDzbhy3XdvexU5mraTXFMFAI",
+        authDomain: "guap-exams.firebaseapp.com",
+        databaseURL: "https://guap-exams-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "guap-exams",
+        storageBucket: "guap-exams.firebasestorage.app",
+        messagingSenderId: "799649515132",
+        appId: "1:799649515132:web:a8b6bf3347d31a57f6abf9"
+      };
+
+      var fbApp = null;
+      var fbAuth = null;
+      var fbDb = null;
+      var currentUser = null;
+      var baseDecks = Array.isArray(window.EXAM_TESTS) ? window.EXAM_TESTS.slice() : [];
+      var remoteDecksMap = {}; // { deckId: deckObj }
+      var scheduleFromDb = false;
+      var theoryFromDb = false;
+
+      var adminToggleBtn = document.getElementById('adminToggleBtn');
+      var footerOnline = document.getElementById('footerOnline');
+      var onlineCountEl = document.getElementById('onlineCount');
+
+      var modalOverlay = document.getElementById('modalOverlay');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalBody = document.getElementById('modalBody');
+      var modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openModal(title, html) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = html;
+        modalOverlay.hidden = false;
+      }
+
+      function closeModal() {
+        modalOverlay.hidden = true;
+        modalBody.innerHTML = '';
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', function (e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modalOverlay.hidden) closeModal();
+      });
+
+      function mergeDecks() {
+        var result = [];
+        var seen = {};
+        baseDecks.forEach(function (bd) {
+          seen[bd.id] = true;
+          var rd = remoteDecksMap[bd.id];
+          if (rd && rd.hidden) return;
+          if (rd) {
+            result.push({
+              id: bd.id,
+              subject: rd.subject || bd.subject,
+              meta: rd.meta || bd.meta,
+              description: rd.description != null ? rd.description : bd.description,
+              storageKey: rd.storageKey || bd.storageKey,
+              cards: Array.isArray(rd.cards) ? rd.cards : bd.cards
+            });
+          } else {
+            result.push(bd);
+          }
+        });
+        Object.keys(remoteDecksMap).forEach(function (id) {
+          if (seen[id]) return;
+          var rd = remoteDecksMap[id];
+          if (!rd || rd.hidden) return;
+          result.push({
+            id: id,
+            subject: rd.subject || 'Без названия',
+            meta: rd.meta || ((Array.isArray(rd.cards) ? rd.cards.length : 0) + ' карточек'),
+            description: rd.description || '',
+            storageKey: rd.storageKey || ('deck_' + id + '_state_v1'),
+            cards: Array.isArray(rd.cards) ? rd.cards : []
+          });
+        });
+        decks = result;
+        renderTestsList();
+
+        // Если сейчас открыт тренажёр, синхронизируем его колоду без сброса открытой карточки
+        if (activeDeck) {
+          var updated = decks.find(function (d) { return d.id === activeDeck.id; });
+          if (updated) {
+            activeDeck = updated;
+            cardMap = {};
+            activeDeck.cards.forEach(function (c) { cardMap[c.id] = c; });
+            state = loadState(activeDeck);
+            renderTrainer();
+          }
+        }
+      }
+
+      function updateAdminUI() {
+        var isAdmin = !!currentUser;
+        document.body.classList.toggle('is-admin', isAdmin);
+        adminToggleBtn.classList.toggle('is-admin-on', isAdmin);
+        adminToggleBtn.textContent = isAdmin ? 'Выйти (админ)' : 'Админ';
+      }
+
+      function ensureAuthOrAlert() {
+        if (!fbDb) {
+          alert('Firebase не подключён. Проверь интернет-соединение.');
+          return false;
+        }
+        if (!currentUser) {
+          openLoginModal();
+          return false;
+        }
+        return true;
+      }
+
+      // --- Вход / выход админа ---
+      function openLoginModal() {
+        openModal('Вход администратора', ''
+          + '<form id="loginForm" class="modal-form">'
+          + '  <div class="field"><label for="admEmail">Email</label><input id="admEmail" type="email" required autocomplete="username" placeholder="you@example.com"></div>'
+          + '  <div class="field"><label for="admPass">Пароль</label><input id="admPass" type="password" required autocomplete="current-password" placeholder="••••••••"></div>'
+          + '  <div id="loginErr" class="modal-error" hidden></div>'
+          + '  <div class="modal-actions">'
+          + '    <button type="button" class="btn btn-neutral" id="loginCancel">Отмена</button>'
+          + '    <button type="submit" class="btn btn-primary" id="loginSubmit">Войти</button>'
+          + '  </div>'
+          + '</form>');
+
+        document.getElementById('loginCancel').addEventListener('click', closeModal);
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = document.getElementById('admEmail').value.trim();
+          var pass = document.getElementById('admPass').value;
+          var errEl = document.getElementById('loginErr');
+          var subBtn = document.getElementById('loginSubmit');
+          errEl.hidden = true;
+          subBtn.disabled = true;
+          fbAuth.signInWithEmailAndPassword(email, pass)
+            .then(function () {
+              closeModal();
+            })
+            .catch(function (err) {
+              errEl.textContent = 'Ошибка входа: ' + (err && err.message ? err.message : 'проверь email и пароль');
+              errEl.hidden = false;
+              subBtn.disabled = false;
+            });
+        });
+      }
+
+      adminToggleBtn.addEventListener('click', function () {
+        if (!fbAuth) {
+          alert('Firebase SDK ещё не загрузился или заблокирован.');
+          return;
+        }
+        if (currentUser) {
+          fbAuth.signOut();
+        } else {
+          openLoginModal();
+        }
+      });
+
+      // --- Миграция локального расписания / теории при первой записи ---
+      function seedScheduleIfNeeded(cb) {
+        if (scheduleFromDb) return cb();
+        var obj = {};
+        scheduleData.forEach(function (ex, idx) {
+          var key = 'ex_' + (idx + 1);
+          obj[key] = { date: ex.date, dateLabel: ex.dateLabel, time: ex.time, subject: ex.subject, room: ex.room, teacher: ex.teacher };
+        });
+        fbDb.ref('schedule').set(obj).then(cb).catch(function (err) {
+          alert('Ошибка записи в Firebase (проверь Rules): ' + err.message);
+        });
+      }
+
+      function seedTheoryIfNeeded(cb) {
+        if (theoryFromDb) return cb();
+        var obj = {};
+        theoryData.forEach(function (t, idx) {
+          var key = t._id || ('th_' + (idx + 1));
+          obj[key] = { subject: t.subject, title: t.title, description: t.description, url: t.url, buttonLabel: t.buttonLabel || 'Открыть PDF' };
+        });
+        fbDb.ref('theory').set(obj).then(cb).catch(function (err) {
+          alert('Ошибка записи в Firebase (проверь Rules): ' + err.message);
+        });
+      }
+
+      // --- CRUD: Расписание ---
+      function openExamModal(ex) {
+        if (!ensureAuthOrAlert()) return;
+        var isEdit = !!ex;
+        openModal(isEdit ? 'Изменить экзамен' : 'Новый экзамен', ''
+          + '<form id="examForm" class="modal-form">'
+          + '  <div class="field"><label for="exSubject">Предмет</label><input id="exSubject" type="text" required value="' + escapeHtml(isEdit ? ex.subject : '') + '" placeholder="Например: Операционные системы"></div>'
+          + '  <div class="field-row">'
+          + '    <div class="field"><label for="exDate">Дата (для сортировки)</label><input id="exDate" type="date" required value="' + escapeHtml(isEdit ? ex.date : '') + '"></div>'
+          + '    <div class="field"><label for="exTime">Время</label><input id="exTime" type="text" required value="' + escapeHtml(isEdit ? ex.time : '14:30') + '" placeholder="14:30"></div>'
+          + '  </div>'
+          + '  <div class="field"><label for="exDateLabel">Отображаемая дата</label><input id="exDateLabel" type="text" required value="' + escapeHtml(isEdit ? ex.dateLabel : '') + '" placeholder="28 декабря 2026, понедельник"></div>'
+          + '  <div class="field-row">'
+          + '    <div class="field"><label for="exRoom">Аудитория</label><input id="exRoom" type="text" required value="' + escapeHtml(isEdit ? ex.room : '') + '" placeholder="Б. Морская 67, 32-04"></div>'
+          + '    <div class="field"><label for="exTeacher">Преподаватель</label><input id="exTeacher" type="text" required value="' + escapeHtml(isEdit ? ex.teacher : '') + '" placeholder="Кучин Н.В."></div>'
+          + '  </div>'
+          + '  <div id="exErr" class="modal-error" hidden></div>'
+          + '  <div class="modal-actions">'
+          + '    <button type="button" class="btn btn-neutral" id="exCancel">Отмена</button>'
+          + '    <button type="submit" class="btn btn-primary">' + (isEdit ? 'Сохранить' : 'Добавить') + '</button>'
+          + '  </div>'
+          + '</form>');
+
+        var dateInput = document.getElementById('exDate');
+        var labelInput = document.getElementById('exDateLabel');
+        dateInput.addEventListener('change', function () {
+          if (!labelInput.value && dateInput.value) {
+            var d = new Date(dateInput.value + 'T12:00:00');
+            if (!isNaN(d.getTime())) {
+              try {
+                labelInput.value = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(d);
+              } catch (e) {}
+            }
+          }
+        });
+
+        document.getElementById('exCancel').addEventListener('click', closeModal);
+        document.getElementById('examForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var payload = {
+            subject: document.getElementById('exSubject').value.trim(),
+            date: document.getElementById('exDate').value.trim(),
+            dateLabel: document.getElementById('exDateLabel').value.trim(),
+            time: document.getElementById('exTime').value.trim(),
+            room: document.getElementById('exRoom').value.trim(),
+            teacher: document.getElementById('exTeacher').value.trim()
+          };
+          var errEl = document.getElementById('exErr');
+          seedScheduleIfNeeded(function () {
+            var ref = isEdit ? fbDb.ref('schedule/' + ex._id) : fbDb.ref('schedule').push();
+            ref.set(payload)
+              .then(closeModal)
+              .catch(function (err) {
+                errEl.textContent = err.message;
+                errEl.hidden = false;
+              });
+          });
+        });
+      }
+
+      function deleteExam(id) {
+        if (!ensureAuthOrAlert()) return;
+        if (!confirm('Удалить этот экзамен из расписания?')) return;
+        seedScheduleIfNeeded(function () {
+          fbDb.ref('schedule/' + id).remove().catch(function (err) {
+            alert('Ошибка удаления: ' + err.message);
+          });
+        });
+      }
+
+      document.getElementById('addExamBtn').addEventListener('click', function () { openExamModal(null); });
+
+      // --- CRUD: Теория ---
+      function openTheoryModal(item) {
+        if (!ensureAuthOrAlert()) return;
+        var isEdit = !!item;
+        openModal(isEdit ? 'Изменить конспект' : 'Новый конспект', ''
+          + '<form id="thForm" class="modal-form">'
+          + '  <div class="field"><label for="thSubject">Предмет</label><input id="thSubject" type="text" required value="' + escapeHtml(isEdit ? item.subject : '') + '" placeholder="Например: Технология программирования"></div>'
+          + '  <div class="field"><label for="thTitle">Заголовок карточки</label><input id="thTitle" type="text" required value="' + escapeHtml(isEdit ? item.title : '') + '" placeholder="Конспект лекций (PDF)"></div>'
+          + '  <div class="field"><label for="thDesc">Описание</label><textarea id="thDesc" required placeholder="Кратко о том, что внутри конспекта...">' + escapeHtml(isEdit ? item.description : '') + '</textarea></div>'
+          + '  <div class="field"><label for="thUrl">Ссылка или имя файла PDF</label><input id="thUrl" type="text" required value="' + escapeHtml(isEdit ? item.url : '') + '" placeholder="https://drive.google.com/... или my_notes.pdf"></div>'
+          + '  <div class="field-hint">Можно вставить любую внешнюю ссылку (Google Диск, Notion, Яндекс.Диск) или имя PDF-файла, лежащего в репозитории GitHub Pages.</div>'
+          + '  <div class="field"><label for="thBtn">Текст кнопки</label><input id="thBtn" type="text" value="' + escapeHtml(isEdit ? (item.buttonLabel || 'Открыть PDF') : 'Открыть PDF') + '" placeholder="Открыть PDF"></div>'
+          + '  <div id="thErr" class="modal-error" hidden></div>'
+          + '  <div class="modal-actions">'
+          + '    <button type="button" class="btn btn-neutral" id="thCancel">Отмена</button>'
+          + '    <button type="submit" class="btn btn-primary">' + (isEdit ? 'Сохранить' : 'Добавить') + '</button>'
+          + '  </div>'
+          + '</form>');
+
+        document.getElementById('thCancel').addEventListener('click', closeModal);
+        document.getElementById('thForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var payload = {
+            subject: document.getElementById('thSubject').value.trim(),
+            title: document.getElementById('thTitle').value.trim(),
+            description: document.getElementById('thDesc').value.trim(),
+            url: document.getElementById('thUrl').value.trim(),
+            buttonLabel: document.getElementById('thBtn').value.trim() || 'Открыть PDF'
+          };
+          var errEl = document.getElementById('thErr');
+          seedTheoryIfNeeded(function () {
+            var ref = isEdit ? fbDb.ref('theory/' + item._id) : fbDb.ref('theory').push();
+            ref.set(payload)
+              .then(closeModal)
+              .catch(function (err) {
+                errEl.textContent = err.message;
+                errEl.hidden = false;
+              });
+          });
+        });
+      }
+
+      function deleteTheory(id) {
+        if (!ensureAuthOrAlert()) return;
+        if (!confirm('Удалить этот конспект из раздела «Теория»?')) return;
+        seedTheoryIfNeeded(function () {
+          fbDb.ref('theory/' + id).remove().catch(function (err) {
+            alert('Ошибка удаления: ' + err.message);
+          });
+        });
+      }
+
+      document.getElementById('addTheoryBtn').addEventListener('click', function () { openTheoryModal(null); });
+
+      // --- CRUD: Колоды тестов ---
+      function slugifyId(str) {
+        var base = String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        return base || ('deck_' + Date.now());
+      }
+
+      function openDeckModal(deck) {
+        if (!ensureAuthOrAlert()) return;
+        var isEdit = !!deck;
+        openModal(isEdit ? 'Изменить колоду' : 'Новая колода тестов', ''
+          + '<form id="deckForm" class="modal-form">'
+          + '  <div class="field"><label for="dkSubject">Название предмета / колоды</label><input id="dkSubject" type="text" required value="' + escapeHtml(isEdit ? deck.subject : '') + '" placeholder="Например: Технология программирования"></div>'
+          + '  <div class="field"><label for="dkMeta">Подзаголовок (кол-во вопросов, тип)</label><input id="dkMeta" type="text" value="' + escapeHtml(isEdit ? (deck.meta || '') : '') + '" placeholder="Оставишь пустым — посчитается само"></div>'
+          + '  <div class="field"><label for="dkDesc">Описание</label><textarea id="dkDesc" placeholder="На основе каких лекций/билетов сделан тест...">' + escapeHtml(isEdit ? (deck.description || '') : '') + '</textarea></div>'
+          + '  <div id="dkErr" class="modal-error" hidden></div>'
+          + '  <div class="modal-actions">'
+          + '    <button type="button" class="btn btn-neutral" id="dkCancel">Отмена</button>'
+          + '    <button type="submit" class="btn btn-primary">' + (isEdit ? 'Сохранить' : 'Создать колоду') + '</button>'
+          + '  </div>'
+          + '</form>');
+
+        document.getElementById('dkCancel').addEventListener('click', closeModal);
+        document.getElementById('deckForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var subj = document.getElementById('dkSubject').value.trim();
+          var meta = document.getElementById('dkMeta').value.trim();
+          var desc = document.getElementById('dkDesc').value.trim();
+          var errEl = document.getElementById('dkErr');
+          var deckId = isEdit ? deck.id : ('d_' + Date.now() + '_' + slugifyId(subj).slice(0, 12));
+          var existingCards = isEdit ? (Array.isArray(deck.cards) ? deck.cards : []) : [];
+          var payload = {
+            id: deckId,
+            subject: subj,
+            meta: meta || (existingCards.length + ' карточек'),
+            description: desc,
+            storageKey: isEdit ? (deck.storageKey || ('deck_' + deckId + '_v1')) : ('deck_' + deckId + '_v1'),
+            cards: existingCards,
+            hidden: false
+          };
+          fbDb.ref('tests/' + deckId).set(payload)
+            .then(closeModal)
+            .catch(function (err) {
+              errEl.textContent = err.message;
+              errEl.hidden = false;
+            });
+        });
+      }
+
+      function deleteDeck(deckId) {
+        if (!ensureAuthOrAlert()) return;
+        if (!confirm('Удалить эту колоду тестов для всех пользователей?')) return;
+        var isBase = baseDecks.some(function (bd) { return bd.id === deckId; });
+        var promise = isBase
+          ? fbDb.ref('tests/' + deckId + '/hidden').set(true)
+          : fbDb.ref('tests/' + deckId).remove();
+        promise.catch(function (err) {
+          alert('Ошибка удаления: ' + err.message);
+        });
+      }
+
+      document.getElementById('addDeckBtn').addEventListener('click', function () { openDeckModal(null); });
+
+      // --- CRUD: Карточки внутри открытой колоды ---
+      function stripHtml(html) {
+        var tmp = document.createElement('div');
+        tmp.innerHTML = html || '';
+        return (tmp.textContent || tmp.innerText || '').trim();
+      }
+
+      function parseCardQuestionParts(card) {
+        if (!card || !card.q) return { text: '', opts: [] };
+        var ulIdx = card.q.indexOf('<ul class="q-options">');
+        if (ulIdx === -1) return { text: stripHtml(card.q), opts: [] };
+        var qText = stripHtml(card.q.slice(0, ulIdx));
+        var opts = [];
+        var tmp = document.createElement('div');
+        tmp.innerHTML = card.q.slice(ulIdx);
+        tmp.querySelectorAll('li').forEach(function (li) {
+          var keyEl = li.querySelector('.opt-key');
+          var key = keyEl ? keyEl.textContent.replace(')', '').trim() : '';
+          var spans = li.querySelectorAll('span');
+          var txt = spans.length > 1 ? spans[1].textContent.trim() : li.textContent.trim();
+          if (key) opts.push({ key: key, text: txt });
+        });
+        return { text: qText, opts: opts };
+      }
+
+      function saveActiveDeckToDb(newCards) {
+        if (!activeDeck) return Promise.reject(new Error('Колода не выбрана'));
+        var payload = {
+          id: activeDeck.id,
+          subject: activeDeck.subject,
+          meta: activeDeck.meta || (newCards.length + ' карточек'),
+          description: activeDeck.description || '',
+          storageKey: activeDeck.storageKey || ('deck_' + activeDeck.id + '_v1'),
+          cards: newCards,
+          hidden: false
+        };
+        return fbDb.ref('tests/' + activeDeck.id).set(payload);
+      }
+
+      function openCardModal(card) {
+        if (!ensureAuthOrAlert()) return;
+        if (!activeDeck) return;
+        var isEdit = !!card;
+        var parts = isEdit ? parseCardQuestionParts(card) : { text: '', opts: [] };
+        var letters = ['А', 'Б', 'В', 'Г'];
+        var correctArr = (isEdit && Array.isArray(card.correct)) ? card.correct : [];
+        var optMap = {};
+        parts.opts.forEach(function (o) { optMap[o.key] = o.text; });
+
+        var optsHtml = letters.map(function (ltr) {
+          var val = optMap[ltr] || '';
+          var checked = correctArr.indexOf(ltr) !== -1 ? ' checked' : '';
+          return '<div class="opt-editor-row">'
+            + '  <span class="opt-editor-letter">' + ltr + ')</span>'
+            + '  <input type="text" data-opt-input="' + ltr + '" value="' + escapeHtml(val) + '" placeholder="Вариант ' + ltr + ' (необязательно)">'
+            + '  <label class="opt-correct-lbl"><input type="checkbox" data-opt-correct="' + ltr + '"' + checked + '> верный</label>'
+            + '</div>';
+        }).join('');
+
+        var ansPlain = isEdit ? stripHtml(card.a) : '';
+
+        openModal(isEdit ? 'Изменить карточку' : 'Новая карточка в «' + activeDeck.subject + '»', ''
+          + '<form id="cardForm" class="modal-form">'
+          + '  <div class="field"><label for="cdCat">Раздел / тема</label><input id="cdCat" type="text" value="' + escapeHtml(isEdit ? card.c : '') + '" placeholder="Например: Лекция 1 · Введение"></div>'
+          + '  <div class="field"><label for="cdQ">Вопрос</label><textarea id="cdQ" required placeholder="Текст вопроса...">' + escapeHtml(parts.text) + '</textarea></div>'
+          + '  <div class="field"><label>Варианты ответа (необязательно — если заполнить, будет тест с выбором)</label>' + optsHtml + '</div>'
+          + '  <div class="field"><label for="cdA">Ответ (или пояснение к тесту)</label><textarea id="cdA" required placeholder="Правильный ответ и короткое пояснение...">' + escapeHtml(ansPlain) + '</textarea></div>'
+          + '  <div id="cdErr" class="modal-error" hidden></div>'
+          + '  <div class="modal-actions">'
+          + '    <button type="button" class="btn btn-neutral" id="cdCancel">Отмена</button>'
+          + '    <button type="submit" class="btn btn-primary">' + (isEdit ? 'Сохранить' : 'Добавить') + '</button>'
+          + '  </div>'
+          + '</form>');
+
+        document.getElementById('cdCancel').addEventListener('click', closeModal);
+        document.getElementById('cardForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var cat = document.getElementById('cdCat').value.trim() || 'Общее';
+          var qText = document.getElementById('cdQ').value.trim();
+          var aText = document.getElementById('cdA').value.trim();
+          var errEl = document.getElementById('cdErr');
+
+          var filledOpts = [];
+          var correctKeys = [];
+          letters.forEach(function (ltr) {
+            var inp = modalBody.querySelector('[data-opt-input="' + ltr + '"]');
+            var chk = modalBody.querySelector('[data-opt-correct="' + ltr + '"]');
+            var val = inp ? inp.value.trim() : '';
+            if (val) {
+              filledOpts.push({ key: ltr, text: val });
+              if (chk && chk.checked) correctKeys.push(ltr);
+            }
+          });
+
+          var qHtml = escapeHtml(qText).replace(/\n/g, '<br>');
+          if (filledOpts.length >= 2) {
+            qHtml += '<ul class="q-options">' + filledOpts.map(function (o) {
+              return '<li class="q-opt" data-opt="' + o.key + '" role="button" tabindex="0"><span class="opt-key">' + o.key + ')</span> <span>' + escapeHtml(o.text) + '</span></li>';
+            }).join('') + '</ul>';
+          }
+
+          var aHtml = '<p>' + escapeHtml(aText).replace(/\n/g, '<br>') + '</p>';
+          var cardObj = {
+            id: isEdit ? card.id : ('c_' + Date.now()),
+            c: cat,
+            q: qHtml,
+            a: aHtml
+          };
+          if (filledOpts.length >= 2 && correctKeys.length > 0) {
+            cardObj.correct = correctKeys;
+          }
+
+          var nextCards = (Array.isArray(activeDeck.cards) ? activeDeck.cards.slice() : []);
+          if (isEdit) {
+            var pos = nextCards.findIndex(function (x) { return x.id === card.id; });
+            if (pos !== -1) nextCards[pos] = cardObj;
+            else nextCards.push(cardObj);
+          } else {
+            nextCards.push(cardObj);
+          }
+
+          saveActiveDeckToDb(nextCards)
+            .then(closeModal)
+            .catch(function (err) {
+              errEl.textContent = err.message;
+              errEl.hidden = false;
+            });
+        });
+      }
+
+      document.getElementById('addCardBtn').addEventListener('click', function () {
+        openCardModal(null);
+      });
+      document.getElementById('editCardBtn').addEventListener('click', function () {
+        var cid = getCurrentCardId();
+        if (!cid || !cardMap[cid]) return;
+        openCardModal(cardMap[cid]);
+      });
+      document.getElementById('deleteCardBtn').addEventListener('click', function () {
+        if (!ensureAuthOrAlert()) return;
+        var cid = getCurrentCardId();
+        if (!cid || !activeDeck) return;
+        if (!confirm('Удалить текущую карточку из колоды?')) return;
+        var nextCards = activeDeck.cards.filter(function (c) { return c.id !== cid; });
+        saveActiveDeckToDb(nextCards).catch(function (err) {
+          alert('Ошибка удаления: ' + err.message);
+        });
+      });
+
+      // --- Инициализация Firebase ---
+      try {
+        if (window.firebase && window.firebase.initializeApp) {
+          fbApp = firebase.initializeApp(firebaseConfig);
+          fbAuth = firebase.auth();
+          fbDb = firebase.database();
+
+          fbAuth.onAuthStateChanged(function (user) {
+            currentUser = user || null;
+            updateAdminUI();
+          });
+
+          // 1. Живой счётчик человек онлайн
+          var connectedRef = fbDb.ref('.info/connected');
+          var onlineRef = fbDb.ref('online');
+          var mySessionRef = onlineRef.push();
+          connectedRef.on('value', function (snap) {
+            if (snap.val() === true) {
+              mySessionRef.onDisconnect().remove();
+              mySessionRef.set(firebase.database.ServerValue.TIMESTAMP);
+            }
+          });
+          onlineRef.on('value', function (snap) {
+            var count = snap.exists() ? snap.numChildren() : 1;
+            onlineCountEl.textContent = String(count);
+            footerOnline.hidden = false;
+          });
+
+          // 2. Расписание из Firebase
+          fbDb.ref('schedule').on('value', function (snap) {
+            if (snap.exists()) {
+              scheduleFromDb = true;
+              var val = snap.val();
+              scheduleData = Object.keys(val).map(function (k) {
+                var item = val[k] || {};
+                return {
+                  _id: k,
+                  date: item.date || '',
+                  dateLabel: item.dateLabel || '',
+                  time: item.time || '',
+                  subject: item.subject || '',
+                  room: item.room || '',
+                  teacher: item.teacher || ''
+                };
+              });
+              renderSchedule();
+              updateClocks();
+            }
+          });
+
+          // 3. Теория из Firebase
+          fbDb.ref('theory').on('value', function (snap) {
+            if (snap.exists()) {
+              theoryFromDb = true;
+              var val = snap.val();
+              theoryData = Object.keys(val).map(function (k) {
+                var item = val[k] || {};
+                return {
+                  _id: k,
+                  subject: item.subject || '',
+                  title: item.title || '',
+                  description: item.description || '',
+                  url: item.url || '#',
+                  buttonLabel: item.buttonLabel || 'Открыть PDF'
+                };
+              });
+              renderTheory();
+            }
+          });
+
+          // 4. Колоды тестов из Firebase
+          fbDb.ref('tests').on('value', function (snap) {
+            remoteDecksMap = snap.exists() ? (snap.val() || {}) : {};
+            mergeDecks();
+          });
+        }
+      } catch (err) {
+        console.warn('Firebase init error:', err);
+      }
 
       renderTestsList();
     })();
