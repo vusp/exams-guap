@@ -1185,6 +1185,37 @@
       color: var(--accent-soft-text);
     }
 
+
+    /* --- Скрытые карточки (видны только в режиме админа) --- */
+    .portal-card.is-hidden-item,
+    .card.is-hidden-item {
+      opacity: 0.62;
+      border-style: dashed;
+      border-color: var(--orange-soft-border);
+    }
+
+    .hidden-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--orange-soft-border);
+      background: var(--orange-soft);
+      color: var(--orange-soft-text);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     /* Модальное окно */
     .modal-overlay {
       position: fixed;
@@ -1454,6 +1485,7 @@
         <span class="admin-toolbar-label">Карточки</span>
         <button type="button" id="addCardBtn" class="btn btn-primary btn-sm">+ Добавить карточку</button>
         <button type="button" id="editCardBtn" class="btn btn-neutral btn-sm">Изменить текущую</button>
+        <button type="button" id="toggleCardHiddenBtn" class="btn btn-orange btn-sm">Скрыть текущую</button>
         <button type="button" id="deleteCardBtn" class="btn btn-danger-soft btn-sm">Удалить текущую</button>
       </div>
       <div id="reviewBanner" class="review-banner" hidden>
@@ -1712,7 +1744,7 @@
 
       // --- 4. Расписание, часы СПб и живой обратный отсчёт ---
       var scheduleData = (Array.isArray(window.EXAM_SCHEDULE) ? window.EXAM_SCHEDULE : []).map(function (ex, i) {
-        return { _id: 'local_' + i, date: ex.date || '', dateLabel: ex.dateLabel || '', time: ex.time || '', subject: ex.subject || '', room: ex.room || '', teacher: ex.teacher || '' };
+        return { _id: 'local_' + i, date: ex.date || '', dateLabel: ex.dateLabel || '', time: ex.time || '', subject: ex.subject || '', room: ex.room || '', teacher: ex.teacher || '', hidden: false };
       });
 
       function escapeHtml(s) {
@@ -1721,8 +1753,8 @@
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
-      function getSortedExams() {
-        var list = scheduleData.slice();
+      function getSortedExams(includeHidden) {
+        var list = includeHidden ? scheduleData.slice() : scheduleData.filter(function (ex) { return !ex.hidden; });
         list.sort(function (a, b) {
           return (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || '');
         });
@@ -1731,9 +1763,12 @@
 
       function renderSchedule() {
         var grid = document.getElementById('schedule-grid');
-        var list = getSortedExams();
+        var isAdmin = document.body.classList.contains('is-admin');
+        var list = getSortedExams(isAdmin);
         grid.innerHTML = list.map(function (ex) {
-          return '<article class="portal-card">'
+          var isHid = !!ex.hidden;
+          return '<article class="portal-card' + (isHid ? ' is-hidden-item' : '') + '">'
+            + (isHid ? '<span class="hidden-badge">Скрыто от пользователей</span>' : '')
             + '<span class="portal-card-subject">' + escapeHtml(ex.subject) + '</span>'
             + '<div class="exam-details">'
             + '  <div><strong>Дата:</strong> ' + escapeHtml(ex.dateLabel) + '</div>'
@@ -1743,6 +1778,7 @@
             + '</div>'
             + '<div class="admin-card-actions">'
             + '  <button type="button" class="btn btn-neutral btn-sm edit-exam-btn" data-id="' + escapeHtml(ex._id) + '">Изменить</button>'
+            + '  <button type="button" class="btn btn-orange btn-sm toggle-exam-btn" data-id="' + escapeHtml(ex._id) + '" aria-pressed="' + isHid + '">' + (isHid ? 'Показать' : 'Скрыть') + '</button>'
             + '  <button type="button" class="btn btn-danger-soft btn-sm del-exam-btn" data-id="' + escapeHtml(ex._id) + '">Удалить</button>'
             + '</div>'
             + '</article>';
@@ -1753,6 +1789,11 @@
             var id = btn.getAttribute('data-id');
             var ex = scheduleData.find(function (x) { return x._id === id; });
             if (ex) openExamModal(ex);
+          });
+        });
+        grid.querySelectorAll('.toggle-exam-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleExamHidden(btn.getAttribute('data-id'));
           });
         });
         grid.querySelectorAll('.del-exam-btn').forEach(function (btn) {
@@ -1794,10 +1835,14 @@
 
       function renderTheory() {
         var grid = document.getElementById('theory-grid');
-        var html = theoryData.map(function (t) {
+        var isAdmin = document.body.classList.contains('is-admin');
+        var list = isAdmin ? theoryData : theoryData.filter(function (t) { return !t.hidden; });
+        var html = list.map(function (t) {
+          var isHid = !!t.hidden;
           var btnText = t.buttonLabel || 'Открыть PDF';
           var href = t.url || '#';
-          return '<article class="portal-card">'
+          return '<article class="portal-card' + (isHid ? ' is-hidden-item' : '') + '">'
+            + (isHid ? '<span class="hidden-badge">Скрыто от пользователей</span>' : '')
             + '<span class="portal-card-subject">' + escapeHtml(t.subject) + '</span>'
             + '<h3>' + escapeHtml(t.title) + '</h3>'
             + '<p>' + escapeHtml(t.description) + '</p>'
@@ -1806,6 +1851,7 @@
             + '</div>'
             + '<div class="admin-card-actions">'
             + '  <button type="button" class="btn btn-neutral btn-sm edit-theory-btn" data-id="' + escapeHtml(t._id) + '">Изменить</button>'
+            + '  <button type="button" class="btn btn-orange btn-sm toggle-theory-btn" data-id="' + escapeHtml(t._id) + '" aria-pressed="' + isHid + '">' + (isHid ? 'Показать' : 'Скрыть') + '</button>'
             + '  <button type="button" class="btn btn-danger-soft btn-sm del-theory-btn" data-id="' + escapeHtml(t._id) + '">Удалить</button>'
             + '</div>'
             + '</article>';
@@ -1827,6 +1873,11 @@
             var id = btn.getAttribute('data-id');
             var item = theoryData.find(function (x) { return x._id === id; });
             if (item) openTheoryModal(item);
+          });
+        });
+        grid.querySelectorAll('.toggle-theory-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleTheoryHidden(btn.getAttribute('data-id'));
           });
         });
         grid.querySelectorAll('.del-theory-btn').forEach(function (btn) {
@@ -1954,9 +2005,13 @@
       }
 
       function renderTestsList() {
-        var html = decks.map(function (d) {
+        var isAdmin = document.body.classList.contains('is-admin');
+        var list = isAdmin ? decks : decks.filter(function (d) { return !d.hidden; });
+        var html = list.map(function (d) {
+          var isHid = !!d.hidden;
           var metaText = d.meta || (d.cards.length + ' карточек');
-          return '<article class="portal-card">'
+          return '<article class="portal-card' + (isHid ? ' is-hidden-item' : '') + '">'
+            + (isHid ? '<span class="hidden-badge">Скрыто от пользователей</span>' : '')
             + '<span class="portal-card-subject">' + escapeHtml(d.subject) + '</span>'
             + '<span class="portal-card-meta">' + escapeHtml(metaText) + '</span>'
             + '<p>' + escapeHtml(d.description || '') + '</p>'
@@ -1964,7 +2019,8 @@
             + '  <button type="button" class="btn btn-primary open-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Открыть тренажёр</button>'
             + '</div>'
             + '<div class="admin-card-actions">'
-            + '  <button type="button" class="btn btn-neutral btn-sm edit-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Изменить колоду</button>'
+            + '  <button type="button" class="btn btn-neutral btn-sm edit-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Изменить</button>'
+            + '  <button type="button" class="btn btn-orange btn-sm toggle-deck-btn" data-deck-id="' + escapeHtml(d.id) + '" aria-pressed="' + isHid + '">' + (isHid ? 'Показать' : 'Скрыть') + '</button>'
             + '  <button type="button" class="btn btn-danger-soft btn-sm del-deck-btn" data-deck-id="' + escapeHtml(d.id) + '">Удалить</button>'
             + '</div>'
             + '</article>';
@@ -1993,6 +2049,11 @@
             if (d) openDeckModal(d);
           });
         });
+        testsListEl.querySelectorAll('.toggle-deck-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleDeckHidden(btn.getAttribute('data-deck-id'));
+          });
+        });
         testsListEl.querySelectorAll('.del-deck-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             deleteDeck(btn.getAttribute('data-deck-id'));
@@ -2009,8 +2070,14 @@
         return copy;
       }
 
+      function getVisibleCards(deck) {
+        var isAdmin = document.body.classList.contains('is-admin');
+        var cards = Array.isArray(deck.cards) ? deck.cards : [];
+        return isAdmin ? cards : cards.filter(function (c) { return !c.hidden; });
+      }
+
       function allDeckIds() {
-        return activeDeck.cards.map(function (c) { return c.id; });
+        return getVisibleCards(activeDeck).map(function (c) { return c.id; });
       }
 
       function createDefaultState() {
@@ -2026,8 +2093,9 @@
       }
 
       function loadState(deck) {
+        var visible = getVisibleCards(deck);
         var validSet = {};
-        deck.cards.forEach(function (c) { validSet[c.id] = true; });
+        visible.forEach(function (c) { validSet[c.id] = true; });
         try {
           var raw = localStorage.getItem(deck.storageKey);
           if (!raw) return createDefaultState();
@@ -2037,7 +2105,7 @@
           var order = Array.isArray(parsed.order)
             ? parsed.order.filter(function (id, idx, arr) { return validSet[id] && arr.indexOf(id) === idx; })
             : [];
-          if (order.length !== deck.cards.length) order = shuffle(allDeckIds());
+          if (order.length !== visible.length) order = shuffle(allDeckIds());
 
           var currentIndex = Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0;
           currentIndex = Math.max(0, Math.min(currentIndex, order.length));
@@ -2207,6 +2275,7 @@
           reviewBanner.hidden = true;
         }
 
+        cardEl.classList.remove('is-hidden-item');
         if (state.mode === 'review' && total === 0) {
           cardEl.innerHTML = '<h3>Список «Не знаю» пуст</h3>'
             + '<p>Отметьте сложные вопросы в основной колоде, чтобы повторить их здесь.</p>'
@@ -2280,11 +2349,21 @@
 
         var card = cardMap[order[idx]];
         var marked = state.unknownIds.indexOf(card.id) !== -1;
+        var cardIsHidden = !!card.hidden;
+        var toggleCardBtn = document.getElementById('toggleCardHiddenBtn');
+        if (toggleCardBtn) {
+          toggleCardBtn.textContent = cardIsHidden ? 'Показать текущую' : 'Скрыть текущую';
+          toggleCardBtn.setAttribute('aria-pressed', cardIsHidden ? 'true' : 'false');
+        }
+        cardEl.classList.toggle('is-hidden-item', cardIsHidden);
 
         cardEl.innerHTML = ''
           + '<div class="card-header">'
           + '  <span class="category-label"></span>'
-          + '  <span id="stBadge" class="status-badge"' + (marked ? '' : ' hidden') + '>Сохранено в «Не знаю»</span>'
+          + '  <div class="card-badges">'
+          + (cardIsHidden ? '    <span class="hidden-badge">Скрыто от пользователей</span>' : '')
+          + '    <span id="stBadge" class="status-badge"' + (marked ? '' : ' hidden') + '>Сохранено в «Не знаю»</span>'
+          + '  </div>'
           + '</div>'
           + '<h3 class="question-text"></h3>'
           + '<div id="ansWrap" class="answer-collapse' + (answerOpen ? ' is-open' : '') + '">'
@@ -2478,7 +2557,6 @@
         baseDecks.forEach(function (bd) {
           seen[bd.id] = true;
           var rd = remoteDecksMap[bd.id];
-          if (rd && rd.hidden) return;
           if (rd) {
             result.push({
               id: bd.id,
@@ -2486,7 +2564,8 @@
               meta: rd.meta || bd.meta,
               description: rd.description != null ? rd.description : bd.description,
               storageKey: rd.storageKey || bd.storageKey,
-              cards: Array.isArray(rd.cards) ? rd.cards : bd.cards
+              cards: Array.isArray(rd.cards) ? rd.cards : bd.cards,
+              hidden: !!rd.hidden
             });
           } else {
             result.push(bd);
@@ -2495,14 +2574,15 @@
         Object.keys(remoteDecksMap).forEach(function (id) {
           if (seen[id]) return;
           var rd = remoteDecksMap[id];
-          if (!rd || rd.hidden) return;
+          if (!rd) return;
           result.push({
             id: id,
             subject: rd.subject || 'Без названия',
             meta: rd.meta || ((Array.isArray(rd.cards) ? rd.cards.length : 0) + ' карточек'),
             description: rd.description || '',
             storageKey: rd.storageKey || ('deck_' + id + '_state_v1'),
-            cards: Array.isArray(rd.cards) ? rd.cards : []
+            cards: Array.isArray(rd.cards) ? rd.cards : [],
+            hidden: !!rd.hidden
           });
         });
         decks = result;
@@ -2526,6 +2606,13 @@
         document.body.classList.toggle('is-admin', isAdmin);
         adminToggleBtn.classList.toggle('is-admin-on', isAdmin);
         adminToggleBtn.textContent = isAdmin ? 'Выйти (админ)' : 'Админ';
+        renderSchedule();
+        renderTheory();
+        renderTestsList();
+        if (activeDeck) {
+          state = loadState(activeDeck);
+          renderTrainer();
+        }
       }
 
       function ensureAuthOrAlert() {
@@ -2656,7 +2743,8 @@
             dateLabel: document.getElementById('exDateLabel').value.trim(),
             time: document.getElementById('exTime').value.trim(),
             room: document.getElementById('exRoom').value.trim(),
-            teacher: document.getElementById('exTeacher').value.trim()
+            teacher: document.getElementById('exTeacher').value.trim(),
+            hidden: isEdit ? !!ex.hidden : false
           };
           var errEl = document.getElementById('exErr');
           seedScheduleIfNeeded(function () {
@@ -2670,6 +2758,56 @@
           });
         });
       }
+
+
+      function toggleExamHidden(id) {
+        if (!ensureAuthOrAlert()) return;
+        var ex = scheduleData.find(function (x) { return x._id === id; });
+        if (!ex) return;
+        var nextHidden = !ex.hidden;
+        seedScheduleIfNeeded(function () {
+          fbDb.ref('schedule/' + id + '/hidden').set(nextHidden).catch(function (err) {
+            alert('Ошибка обновления: ' + err.message);
+          });
+        });
+      }
+
+      function toggleTheoryHidden(id) {
+        if (!ensureAuthOrAlert()) return;
+        var item = theoryData.find(function (x) { return x._id === id; });
+        if (!item) return;
+        var nextHidden = !item.hidden;
+        seedTheoryIfNeeded(function () {
+          fbDb.ref('theory/' + id + '/hidden').set(nextHidden).catch(function (err) {
+            alert('Ошибка обновления: ' + err.message);
+          });
+        });
+      }
+
+      function toggleDeckHidden(deckId) {
+        if (!ensureAuthOrAlert()) return;
+        var d = decks.find(function (x) { return x.id === deckId; });
+        if (!d) return;
+        var nextHidden = !d.hidden;
+        fbDb.ref('tests/' + deckId + '/hidden').set(nextHidden).catch(function (err) {
+          alert('Ошибка обновления: ' + err.message);
+        });
+      }
+
+      document.getElementById('toggleCardHiddenBtn').addEventListener('click', function () {
+        if (!ensureAuthOrAlert()) return;
+        var cid = getCurrentCardId();
+        if (!cid || !activeDeck) return;
+        var nextCards = activeDeck.cards.map(function (c) {
+          if (c.id !== cid) return c;
+          var copy = Object.assign({}, c);
+          copy.hidden = !c.hidden;
+          return copy;
+        });
+        saveActiveDeckToDb(nextCards).catch(function (err) {
+          alert('Ошибка обновления: ' + err.message);
+        });
+      });
 
       function deleteExam(id) {
         if (!ensureAuthOrAlert()) return;
@@ -2710,7 +2848,8 @@
             title: document.getElementById('thTitle').value.trim(),
             description: document.getElementById('thDesc').value.trim(),
             url: document.getElementById('thUrl').value.trim(),
-            buttonLabel: document.getElementById('thBtn').value.trim() || 'Открыть PDF'
+            buttonLabel: document.getElementById('thBtn').value.trim() || 'Открыть PDF',
+            hidden: isEdit ? !!item.hidden : false
           };
           var errEl = document.getElementById('thErr');
           seedTheoryIfNeeded(function () {
@@ -2774,7 +2913,7 @@
             description: desc,
             storageKey: isEdit ? (deck.storageKey || ('deck_' + deckId + '_v1')) : ('deck_' + deckId + '_v1'),
             cards: existingCards,
-            hidden: false
+            hidden: isEdit ? !!deck.hidden : false
           };
           fbDb.ref('tests/' + deckId).set(payload)
             .then(closeModal)
@@ -2833,7 +2972,7 @@
           description: activeDeck.description || '',
           storageKey: activeDeck.storageKey || ('deck_' + activeDeck.id + '_v1'),
           cards: newCards,
-          hidden: false
+          hidden: !!activeDeck.hidden
         };
         return fbDb.ref('tests/' + activeDeck.id).set(payload);
       }
@@ -2905,7 +3044,8 @@
             id: isEdit ? card.id : ('c_' + Date.now()),
             c: cat,
             q: qHtml,
-            a: aHtml
+            a: aHtml,
+            hidden: isEdit ? !!card.hidden : false
           };
           if (filledOpts.length >= 2 && correctKeys.length > 0) {
             cardObj.correct = correctKeys;
@@ -2990,7 +3130,8 @@
                   time: item.time || '',
                   subject: item.subject || '',
                   room: item.room || '',
-                  teacher: item.teacher || ''
+                  teacher: item.teacher || '',
+                  hidden: !!item.hidden
                 };
               });
               renderSchedule();
@@ -3011,7 +3152,8 @@
                   title: item.title || '',
                   description: item.description || '',
                   url: item.url || '#',
-                  buttonLabel: item.buttonLabel || 'Открыть PDF'
+                  buttonLabel: item.buttonLabel || 'Открыть PDF',
+                  hidden: !!item.hidden
                 };
               });
               renderTheory();
