@@ -2013,6 +2013,7 @@
               title: 'Краткий конспект к экзамену (17 стр.)',
               description: 'Сокращённое учебное изложение по 34 уникальным темам на основе пособия А. В. Гордеева (ГУАП, 2017) со схемами OSE/RM и сводными таблицами.',
               url: 'Отк_17стр_конспект.pdf',
+              epubUrl: 'Отк_17стр_конспект.epub',
               buttonLabel: 'Открыть PDF',
               hidden: false
             },
@@ -2021,6 +2022,7 @@
               title: 'Сокращённый конспект лекций (39 стр.)',
               description: 'Расширенная выжимка по всем 11 лекциям А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, MBR/GPT и UEFI, UNIX/POSIX, FHS, права доступа, открытый код и лицензирование ПО.',
               url: 'Отк_40стр_конспект.pdf',
+              epubUrl: 'Отк_40стр_конспект.epub',
               buttonLabel: 'Открыть PDF',
               hidden: false
             },
@@ -2094,6 +2096,7 @@
                   + '<p>' + escapeHtml(t.description) + '</p>'
                   + '<div class="card-actions">'
                   + '  <a class="btn btn-primary" href="' + escapeHtml(href) + '" target="_blank" rel="noopener">' + escapeHtml(btnText) + '</a>'
+                  + (t.epubUrl ? '  <a class="btn btn-neutral" href="' + escapeHtml(t.epubUrl) + '" download>Скачать EPUB</a>' : '')
                   + '</div>'
                   + '<div class="admin-card-actions">'
                   + '  <button type="button" class="btn btn-neutral btn-sm edit-theory-btn" data-folder-id="' + escapeHtml(f._id) + '" data-id="' + escapeHtml(t._id) + '">Изменить</button>'
@@ -3008,6 +3011,7 @@
               title: it.title || '',
               description: it.description || '',
               url: it.url || '#',
+              epubUrl: it.epubUrl || '',
               buttonLabel: it.buttonLabel || 'Открыть PDF',
               hidden: !!it.hidden
             };
@@ -3231,7 +3235,8 @@
           + '  <div class="field"><label for="thTitle">Заголовок карточки</label><input id="thTitle" type="text" required value="' + escapeHtml(isEdit ? item.title : '') + '" placeholder="Конспект лекций (PDF)"></div>'
           + '  <div class="field"><label for="thDesc">Описание</label><textarea id="thDesc" required placeholder="Кратко о том, что внутри конспекта...">' + escapeHtml(isEdit ? item.description : '') + '</textarea></div>'
           + '  <div class="field"><label for="thUrl">Ссылка или имя файла PDF</label><input id="thUrl" type="text" required value="' + escapeHtml(isEdit ? item.url : '') + '" placeholder="https://drive.google.com/... или my_notes.pdf"></div>'
-          + '  <div class="field-hint">Можно вставить любую внешнюю ссылку (Google Диск, Notion, Яндекс.Диск) или имя PDF-файла, лежащего в репозитории GitHub Pages.</div>'
+          + '  <div class="field"><label for="thEpubUrl">Ссылка или имя файла EPUB (необязательно)</label><input id="thEpubUrl" type="text" value="' + escapeHtml(isEdit ? (item.epubUrl || '') : '') + '" placeholder="my_notes.epub — если заполнить, появится кнопка «Скачать EPUB»"></div>'
+          + '  <div class="field-hint">Можно вставить внешнюю ссылку (Google Диск, Яндекс.Диск) или имя файла, лежащего в репозитории GitHub Pages.</div>'
           + '  <div class="field"><label for="thBtn">Текст кнопки</label><input id="thBtn" type="text" value="' + escapeHtml(isEdit ? (item.buttonLabel || 'Открыть PDF') : 'Открыть PDF') + '" placeholder="Открыть PDF"></div>'
           + '  <div id="thErr" class="modal-error" hidden></div>'
           + '  <div class="modal-actions">'
@@ -3247,6 +3252,7 @@
             title: document.getElementById('thTitle').value.trim(),
             description: document.getElementById('thDesc').value.trim(),
             url: document.getElementById('thUrl').value.trim(),
+            epubUrl: document.getElementById('thEpubUrl').value.trim(),
             buttonLabel: document.getElementById('thBtn').value.trim() || 'Открыть PDF',
             hidden: isEdit ? !!item.hidden : false
           };
@@ -3563,6 +3569,7 @@
                           title: (it && it.title) || '',
                           description: (it && it.description) || '',
                           url: (it && it.url) || '#',
+                          epubUrl: (it && it.epubUrl) || '',
                           buttonLabel: (it && it.buttonLabel) || 'Открыть PDF',
                           hidden: !!(it && it.hidden)
                         };
@@ -3574,6 +3581,7 @@
                           title: it.title || '',
                           description: it.description || '',
                           url: it.url || '#',
+                          epubUrl: it.epubUrl || '',
                           buttonLabel: it.buttonLabel || 'Открыть PDF',
                           hidden: !!it.hidden
                         };
@@ -3604,6 +3612,7 @@
                     title: it.title || '',
                     description: it.description || '',
                     url: it.url || '#',
+                    epubUrl: it.epubUrl || '',
                     buttonLabel: it.buttonLabel || 'Открыть PDF',
                     hidden: !!it.hidden
                   });
