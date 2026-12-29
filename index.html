@@ -1216,6 +1216,176 @@
       flex-wrap: wrap;
     }
 
+
+    /* --- Папки (аккордеон) в разделе «Теория» --- */
+    .theory-folders {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .theory-folder {
+      background: var(--card-elevated);
+      border: 1px solid var(--nav-border);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .theory-folder.is-hidden-item {
+      opacity: 0.65;
+      border-style: dashed;
+      border-color: var(--orange-soft-border);
+    }
+
+    .theory-folder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      color: var(--text);
+      transition: background-color 0.15s ease;
+    }
+
+    .theory-folder-head:hover {
+      background: var(--bg-alt);
+    }
+
+    .theory-folder-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .theory-folder-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      border: 1px solid var(--accent-soft-border);
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theory-folder-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .theory-folder-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .theory-folder-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent-soft-text);
+      line-height: 1.15;
+    }
+
+    .theory-folder-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theory-folder-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--text-soft);
+      transition: transform 0.24s ease, color 0.15s ease;
+    }
+
+    .theory-folder.is-open .theory-folder-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-soft-text);
+    }
+
+    .theory-folder-admin-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 22px;
+      border-top: 1px dashed var(--border);
+      background: color-mix(in srgb, var(--bg-alt) 70%, transparent);
+    }
+
+    body.is-admin .theory-folder-admin-bar {
+      display: flex;
+    }
+
+    .theory-folder-admin-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theory-folder-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.26s ease, opacity 0.22s ease;
+    }
+
+    .theory-folder.is-open .theory-folder-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .theory-folder-inner {
+      overflow: hidden;
+    }
+
+    .theory-folder-body {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .theory-folder-empty {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      padding: 8px 0;
+    }
+
+    .theory-folder-body .portal-card {
+      box-shadow: none;
+    }
+
+    @media (max-width: 640px) {
+      .theory-folder-head { padding: 14px 16px; }
+      .theory-folder-body { padding: 14px 16px 16px; }
+      .theory-folder-admin-bar { padding: 10px 16px; }
+    }
+
     /* Модальное окно */
     .modal-overlay {
       position: fixed;
@@ -1442,9 +1612,9 @@
     </div>
     <div id="adminToolbarTheory" class="admin-toolbar">
       <span class="admin-toolbar-label">Режим админа</span>
-      <button type="button" id="addTheoryBtn" class="btn btn-primary btn-sm">+ Добавить конспект</button>
+      <button type="button" id="addTheoryFolderBtn" class="btn btn-primary btn-sm">+ Добавить папку</button>
     </div>
-    <div id="theory-grid" class="grid-cards"></div>
+    <div id="theory-grid" class="theory-folders"></div>
   </main>
 
   <!-- Вкладка «расписание» -->
@@ -1805,101 +1975,225 @@
       }
       renderSchedule();
 
-      // --- 4b. Теория (по умолчанию из списка + синхронизация с Firebase) ---
-      var DEFAULT_THEORY = [
+      // --- 4b. Теория (папки по предметам + раскрытие + Firebase) ---
+      var DEFAULT_THEORY_FOLDERS = [
         {
-          _id: 'th_os_short',
-          subject: 'Операционные системы',
-          title: 'Краткий конспект к экзамену (13 стр.)',
-          description: 'Выжимка по всем 42 темам на основе пособия Кучина и Молчанова (ГУАП, 2017) со всеми 33 схемами и формулами.',
-          url: 'ОС_краткий_конспект.pdf',
-          buttonLabel: 'Открыть PDF'
+          _id: 'f_os',
+          type: 'folder',
+          name: 'Операционные системы',
+          hidden: false,
+          items: [
+            {
+              _id: 'th_os_short',
+              title: 'Краткий конспект к экзамену (13 стр.)',
+              description: 'Выжимка по всем 42 темам на основе пособия Кучина и Молчанова (ГУАП, 2017) со всеми 33 схемами и формулами.',
+              url: 'ОС_краткий_конспект.pdf',
+              buttonLabel: 'Открыть PDF',
+              hidden: false
+            },
+            {
+              _id: 'th_os_full',
+              title: 'Полный конспект к экзамену (111 стр.)',
+              description: 'Подробные ответы на все 42 экзаменационные темы по учебному пособию Н. В. Кучина и А. Ю. Молчанова (ГУАП, 2017) со всеми схемами.',
+              url: 'Полный конспект.pdf',
+              buttonLabel: 'Открыть PDF',
+              hidden: false
+            }
+          ]
         },
         {
-          _id: 'th_os_full',
-          subject: 'Операционные системы',
-          title: 'Полный конспект к экзамену (111 стр.)',
-          description: 'Подробные ответы на все 42 экзаменационные темы по учебному пособию Н. В. Кучина и А. Ю. Молчанова (ГУАП, 2017) со всеми схемами.',
-          url: 'Полный конспект.pdf',
-          buttonLabel: 'Открыть PDF'
-        },
-        {
-          _id: 'th_open_sys_short',
-          subject: 'Открытые системы',
-          title: 'Краткий конспект к экзамену (17 стр.)',
-          description: 'Сокращённое учебное изложение по 34 уникальным темам на основе пособия А. В. Гордеева (ГУАП, 2017) со схемами OSE/RM и сводными таблицами.',
-          url: 'Отк_17стр_конспект.pdf',
-          buttonLabel: 'Открыть PDF'
-        },
-        {
-          _id: 'th_open_sys_40',
-          subject: 'Открытые системы',
-          title: 'Сокращённый конспект лекций (39 стр.)',
-          description: 'Расширенная выжимка по всем 11 лекциям А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, MBR/GPT и UEFI, UNIX/POSIX, FHS, права доступа, открытый код и лицензирование ПО.',
-          url: 'Отк_40стр_конспект.pdf',
-          buttonLabel: 'Открыть PDF'
-        },
-        {
-          _id: 'th_open_sys',
-          subject: 'Открытые системы',
-          title: 'Конспект лекций (139 стр.)',
-          description: 'Тексты лекций А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, разметка MBR/GPT и UEFI, принципы UNIX и стандарты POSIX, файловая система Linux, права доступа, открытый код и лицензирование ПО.',
-          url: 'Конспект_лекций_fin.pdf',
-          buttonLabel: 'Открыть PDF'
+          _id: 'f_open_sys',
+          type: 'folder',
+          name: 'Открытые системы',
+          hidden: false,
+          items: [
+            {
+              _id: 'th_open_sys_short',
+              title: 'Краткий конспект к экзамену (17 стр.)',
+              description: 'Сокращённое учебное изложение по 34 уникальным темам на основе пособия А. В. Гордеева (ГУАП, 2017) со схемами OSE/RM и сводными таблицами.',
+              url: 'Отк_17стр_конспект.pdf',
+              buttonLabel: 'Открыть PDF',
+              hidden: false
+            },
+            {
+              _id: 'th_open_sys_40',
+              title: 'Сокращённый конспект лекций (39 стр.)',
+              description: 'Расширенная выжимка по всем 11 лекциям А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, MBR/GPT и UEFI, UNIX/POSIX, FHS, права доступа, открытый код и лицензирование ПО.',
+              url: 'Отк_40стр_конспект.pdf',
+              buttonLabel: 'Открыть PDF',
+              hidden: false
+            },
+            {
+              _id: 'th_open_sys',
+              title: 'Конспект лекций (139 стр.)',
+              description: 'Тексты лекций А. В. Гордеева (ГУАП, 2017): модели OSE/RM и OSI/RM, стек TCP/IP, разметка MBR/GPT и UEFI, принципы UNIX и стандарты POSIX, файловая система Linux, права доступа, открытый код и лицензирование ПО.',
+              url: 'Конспект_лекций_fin.pdf',
+              buttonLabel: 'Открыть PDF',
+              hidden: false
+            }
+          ]
         }
       ];
-      var theoryData = DEFAULT_THEORY.slice();
+
+      var theoryFolders = DEFAULT_THEORY_FOLDERS.map(function (f) {
+        return {
+          _id: f._id,
+          type: 'folder',
+          name: f.name,
+          hidden: !!f.hidden,
+          items: f.items.map(function (it) { return Object.assign({}, it); })
+        };
+      });
+      var openFolderIds = {};
+      var theoryIsFolderSchema = false;
+
+      function pluralMaterials(n) {
+        var mod10 = n % 10;
+        var mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return n + ' материал';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return n + ' материала';
+        return n + ' материалов';
+      }
+
+      var ICON_FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+      var ICON_CHEVRON = '<svg class="theory-folder-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 
       function renderTheory() {
-        var grid = document.getElementById('theory-grid');
+        var container = document.getElementById('theory-grid');
         var isAdmin = document.body.classList.contains('is-admin');
-        var list = isAdmin ? theoryData : theoryData.filter(function (t) { return !t.hidden; });
-        var html = list.map(function (t) {
-          var isHid = !!t.hidden;
-          var btnText = t.buttonLabel || 'Открыть PDF';
-          var href = t.url || '#';
-          return '<article class="portal-card' + (isHid ? ' is-hidden-item' : '') + '">'
-            + (isHid ? '<span class="hidden-badge">Скрыто от пользователей</span>' : '')
-            + '<span class="portal-card-subject">' + escapeHtml(t.subject) + '</span>'
-            + '<h3>' + escapeHtml(t.title) + '</h3>'
-            + '<p>' + escapeHtml(t.description) + '</p>'
-            + '<div class="card-actions">'
-            + '  <a class="btn btn-primary" href="' + escapeHtml(href) + '" target="_blank" rel="noopener">' + escapeHtml(btnText) + '</a>'
-            + '</div>'
-            + '<div class="admin-card-actions">'
-            + '  <button type="button" class="btn btn-neutral btn-sm edit-theory-btn" data-id="' + escapeHtml(t._id) + '">Изменить</button>'
-            + '  <button type="button" class="btn btn-orange btn-sm toggle-theory-btn" data-id="' + escapeHtml(t._id) + '" aria-pressed="' + isHid + '">' + (isHid ? 'Показать' : 'Скрыть') + '</button>'
-            + '  <button type="button" class="btn btn-danger-soft btn-sm del-theory-btn" data-id="' + escapeHtml(t._id) + '">Удалить</button>'
-            + '</div>'
-            + '</article>';
+        var visibleFolders = isAdmin ? theoryFolders : theoryFolders.filter(function (f) { return !f.hidden; });
+
+        if (!visibleFolders.length) {
+          container.innerHTML = '<div class="theory-folder-empty">Папок с теорией пока нет.</div>';
+          return;
+        }
+
+        container.innerHTML = visibleFolders.map(function (f) {
+          var isHid = !!f.hidden;
+          var isOpen = !!openFolderIds[f._id];
+          var allItems = Array.isArray(f.items) ? f.items : [];
+          var visibleItems = isAdmin ? allItems : allItems.filter(function (it) { return !it.hidden; });
+          var countLabel = pluralMaterials(visibleItems.length);
+          var hiddenCount = allItems.length - visibleItems.length;
+          if (isAdmin && allItems.length !== visibleItems.length) {
+            countLabel = pluralMaterials(allItems.length);
+          } else if (isAdmin) {
+            var hc = allItems.filter(function (it) { return !!it.hidden; }).length;
+            if (hc > 0) countLabel += ' (скрыто: ' + hc + ')';
+          }
+
+          var cardsHtml = visibleItems.length
+            ? '<div class="grid-cards">' + visibleItems.map(function (t) {
+                var itemHid = !!t.hidden;
+                var btnText = t.buttonLabel || 'Открыть PDF';
+                var href = t.url || '#';
+                return '<article class="portal-card' + (itemHid ? ' is-hidden-item' : '') + '">'
+                  + (itemHid ? '<span class="hidden-badge">Скрыто от пользователей</span>' : '')
+                  + '<h3>' + escapeHtml(t.title) + '</h3>'
+                  + '<p>' + escapeHtml(t.description) + '</p>'
+                  + '<div class="card-actions">'
+                  + '  <a class="btn btn-primary" href="' + escapeHtml(href) + '" target="_blank" rel="noopener">' + escapeHtml(btnText) + '</a>'
+                  + '</div>'
+                  + '<div class="admin-card-actions">'
+                  + '  <button type="button" class="btn btn-neutral btn-sm edit-theory-btn" data-folder-id="' + escapeHtml(f._id) + '" data-id="' + escapeHtml(t._id) + '">Изменить</button>'
+                  + '  <button type="button" class="btn btn-orange btn-sm toggle-theory-btn" data-folder-id="' + escapeHtml(f._id) + '" data-id="' + escapeHtml(t._id) + '" aria-pressed="' + itemHid + '">' + (itemHid ? 'Показать' : 'Скрыть') + '</button>'
+                  + '  <button type="button" class="btn btn-danger-soft btn-sm del-theory-btn" data-folder-id="' + escapeHtml(f._id) + '" data-id="' + escapeHtml(t._id) + '">Удалить</button>'
+                  + '</div>'
+                  + '</article>';
+              }).join('') + '</div>'
+            : '<div class="theory-folder-empty">В этой папке пока нет материалов.</div>';
+
+          return '<section class="theory-folder' + (isOpen ? ' is-open' : '') + (isHid ? ' is-hidden-item' : '') + '" data-folder-id="' + escapeHtml(f._id) + '">'
+            + '  <button type="button" class="theory-folder-head" aria-expanded="' + (isOpen ? 'true' : 'false') + '" data-toggle-folder="' + escapeHtml(f._id) + '">'
+            + '    <div class="theory-folder-main">'
+            + '      <span class="theory-folder-icon" aria-hidden="true">' + ICON_FOLDER + '</span>'
+            + '      <div class="theory-folder-text">'
+            + '        <span class="theory-folder-title">' + escapeHtml(f.name) + '</span>'
+            + '        <span class="theory-folder-meta">'
+            + '          <span>' + escapeHtml(countLabel) + '</span>'
+            + (isHid ? '          <span class="hidden-badge">Скрыто от пользователей</span>' : '')
+            + '        </span>'
+            + '      </div>'
+            + '    </div>'
+            + '    ' + ICON_CHEVRON
+            + '  </button>'
+            + '  <div class="theory-folder-admin-bar">'
+            + '    <button type="button" class="btn btn-primary btn-sm add-theory-item-btn" data-folder-id="' + escapeHtml(f._id) + '">+ Добавить материал</button>'
+            + '    <div class="theory-folder-admin-btns">'
+            + '      <button type="button" class="btn btn-neutral btn-sm edit-folder-btn" data-folder-id="' + escapeHtml(f._id) + '">Переименовать</button>'
+            + '      <button type="button" class="btn btn-orange btn-sm toggle-folder-btn" data-folder-id="' + escapeHtml(f._id) + '" aria-pressed="' + isHid + '">' + (isHid ? 'Показать папку' : 'Скрыть папку') + '</button>'
+            + '      <button type="button" class="btn btn-danger-soft btn-sm del-folder-btn" data-folder-id="' + escapeHtml(f._id) + '">Удалить папку</button>'
+            + '    </div>'
+            + '  </div>'
+            + '  <div class="theory-folder-collapse">'
+            + '    <div class="theory-folder-inner">'
+            + '      <div class="theory-folder-body">' + cardsHtml + '</div>'
+            + '    </div>'
+            + '  </div>'
+            + '</section>';
         }).join('');
 
-        html += '<article class="portal-card">'
-          + '<span class="portal-card-subject">Новый предмет</span>'
-          + '<h3>Место для следующего конспекта</h3>'
-          + '<p>Скоро тут может появиться новая теория.</p>'
-          + '<div class="card-actions">'
-          + '  <button type="button" class="btn btn-neutral" disabled>Скоро</button>'
-          + '</div>'
-          + '</article>';
-
-        grid.innerHTML = html;
-
-        grid.querySelectorAll('.edit-theory-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var id = btn.getAttribute('data-id');
-            var item = theoryData.find(function (x) { return x._id === id; });
-            if (item) openTheoryModal(item);
+        // Toggle open/close
+        container.querySelectorAll('[data-toggle-folder]').forEach(function (head) {
+          head.addEventListener('click', function () {
+            var fid = head.getAttribute('data-toggle-folder');
+            openFolderIds[fid] = !openFolderIds[fid];
+            var sec = container.querySelector('.theory-folder[data-folder-id="' + fid + '"]');
+            if (sec) {
+              sec.classList.toggle('is-open', !!openFolderIds[fid]);
+              head.setAttribute('aria-expanded', openFolderIds[fid] ? 'true' : 'false');
+            }
           });
         });
-        grid.querySelectorAll('.toggle-theory-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            toggleTheoryHidden(btn.getAttribute('data-id'));
+
+        // Folder admin buttons
+        container.querySelectorAll('.add-theory-item-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var fid = btn.getAttribute('data-folder-id');
+            openFolderIds[fid] = true;
+            openTheoryItemModal(fid, null);
           });
         });
-        grid.querySelectorAll('.del-theory-btn').forEach(function (btn) {
+        container.querySelectorAll('.edit-folder-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var fid = btn.getAttribute('data-folder-id');
+            var folder = theoryFolders.find(function (x) { return x._id === fid; });
+            if (folder) openTheoryFolderModal(folder);
+          });
+        });
+        container.querySelectorAll('.toggle-folder-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            toggleTheoryFolderHidden(btn.getAttribute('data-folder-id'));
+          });
+        });
+        container.querySelectorAll('.del-folder-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            deleteTheoryFolder(btn.getAttribute('data-folder-id'));
+          });
+        });
+
+        // Item admin buttons inside folders
+        container.querySelectorAll('.edit-theory-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            deleteTheory(btn.getAttribute('data-id'));
+            var fid = btn.getAttribute('data-folder-id');
+            var iid = btn.getAttribute('data-id');
+            var folder = theoryFolders.find(function (x) { return x._id === fid; });
+            var item = folder ? folder.items.find(function (x) { return x._id === iid; }) : null;
+            if (item) openTheoryItemModal(fid, item);
+          });
+        });
+        container.querySelectorAll('.toggle-theory-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleTheoryItemHidden(btn.getAttribute('data-folder-id'), btn.getAttribute('data-id'));
+          });
+        });
+        container.querySelectorAll('.del-theory-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            deleteTheoryItem(btn.getAttribute('data-folder-id'), btn.getAttribute('data-id'));
           });
         });
       }
@@ -2704,13 +2998,31 @@
       }
 
       function seedTheoryIfNeeded(cb) {
-        if (theoryFromDb) return cb();
+        if (theoryFromDb && theoryIsFolderSchema) return cb();
         var obj = {};
-        theoryData.forEach(function (t, idx) {
-          var key = t._id || ('th_' + (idx + 1));
-          obj[key] = { subject: t.subject, title: t.title, description: t.description, url: t.url, buttonLabel: t.buttonLabel || 'Открыть PDF' };
+        theoryFolders.forEach(function (f) {
+          var itemsObj = {};
+          (Array.isArray(f.items) ? f.items : []).forEach(function (it) {
+            itemsObj[it._id] = {
+              title: it.title || '',
+              description: it.description || '',
+              url: it.url || '#',
+              buttonLabel: it.buttonLabel || 'Открыть PDF',
+              hidden: !!it.hidden
+            };
+          });
+          obj[f._id] = {
+            type: 'folder',
+            name: f.name || 'Без названия',
+            hidden: !!f.hidden,
+            items: itemsObj
+          };
         });
-        fbDb.ref('theory').set(obj).then(cb).catch(function (err) {
+        fbDb.ref('theory').set(obj).then(function () {
+          theoryFromDb = true;
+          theoryIsFolderSchema = true;
+          cb();
+        }).catch(function (err) {
           alert('Ошибка записи в Firebase (проверь Rules): ' + err.message);
         });
       }
@@ -2789,13 +3101,26 @@
         });
       }
 
-      function toggleTheoryHidden(id) {
+      function toggleTheoryFolderHidden(folderId) {
         if (!ensureAuthOrAlert()) return;
-        var item = theoryData.find(function (x) { return x._id === id; });
+        var folder = theoryFolders.find(function (x) { return x._id === folderId; });
+        if (!folder) return;
+        var nextHidden = !folder.hidden;
+        seedTheoryIfNeeded(function () {
+          fbDb.ref('theory/' + folderId + '/hidden').set(nextHidden).catch(function (err) {
+            alert('Ошибка обновления: ' + err.message);
+          });
+        });
+      }
+
+      function toggleTheoryItemHidden(folderId, itemId) {
+        if (!ensureAuthOrAlert()) return;
+        var folder = theoryFolders.find(function (x) { return x._id === folderId; });
+        var item = folder ? folder.items.find(function (x) { return x._id === itemId; }) : null;
         if (!item) return;
         var nextHidden = !item.hidden;
         seedTheoryIfNeeded(function () {
-          fbDb.ref('theory/' + id + '/hidden').set(nextHidden).catch(function (err) {
+          fbDb.ref('theory/' + folderId + '/items/' + itemId + '/hidden').set(nextHidden).catch(function (err) {
             alert('Ошибка обновления: ' + err.message);
           });
         });
@@ -2838,13 +3163,70 @@
 
       document.getElementById('addExamBtn').addEventListener('click', function () { openExamModal(null); });
 
-      // --- CRUD: Теория ---
-      function openTheoryModal(item) {
+      // --- CRUD: Теория (папки и материалы внутри папок) ---
+      function openTheoryFolderModal(folder) {
         if (!ensureAuthOrAlert()) return;
+        var isEdit = !!folder;
+        openModal(isEdit ? 'Переименовать папку' : 'Новая папка с теорией', ''
+          + '<form id="thFolderForm" class="modal-form">'
+          + '  <div class="field"><label for="thFolderName">Название предмета / папки</label><input id="thFolderName" type="text" required value="' + escapeHtml(isEdit ? folder.name : '') + '" placeholder="Например: Технология программирования"></div>'
+          + '  <div id="thFolderErr" class="modal-error" hidden></div>'
+          + '  <div class="modal-actions">'
+          + '    <button type="button" class="btn btn-neutral" id="thFolderCancel">Отмена</button>'
+          + '    <button type="submit" class="btn btn-primary">' + (isEdit ? 'Сохранить' : 'Создать папку') + '</button>'
+          + '  </div>'
+          + '</form>');
+
+        document.getElementById('thFolderCancel').addEventListener('click', closeModal);
+        document.getElementById('thFolderForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('thFolderName').value.trim();
+          var errEl = document.getElementById('thFolderErr');
+          if (!name) return;
+          seedTheoryIfNeeded(function () {
+            if (isEdit) {
+              fbDb.ref('theory/' + folder._id + '/name').set(name)
+                .then(closeModal)
+                .catch(function (err) {
+                  errEl.textContent = err.message;
+                  errEl.hidden = false;
+                });
+            } else {
+              var newId = 'f_' + Date.now();
+              openFolderIds[newId] = true;
+              fbDb.ref('theory/' + newId).set({
+                type: 'folder',
+                name: name,
+                hidden: false,
+                items: {}
+              })
+                .then(closeModal)
+                .catch(function (err) {
+                  errEl.textContent = err.message;
+                  errEl.hidden = false;
+                });
+            }
+          });
+        });
+      }
+
+      function deleteTheoryFolder(folderId) {
+        if (!ensureAuthOrAlert()) return;
+        if (!confirm('Удалить папку и все материалы внутри неё?')) return;
+        seedTheoryIfNeeded(function () {
+          fbDb.ref('theory/' + folderId).remove().catch(function (err) {
+            alert('Ошибка удаления: ' + err.message);
+          });
+        });
+      }
+
+      function openTheoryItemModal(folderId, item) {
+        if (!ensureAuthOrAlert()) return;
+        var folder = theoryFolders.find(function (x) { return x._id === folderId; });
+        var folderName = folder ? folder.name : 'Папка';
         var isEdit = !!item;
-        openModal(isEdit ? 'Изменить конспект' : 'Новый конспект', ''
-          + '<form id="thForm" class="modal-form">'
-          + '  <div class="field"><label for="thSubject">Предмет</label><input id="thSubject" type="text" required value="' + escapeHtml(isEdit ? item.subject : '') + '" placeholder="Например: Технология программирования"></div>'
+        openModal(isEdit ? 'Изменить материал' : 'Новый материал в «' + folderName + '»', ''
+          + '<form id="thItemForm" class="modal-form">'
           + '  <div class="field"><label for="thTitle">Заголовок карточки</label><input id="thTitle" type="text" required value="' + escapeHtml(isEdit ? item.title : '') + '" placeholder="Конспект лекций (PDF)"></div>'
           + '  <div class="field"><label for="thDesc">Описание</label><textarea id="thDesc" required placeholder="Кратко о том, что внутри конспекта...">' + escapeHtml(isEdit ? item.description : '') + '</textarea></div>'
           + '  <div class="field"><label for="thUrl">Ссылка или имя файла PDF</label><input id="thUrl" type="text" required value="' + escapeHtml(isEdit ? item.url : '') + '" placeholder="https://drive.google.com/... или my_notes.pdf"></div>'
@@ -2858,10 +3240,9 @@
           + '</form>');
 
         document.getElementById('thCancel').addEventListener('click', closeModal);
-        document.getElementById('thForm').addEventListener('submit', function (e) {
+        document.getElementById('thItemForm').addEventListener('submit', function (e) {
           e.preventDefault();
           var payload = {
-            subject: document.getElementById('thSubject').value.trim(),
             title: document.getElementById('thTitle').value.trim(),
             description: document.getElementById('thDesc').value.trim(),
             url: document.getElementById('thUrl').value.trim(),
@@ -2870,7 +3251,8 @@
           };
           var errEl = document.getElementById('thErr');
           seedTheoryIfNeeded(function () {
-            var ref = isEdit ? fbDb.ref('theory/' + item._id) : fbDb.ref('theory').push();
+            var baseRef = fbDb.ref('theory/' + folderId + '/items');
+            var ref = isEdit ? baseRef.child(item._id) : baseRef.push();
             ref.set(payload)
               .then(closeModal)
               .catch(function (err) {
@@ -2881,17 +3263,19 @@
         });
       }
 
-      function deleteTheory(id) {
+      function deleteTheoryItem(folderId, itemId) {
         if (!ensureAuthOrAlert()) return;
-        if (!confirm('Удалить этот конспект из раздела «Теория»?')) return;
+        if (!confirm('Удалить этот материал из папки?')) return;
         seedTheoryIfNeeded(function () {
-          fbDb.ref('theory/' + id).remove().catch(function (err) {
+          fbDb.ref('theory/' + folderId + '/items/' + itemId).remove().catch(function (err) {
             alert('Ошибка удаления: ' + err.message);
           });
         });
       }
 
-      document.getElementById('addTheoryBtn').addEventListener('click', function () { openTheoryModal(null); });
+      document.getElementById('addTheoryFolderBtn').addEventListener('click', function () {
+        openTheoryFolderModal(null);
+      });
 
       // --- CRUD: Колоды тестов ---
       function slugifyId(str) {
@@ -3156,23 +3540,75 @@
             }
           });
 
-          // 3. Теория из Firebase
+          // 3. Теория из Firebase (поддерживает и папки, и старый плоский формат)
           fbDb.ref('theory').on('value', function (snap) {
             if (snap.exists()) {
               theoryFromDb = true;
-              var val = snap.val();
-              theoryData = Object.keys(val).map(function (k) {
-                var item = val[k] || {};
-                return {
-                  _id: k,
-                  subject: item.subject || '',
-                  title: item.title || '',
-                  description: item.description || '',
-                  url: item.url || '#',
-                  buttonLabel: item.buttonLabel || 'Открыть PDF',
-                  hidden: !!item.hidden
-                };
+              var val = snap.val() || {};
+              var keys = Object.keys(val);
+              var hasFolder = keys.some(function (k) {
+                var entry = val[k];
+                return entry && (entry.type === 'folder' || (entry.name && !entry.title));
               });
+              if (hasFolder) {
+                theoryIsFolderSchema = true;
+                theoryFolders = keys.map(function (k) {
+                  var f = val[k] || {};
+                  var itemsObj = f.items || {};
+                  var itemsArr = Array.isArray(itemsObj)
+                    ? itemsObj.map(function (it, idx) {
+                        return {
+                          _id: (it && it._id) || ('it_' + idx),
+                          title: (it && it.title) || '',
+                          description: (it && it.description) || '',
+                          url: (it && it.url) || '#',
+                          buttonLabel: (it && it.buttonLabel) || 'Открыть PDF',
+                          hidden: !!(it && it.hidden)
+                        };
+                      })
+                    : Object.keys(itemsObj).map(function (ik) {
+                        var it = itemsObj[ik] || {};
+                        return {
+                          _id: ik,
+                          title: it.title || '',
+                          description: it.description || '',
+                          url: it.url || '#',
+                          buttonLabel: it.buttonLabel || 'Открыть PDF',
+                          hidden: !!it.hidden
+                        };
+                      });
+                  return {
+                    _id: k,
+                    type: 'folder',
+                    name: f.name || 'Без названия',
+                    hidden: !!f.hidden,
+                    items: itemsArr
+                  };
+                });
+              } else {
+                // Автоматическая группировка старых плоских карточек по полю subject
+                theoryIsFolderSchema = false;
+                var grouped = {};
+                var order = [];
+                keys.forEach(function (k) {
+                  var it = val[k] || {};
+                  var subj = (it.subject || 'Общее').trim();
+                  if (!grouped[subj]) {
+                    var fid = 'f_' + order.length;
+                    grouped[subj] = { _id: fid, type: 'folder', name: subj, hidden: false, items: [] };
+                    order.push(subj);
+                  }
+                  grouped[subj].items.push({
+                    _id: k,
+                    title: it.title || '',
+                    description: it.description || '',
+                    url: it.url || '#',
+                    buttonLabel: it.buttonLabel || 'Открыть PDF',
+                    hidden: !!it.hidden
+                  });
+                });
+                theoryFolders = order.map(function (s) { return grouped[s]; });
+              }
               renderTheory();
             }
           });
